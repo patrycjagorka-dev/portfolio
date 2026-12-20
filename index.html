@@ -70,7 +70,7 @@ header .back{grid-column:10/13;justify-self:end}
 /* index */
 .stage{display:grid;place-items:center;min-height:calc(100svh - 150px);padding-block:20px}
 .stack{position:relative;width:min(26vw,360px);aspect-ratio:3/4}
-.stack a{position:absolute;inset:0;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+.stack a{position:absolute;inset:0;transition:transform .6s cubic-bezier(.25,.8,.25,1)}
 /* every card is the same 3:4 box; images are cropped to fill it */
 .stack a .fig{width:100%;height:100%}
 .stack .fig .media{position:absolute;inset:0;height:auto;aspect-ratio:auto}
@@ -310,12 +310,12 @@ function runStack(){
   const cards=[...st.children];let order=cards.map((_,i)=>i);
   const cap=document.getElementById("stackcap");
   const paint=()=>{order.forEach((ci,pos)=>{const c=cards[ci];c.style.zIndex=cards.length-pos;c.classList.toggle("top",pos===0);
-      const rot=[0,-3,4,-6,6,-2][pos%6];c.style.transform=`translate(${pos*6}px,${pos*-4}px) rotate(${pos?rot:0}deg)`;c.style.opacity=1});
+      const rot=[0,-1.5,2,-2.5,1.5,-1][pos%6];c.style.transform=`translate(${pos*4}px,${pos*-3}px) rotate(${pos?rot:0}deg)`;c.style.opacity=1});
     const p=P.find(x=>x.id===cards[order[0]].dataset.id);cap.textContent=`${num(p)} — ${p.name}`;};
   paint();
   const show=id=>{const ci=cards.findIndex(c=>c.dataset.id===id);if(ci<0)return;order=[ci,...order.filter(x=>x!==ci)];paint()};
   document.querySelectorAll(".row[data-id]").forEach(r=>r.addEventListener("mouseenter",()=>show(r.dataset.id)));
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>{order.push(order.shift());paint()},1600);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>{order.push(order.shift());paint()},2800);
 }
 function project(p){
   const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
