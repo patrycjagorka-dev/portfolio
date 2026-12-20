@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Patrycja Górka, designer and art director working across brand, web and exhibitions.">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Patrycja Górka Brand &amp; Web</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..500&display=swap">
+<style>
+/* Layout: Pentagram-style. White page, one grotesk. Index = mixed-size grid of cards (image, title, one line).
+   Project = title + one line + tags, full-width hero, then large statements alternating with images, then Next project. */
+:root{
+  --paper:#FFFFFF;
+  --ink:#111111;
+  --soft:#5E5E5B;
+  --mute:#9A9A96;
+  --line:#E4E4E1;
+  --ph:#EFEFEC;
+  --sans:"Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0F0F0F;--ink:#EDEDEA;--soft:#B3B3AE;--mute:#7C7C78;--line:#262625;--ph:#1B1B1A;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0F0F0F;--ink:#EDEDEA;--soft:#B3B3AE;--mute:#7C7C78;--line:#262625;--ph:#1B1B1A;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 clamp(12px,.78vw,15px)/1.22 var(--sans);-webkit-font-smoothing:antialiased;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1600px;margin:0 auto}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:16px}
+.logo{font-weight:500;font-size:1em;letter-spacing:-.01em}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--soft)}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink)}
+
+/* placeholder image */
+.ph{position:relative;background:color-mix(in srgb,var(--t,#888) 18%,var(--ph));width:100%;max-width:100%;
+  aspect-ratio:var(--r,4/3);display:flex;align-items:flex-end;padding:14px}
+.ph.pic{padding:0;overflow:hidden}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
+.p-flow>.ph.pic img,.pair .ph.pic img,.p-flow>.ph.pic video{object-fit:contain;background:var(--ph)}
+.ph span{font-size:.9em;color:var(--soft);max-width:34ch;line-height:1.35}
+
+/* index */
+.page-title{font-weight:400;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.025em;line-height:1;margin:5vh 0 10px}
+.count{color:var(--soft);font-size:1em;margin-bottom:22px}
+.sub-title{font-weight:400;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1;margin:0 0 10px;padding-top:24px;border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 16px;padding-bottom:14vh}
+.card{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card h3{font-weight:500;font-size:1em;margin:0}
+.card p{margin:-6px 0 0;color:var(--soft);max-width:48ch}
+.card:hover h3{text-decoration:underline;text-underline-offset:3px}
+.s4{grid-column:span 4}.s8{grid-column:span 8}.s6{grid-column:span 6}
+
+/* project */
+.p-top{padding-block:5vh 28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.p-top h1{grid-column:1/-1;font-weight:400;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.025em;line-height:1;margin:0}
+.p-line{grid-column:1/9;font-size:clamp(18px,1.7vw,22px);line-height:1.3;margin:0;color:var(--soft);text-wrap:balance}
+.tags{grid-column:1/9;display:flex;gap:8px;flex-wrap:wrap}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--soft)}
+.about{grid-column:9/13;align-self:end;justify-self:end}
+.about button{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;display:flex;gap:10px}
+.about-body{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:18px}
+.about-body p{grid-column:1/7;margin:0;max-width:60ch}
+.about-body dl{grid-column:8/13;margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
+.about-body dt{color:var(--soft)}.about-body dd{margin:0}
+.p-flow{display:flex;flex-direction:column;gap:16px;padding-bottom:12vh}
+.statement{font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.015em;margin:9vh 0;max-width:30em;text-wrap:pretty}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.todo{color:var(--mute)}
+.next{border-top:1px solid var(--line);padding-block:20px 12vh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.next .lbl{grid-column:1/-1;color:var(--soft);font-size:1em}
+.next a{grid-column:1/9;display:flex;flex-direction:column;gap:6px}
+.next a h2{font-weight:400;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;margin:0}
+.next a p{margin:0;color:var(--soft);max-width:56ch}
+.next a:hover h2{text-decoration:underline;text-underline-offset:4px}
+
+/* playground */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px;padding-bottom:14vh;align-items:end}
+.grid figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.grid figcaption{font-size:1em}.grid figcaption span{color:var(--soft)}
+
+/* about */
+.lead{font-size:clamp(24px,2.8vw,38px);line-height:1.15;letter-spacing:-.02em;max-width:24em;margin:5vh 0 8vh;text-wrap:pretty}
+.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:14vh}
+.cols h3{font-weight:400;color:var(--soft);font-size:1em;margin:0 0 8px}
+.cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.cols a{text-decoration:none}
+.cols a:hover{color:var(--soft)}
+
+.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 16px;align-items:start;padding-bottom:12vh}
+.g6 .card{grid-column:span var(--span,3);min-width:0}
+@media (max-width:760px){.g6 .card{grid-column:1/-1}}
+.info-page{min-height:calc(100svh - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;gap:10vh;padding-bottom:24px}
+.info-page .lead{margin:3vh 0 0;max-width:61%;font-size:clamp(26px,2.8vw,56px);line-height:1.18;letter-spacing:-.03em}
+@media (max-width:760px){.info-page .lead{max-width:100%;font-size:clamp(28px,8vw,40px)}}
+.info-page .cols{padding-bottom:0}
+/* Modernist pass: one neo-grotesk, medium weight for everything that speaks, tight tracking, plain-text tags */
+.logo,.page-title,.sub-title,.p-top h1,.next a h2,.statement,.lead,.card h3{font-weight:500}
+.page-title,.p-top h1{letter-spacing:-.03em;line-height:.95}
+.sub-title,.next a h2{letter-spacing:-.022em}
+.statement{letter-spacing:-.018em;line-height:1.1}
+.lead{letter-spacing:-.018em;line-height:1.08}
+.info-page .lead{letter-spacing:-.03em;line-height:1.18;font-weight:500}
+.p-line{color:var(--ink);font-weight:500;letter-spacing:-.01em}
+.card h3{letter-spacing:0}
+.tags{gap:0}
+.tags span{border:0;border-radius:0;padding:0;font-size:1em}
+.tags span:not(:last-child)::after{content:",\00a0"}
+@media (max-width:760px){
+  .s4,.s8,.s6{grid-column:1/-1}
+  .p-top>*,.about-body>*,.next>*{grid-column:1/-1!important}
+  .about{justify-self:start}
+  .pair{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cols{grid-template-columns:1fr 1fr}
+  .statement{margin:6vh 0}
+}
+/* Two-size type system, Obys proportions: big = 40 when small = 11 (ratio 3.64). */
+:root{--small:clamp(11px,.764vw,15px);--big:clamp(40px,2.78vw,55px)}
+body{font-size:var(--small);line-height:1.2}
+.page-title,.p-top h1,.statement,.info-page .lead,.next a h2,.sub-title{font-size:var(--big);letter-spacing:-.03em}
+.page-title,.p-top h1,.sub-title,.next a h2{line-height:.875}
+.statement,.info-page .lead{line-height:1.03}
+.p-line{font-size:var(--small)}
+@media (max-width:760px){:root{--small:12px;--big:30px}}
+/* Sensible line breaks: no lonely last word, balanced titles, short words kept with the next word (see keepShort). */
+.statement,.info-page .lead,.p-line,.card p,.about-body p,.next a p{text-wrap:pretty;hyphens:manual}
+.page-title,.p-top h1,.next a h2,.card h3{text-wrap:balance}
+/* Page margin: 24px on every side (16px on phones). */
+body{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-bottom:24px}
+header{padding-block:24px 16px}
+.info-page{min-height:calc(100svh - 64px - 1.2em - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-bottom:0}
+@media (max-width:760px){
+  body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:16px}
+  header{padding-block:16px 12px}
+  .info-page{min-height:calc(100svh - 44px - 1.2em - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+/* Tighter inner spacing: roughly half of the previous gaps. */
+header{padding-bottom:12px}
+.page-title{margin:2vh 0 8px}
+.count{margin-bottom:16px}
+.sub-title{padding-top:16px}
+.g6{gap:32px 12px;padding-bottom:6vh}
+.p-top{padding-block:2vh 16px;gap:12px}
+.p-flow{gap:12px;padding-bottom:8vh}
+.pair{gap:12px}
+.statement{margin:5vh 0}
+.next{padding-block:16px 6vh;gap:12px}
+.grid{gap:24px 12px;padding-bottom:6vh}
+.cols{gap:12px}
+.info-page{gap:6vh}
+@media (max-width:760px){.statement{margin:4vh 0}.g6{gap:28px 12px}}
+/* Big text at 450: between Regular and Medium (Inter Tight is a variable font). */
+.page-title,.sub-title,.p-top h1,.next a h2,.statement,.lead,.info-page .lead{font-weight:450}
+/* Obys margins: page edge = 0.9 x small text (about 10px at 1440px), header sits on the edge, big text starts one small line below it. */
+:root{--edge:calc(var(--small) * .9)}
+body{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-right:max(var(--edge),env(safe-area-inset-right,0px));padding-bottom:var(--edge)}
+header{padding-block:var(--edge) var(--small)}
+.page-title{margin:0 0 var(--small)}
+.p-top{padding-block:0 var(--small)}
+.info-page .lead{margin-top:0}
+.info-page{min-height:calc(100svh - var(--small) * 4.4 - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+@media (max-width:760px){
+  body{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-right:max(var(--edge),env(safe-area-inset-right,0px));padding-bottom:var(--edge)}
+  header{padding-block:var(--edge) var(--small)}
+  .info-page{min-height:calc(100svh - var(--small) * 4.4 - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <header>
+    <a href="#" class="logo">Patrycja Górka</a>
+    <nav aria-label="Main">
+      <a href="#" data-nav="home">Work</a>
+      <a href="#playground" data-nav="playground">Playground</a>
+      <a href="#info" data-nav="info">About</a>
+    </nav>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+// T(...) marks text she still has to confirm or write; it renders in grey.
+const T=s=>`<span class="todo">${s}</span>`;
+const P=[
+ {id:"granice-koloru",name:"Granice koloru",tint:"#D9467E",
+  line:"Identity for Granice koloru. Tkaniny ikatowe Azji, an exhibition of Asian ikat textiles at the Asia and Pacific Museum in Warsaw.",
+  tags:["Exhibition","Identity","Print"],
+  about:"Granice koloru (Borders of Colour) runs at the Asia and Pacific Museum in Warsaw from 26 November 2026 to 30 April 2027. The identity covers the poster and press ads, bilingual wall texts and object labels, a small glossary of terms and printed invitations.",
+  meta:[["Year","2026"],["Client","Muzeum Azji i Pacyfiku"],["Role","Identity, glossary design, exhibition graphics, print"]],
+  flow:[["hero","img/ikat-poster.jpg","3/4","Poster as a full-page press ad"],
+   ["text","Dyeing ikat leaves the colour slightly blurred, and the closer you look, the softer it gets, like a long exposure in photography. The poster keeps that blur and lays thin threads over it."],
+   ["pair",["img/ikat-hero.jpg","4/3"],["img/ikat-label.jpg","3/4"]],
+   ["text","In the galleries, wall texts sit on dark panels beside the textiles, in Polish and English, so colour stays with the fabrics."],
+   ["pair",["img/ikat-glossary.jpg","3/4"],["img/ikat-binder.jpg","3/4"]],
+   ["text","The same system runs through a small glossary of terms, the object labels, the posters and the printed invitations."],
+   ["full","img/ikat-window.jpg","4/3"],
+   ["full","img/ikat-install.jpg","4/3","Installing the exhibition"]]},
+ {id:"przepoczwarzanie",name:"Przepoczwarzanie",tint:"#D2477A",
+  line:"Identity, lettering and animation for Magdalena Zych's exhibition at Rotacyjny Dom Kultury na Jazdowie.",
+  tags:["Exhibition","Identity","Lettering","Motion"],
+  about:"Przepoczwarzanie was shown at Rotacyjny Dom Kultury na Jazdowie in Warsaw from 26 October to 3 November 2023. The identity includes custom lettering, posters in several formats, a set of postcards and animations shown in the space.",
+  meta:[["Year","2023"],["Artist","Magdalena Zych"],["Venue","Rotacyjny Dom Kultury na Jazdowie, Warsaw"],["Role","Identity, lettering, posters, postcards, animation"]],
+  flow:[["hero","img/prz-hero.jpg","1920/1005"],
+   ["text","Przepoczwarzanie means metamorphosis, the way a pupa turns into something else. The title goes through the same change: its letters are caught mid-transformation."],
+   ["pair",["img/prz-1.jpg","1/1"],["img/prz-2.jpg","1/1"]],
+   ["text","The colours come from Magdalena Zych's paintings. The lettering sits on a pale pink frame laid over her work, so the paintings always stay at the centre."],
+   ["pair",["img/prz-3.jpg","1/1"],["img/prz-4.jpg","1/1"]],
+   ["text","Every format shares the same frame, from the poster to the postcards and the event banners, and the animations carry it into the space."],
+   ["full","img/prz-wide.jpg","1920/1005"]]},
+ {id:"book",name:"Przecież nie będę płakać",tint:"#5F5F5C",
+  line:"Design and typesetting of my own small book about great grief.",
+  tags:["Book","Typesetting","Self-published"],
+  about:"A self-published book, printed in a small run of about 20 copies.",
+  meta:[["Edition","About 20 copies"],["Publisher","Self-published"],["Role","Writing, design, typesetting"]],
+  flow:[["hero","img/book-cover.jpg","3581/2253","Cover, spine and back"],
+   ["text","A black cover with a single white form and quiet serif type."]]},
+ {id:"sparkz",name:"Sparkz.EQ",tint:"#8B4DF0",
+  line:"A brand world for a kids' emotional wellbeing app, where every feeling gets a shape, a colour and a face.",
+  tags:["Brand world","Art direction","Characters","Motion"],
+  about:"Sparkz.EQ helps kids at school notice and name how they feel. Made at Widelab, from the first discovery workshop to a prototype tested with educators.",
+  meta:[["Client","Sparkz.EQ"],["Agency","Widelab"],["Art direction","Patrycja Górka, Artur Zawiasiński"],["Role","Brand, characters, motion, UX copy, product design"]],
+  flow:[["hero","vid/cards-eyes-rug.mp4","2800/1972","Characters on purple fur","img/sparkz-cards.jpg"],
+   ["text","Wherever you'd expect a number or a score, there's a friendly face instead."],
+   ["full","vid/floating-circles-tall.mp4","2800/3436","What would make a 10-year-old tell an app how they really feel?","img/sparkz-question.jpg"],
+   ["text","Everything sits on a dark base so colour can do the talking. Every shade carries a feeling a kid can sense before reading a word."],
+   ["full","img/sparkz-palette.jpg","1400/900"],
+   ["full","vid/sparks-fill-2.mp4","2800/2478","Sparks filling a shape over time"],
+   ["full","vid/recap-zoom-v14.mp4","2800/1800","Monthly recap"],
+   ["text","On Friday the app falls asleep. See you on Monday, Sophie."],
+   ["full","vid/sleeping-black.mp4","2800/1956","The app asleep","img/sparkz-sleep.jpg"]]},
+ {id:"tint",name:"Tint",tint:"#1A1A1A",
+  line:"Identity for my own studio, blending vintage imagery with pixels.",
+  tags:["Identity","Type system","Self-initiated"],
+  about:"Tint is my own design studio. The identity is built from one pixel construction and used across social media and print.",
+  meta:[["Client","Own studio"],["Role","Identity, type system, art direction"]],
+  flow:[["hero","img/tint-color.jpg","1/1"],
+   ["text","Ideas that could look opposite become complementary: technical language combined with femininity. Old Vogue postcards were the starting point."],
+   ["pair",["img/tint-bw.jpg","1/1"],["img/tint-grid.jpg","1/1"]],
+   ["text","The wordmark is drawn on a pixel grid, one square at a time, and generates into endless variants in black, red, blue and yellow."]]},
+ {id:"pauso",name:"Pauso Ceramics",tint:"#5A4230",
+  line:"Identity for a ceramics studio in Warsaw, built around a mug.",
+  tags:["Identity","Print"],
+  about:"Pauso is a small ceramics studio in Warsaw. It needed a very simple, versatile logo that would carry its most recognisable object: a mug with a round handle.",
+  meta:[["Client","Pauso Ceramics"],["Role","Identity, print"]],
+  flow:[["hero","img/pauso-cards.jpg","1/1"],
+   ["text","The wordmark is the mug itself: the letters sit in its body, and the O is its round handle."],
+   ["pair",["img/pauso-cards2.jpg","1/1"],["img/pauso-mug.jpg","334/445"]],
+   ["full","img/pauso-bag.jpg","1448/1086","Paper bag"],
+   ["text","Each letter of the wordmark is 10% smaller than the one before it, for a studio that keeps growing."],
+   ["full","img/pauso-pattern.jpg","595/842","Mug pattern"]]}
+];
+const W=[
+ {id:"skpb",name:"SKPB Warszawa",tint:"#E8692C",
+  line:"Website for SKPB Warszawa, a mountain hiking club with a community, courses and trips for more than 60 years.",
+  tags:["Website","Art direction"],
+  about:`A new website for one of Warsaw's oldest student hiking clubs. ${T("[Twoja rola, rok, czy strona jest online.]")}`,
+  meta:[["Client","SKPB Warszawa"],["Role",T("[rola]")]],
+  flow:[["hero","img/skpb-hero.jpg","1440/853"],
+   ["text","Photographs from the club's own trips lead every page. The layout steps back and lets the mountains do the talking."],
+   ["full","img/skpb-trips.jpg","1445/971"],
+   ["full","img/skpb-places.jpg","1440/1142"]]},
+ {id:"yestem",name:"Yestem studio",tint:"#B89C8C",
+  line:"Website for Yestem, a yoga studio.",
+  tags:["Website","Art direction"],
+  about:`${T("[Gdzie jest studio, Twoja rola, czy identyfikacja była Twoja.]")}`,
+  meta:[["Client","Yestem studio"],["Role",T("[rola]")]],
+  flow:[["hero","img/yestem-hero.jpg","1/1"],
+   ["text","Warm, quiet tones and large studio photography, so the site feels as calm as a class."],
+   ["pair",["img/yestem-1.jpg","1/1"],["img/yestem-2.jpg","1/1"]]]},
+ {id:"taurus",name:"Taurus",tint:"#E04FD0",
+  line:"Website for Taurus, a digital asset infrastructure company, designed within its existing brand.",
+  tags:["Website","Existing brand"],
+  about:"Made at Widelab. The brand was already in place; the work was carrying it into a website.",
+  meta:[["Client","Taurus"],["Agency","Widelab"],["Role",T("[rola]")]],
+  flow:[["hero","img/taurus-mobile.jpg","1097/825"],
+   ["text","A strict grid, black and white photography and a single pink accent, carried from the brand into every page."]]}
+];
+// MODE: "external" = identity, print, exhibitions (no websites). "widelab" = brand, web, exhibitions.
+const MODE="widelab";
+const CFG={
+ external:{order:["granice-koloru","przepoczwarzanie","book","sparkz","tint","pauso"],web:false,
+  intro:"Identity, print and exhibitions",
+  lead:"Patrycja Górka is a designer and art director working across identity, print and exhibitions. She builds visual worlds from type, image and motion, made to work on a wall, on paper and on screen.",
+  services:["Art direction","Visual identity","Exhibition graphics","Books and print","Lettering"]},
+ widelab:{order:["sparkz","pauso","granice-koloru","tint","przepoczwarzanie","book"],web:true,
+  intro:"Brand, web and exhibitions",
+  lead:"Patrycja Górka is a designer and art director working across brand, web and exhibitions. She builds visual worlds from type, image and motion and carries them from an identity to a website, a poster or a gallery wall.",
+  services:["Art direction","Brand identity","Websites","Motion","Exhibition graphics"]}
+}[MODE];
+P.sort((a,b)=>CFG.order.indexOf(a.id)-CFG.order.indexOf(b.id));
+const ALL=CFG.web?P.concat(W):P;
+const G=[
+ ["Blur Festival","Exercise","#7A7FA8","4/5"],["Świteź","Exercise","#4F6B3A","4/5"],["Pierrot","Poster","#C9B98A","2/3"],["Chopin","Type poster","#222","4/5"],
+ ["Sztuka latania","Poster","#C2552F","2/3"],["Serenity","Kinetic type","#111","1/1"],["Form","Type experiment","#333","3/2"],["Pixel figure","Pixel work","#3B4BD8","1/1"],
+ ["Lectio Divina cards","Unpublished","#9A6B4C","2/3"],["Zine","Self-initiated","#8A8A80","3/4"],["Artist book","Self-initiated","#7B6F66","4/5"],["35mm","Analogue photography","#8C7A63","3/2"],
+ ["Penguin","Paper cut","#E3A21A","4/5"],["Tribute to Matisse","Painting","#2D4E8F","4/5"],["Objects","3D","#2E3A30","1/1"]
+];
+const isImg=x=>/^img\//.test(x);
+const isVid=x=>/\.mp4$/.test(x);
+const ph=(label,r,t,alt,poster)=>isVid(label)
+  ?`<div class="ph pic" style="--r:${r};--t:${t}"><video src="${label}"${poster?` poster="${poster}"`:""} autoplay muted loop playsinline preload="metadata" aria-label="${alt||""}"></video></div>`
+  :isImg(label)
+  ?`<div class="ph pic" style="--r:${r};--t:${t}"><img src="${label}" alt="${alt||""}" loading="lazy"></div>`
+  :`<div class="ph" style="--r:${r};--t:${t}"><span>${label}</span></div>`;
+const sizes=["s4","s8","s8","s4","s6","s6"];
+const cardR={s4:"4/5",s8:"16/10",s6:"4/3"};
+
+// 6-column grid. Each card spans the columns set in SPAN and keeps its first image's real ratio (no crop).
+const SPAN={
+ external:{"granice-koloru":2,"przepoczwarzanie":4,"book":3,"sparkz":3,"tint":2,"pauso":4},
+ widelab:{"sparkz":4,"pauso":2,"granice-koloru":2,"tint":4,"przepoczwarzanie":4,"book":2,"skpb":2,"yestem":2,"taurus":2}
+}[MODE];
+const card=p=>{const f=p.flow[0];return `<a class="card" style="--span:${SPAN[p.id]||3}" href="#${p.id}">${ph(f[1],f[2],p.tint,"",f[4])}<h3>${p.name}</h3><p>${p.line}</p></a>`};
+function home(){
+  return `<h1 class="page-title">Work</h1><div class="count">${CFG.intro} · ${P.length} projects</div>
+  <div class="g6">${P.map(card).join("")}</div>
+  ${CFG.web?`<h2 class="sub-title">Websites</h2><div class="count">${W.length} projects</div><div class="g6">${W.map(card).join("")}</div>`:""}`;
+}
+function project(p){
+  const list=P.includes(p)?P:W,i=list.indexOf(p),nx=list[(i+1)%list.length];
+  const body=p.flow.map(b=>{
+    if(b[0]==="text")return `<p class="statement">${b[1]}</p>`;
+    if(b[0]==="pair")return `<div class="pair">${ph(b[1][0],b[1][1],p.tint)}${ph(b[2][0],b[2][1],p.tint)}</div>`;
+    return ph(b[1],b[2],p.tint,b[3],b[4]);
+  }).join("");
+  return `<section class="p-top"><h1>${p.name}</h1><p class="p-line">${p.line}</p>
+    <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
+    <div class="about"><button id="about-toggle" aria-expanded="false" aria-controls="about-body">About the project <span aria-hidden="true">+</span></button></div>
+    <div class="about-body" id="about-body" hidden><p>${p.about}</p><dl>${p.meta.map(m=>`<dt>${m[0]}</dt><dd>${m[1]}</dd>`).join("")}</dl></div></section>
+    <div class="p-flow">${body}</div>
+    <section class="next"><div class="lbl">Next project</div><a href="#${nx.id}"><h2>${nx.name}</h2><p>${nx.line}</p></a></section>`;
+}
+function playground(){
+  return `<h1 class="page-title">Playground</h1><div class="count">Exercises, posters, type experiments and things made for myself.</div>
+  <div class="grid">${G.map(g=>`<figure>${ph("",g[3],g[2])}<figcaption>${g[0]} <span>${g[1]}</span></figcaption></figure>`).join("")}</div>`;
+}
+function info(){
+  return `<div class="info-page"><p class="lead">${CFG.lead}</p>
+  <div class="cols">
+   <div><h3>Services</h3><ul>${CFG.services.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+   <div><h3>Collaborations</h3><ul><li><a href="https://www.widelab.co/" target="_blank" rel="noopener">Widelab</a> &amp; <a href="https://www.widehue.co/" target="_blank" rel="noopener">Widehue</a></li><li><a href="https://muzeumazji.pl/" target="_blank" rel="noopener">Muzeum Azji i Pacyfiku</a></li><li><a href="https://www.magdalenazych.com/" target="_blank" rel="noopener">Magdalena Zych</a></li><li>Sparkz.EQ</li><li>Pauso Ceramics</li></ul></div>
+   <div><h3>Contact</h3><ul><li class="todo">[e-mail]</li><li><a href="https://www.instagram.com/patrycja.gor/">Instagram</a></li><li><a href="https://www.behance.net/gorkapatrycja">Behance</a></li></ul></div>
+   <div><h3>Based in</h3><ul><li>Warsaw, Poland</li></ul></div>
+  </div></div>`;
+}
+// Keep short words (articles, prepositions, Polish one-letter words) on the same line as the next word.
+const SHORT=/(?<=^|[\s\u00a0(])(a|an|the|of|to|in|on|at|by|for|and|or|&|i|w|z|o|u|we|na|do) +/gi;
+function keepShort(root){
+  root.querySelectorAll(".statement,.info-page .lead,.p-line,.card p,.about-body p,.next a p,.p-top h1,.next a h2").forEach(el=>{
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
+    while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(SHORT,"$1\u00a0");
+  });
+}
+const app=document.getElementById("app");
+function route(){
+  const h=location.hash.slice(1),p=ALL.find(x=>x.id===h);
+  let view="home";
+  if(p){app.innerHTML=project(p);view="project"}
+  else if(h==="playground"){app.innerHTML=playground();view="playground"}
+  else if(h==="info"){app.innerHTML=info();view="info"}
+  else app.innerHTML=home();
+  document.querySelectorAll("nav a").forEach(a=>{
+    if(a.dataset.nav===view||(view==="project"&&a.dataset.nav==="home"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  const t=document.getElementById("about-toggle");
+  if(t)t.addEventListener("click",()=>{const b=document.getElementById("about-body");b.hidden=!b.hidden;t.setAttribute("aria-expanded",String(!b.hidden));t.lastElementChild.textContent=b.hidden?"+":"–"});
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("video").forEach(v=>{v.removeAttribute("autoplay");v.pause()});
+  keepShort(app);
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+</script>
+
+</body>
+</html>
