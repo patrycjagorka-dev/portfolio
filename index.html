@@ -189,7 +189,7 @@ const P=[
  {id:"sparkz",name:"Sparkz.EQ",tint:"#8B4DF0",
   theme:{paper:"#000000",ink:"#FFFFFF",soft:"#8C8C8C",line:"#2A2A2A",ph:"#141414"},
   line:"A brand world for a kids' emotional wellbeing app, where every feeling gets a shape, a colour and a face.",
-  tags:["Brand identity","Art direction","Motion"],
+  tags:["Brand identity","Art direction","User experience","Motion"],
   about:"Sparkz.EQ helps kids at school notice and name how they feel. Made at Widelab, from the first discovery workshop to a prototype tested with educators.",
   meta:[["Year","2026"],["Client","Sparkz.EQ"],["Agency","Widelab"],["Art direction","Patrycja Górka, Artur Zawiasiński"],["Role","Brand, characters, motion, UX copy, product design"]],
   flow:[["hero","img/sparkz2-hero.jpg","1400/900","Check-in on a tablet"],
@@ -292,10 +292,10 @@ const LIST=P.concat(CFG.web?W:[]);
 const num=p=>pad(LIST.indexOf(p)+1);
 
 function home(){
-  const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="n soft">${num(p)}</span><span class="t">${p.name}</span><span class="d soft">${p.line}</span><span class="k soft">${p.tags.slice(0,2).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
+  const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="n soft">${num(p)}</span><span class="t">${p.name}</span><span class="d soft">${p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
   return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.flow[0][1],"3/4",null,p.flow[0][4],p.name)}</a>`).join("")}</div>
     <div class="stack-cap up" id="stackcap"></div></div></section>
-  <section class="index"><h2 class="g12 up"><span style="grid-column:1/4">Identities (${pad(P.length)})</span><span class="soft" style="grid-column:7/13">${CFG.intro}</span></h2>${rows(P)}</section>
+  <section class="index"><h2 class="g12 up"><span style="grid-column:1/4">Identities (${pad(P.length)})</span></h2>${rows(P)}</section>
   ${CFG.web?`<section class="index"><h2 class="g12 up"><span style="grid-column:1/4">Websites (${pad(W.length)})</span></h2>${rows(W)}</section>`:""}`;
 }
 let timer;
