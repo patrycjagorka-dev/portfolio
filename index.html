@@ -145,6 +145,14 @@ header .back{grid-column:10/13;justify-self:end}
 .tile figcaption .soft{text-transform:none;font-weight:500;letter-spacing:0}
 @media (hover:hover){.tile .tm{filter:grayscale(1);transition:filter .25s}.tile:hover .tm{filter:none}}
 @media (max-width:760px){.pg8{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* Playground: justified rows in original proportions + category filters */
+.pgj{--row:120px;display:flex;flex-wrap:wrap;gap:20px 8px;padding-block:24px 100px}
+.pgj::after{content:"";flex:999 1 0}
+.pgj .tile{min-width:0}
+.filters{display:flex;gap:14px}
+.filters button{font:inherit;text-transform:inherit;letter-spacing:inherit;background:none;border:0;padding:0;color:var(--soft);cursor:pointer}
+.filters button[aria-pressed="true"],.filters button:hover{color:var(--ink)}
+@media (max-width:760px){.pgj{--row:90px}.filters{gap:10px}}
 /* keep tall figures inside the screen: width = allowed height x ratio */
 .fig{width:min(100%,calc(var(--maxh,400vh) * var(--rn,1)))}
 .p-hero .fig{--maxh:74vh;justify-self:center}
@@ -297,15 +305,34 @@ const CFG={
 }[MODE];
 P.sort((a,b)=>CFG.order.indexOf(a.id)-CFG.order.indexOf(b.id));
 const ALL=CFG.web?P.concat(W):P;
-const G=[
- ["Blur Festival","Exercise","#7A7FA8","4/5"],["Świteź","Exercise","#4F6B3A","4/5"],["Pierrot","Poster","#C9B98A","2/3"],["Chopin","Type poster","#222","4/5"],
- ["Sztuka latania","Poster","#C2552F","2/3"],["Serenity","Kinetic type","#111","1/1"],["Form","Type experiment","#333","3/2"],["Pixel figure","Pixel work","#3B4BD8","1/1"],
- ["Lectio Divina cards","Unpublished","#9A6B4C","2/3"],["Zine","Self-initiated","#8A8A80","3/4"],["Artist book","Self-initiated","#7B6F66","4/5"],["35mm","Analogue photography","#8C7A63","3/2"],
- ["Penguin","Paper cut","#E3A21A","4/5"],["Tribute to Matisse","Painting","#2D4E8F","4/5"],["Objects","3D","#2E3A30","1/1"]
+const G_BASE=[
+ ["Pierrot","Motion","#C9B98A","1/1","pg/pierrot.mp4"],
+ ["Tint × Vogue","Motion","#E8D9C4","994/1000","pg/tint-vogue.mp4"],
+ ["Bizu e-commerce","Motion","#2B4BB8","994/1000","pg/bizu.mp4"],
+ ["Bottles","3D","#B8D8E0","994/1000","pg/bottles-grid.mp4"],
+ ["Bottle","3D","#8C8C8C","1/1","pg/bottle.mp4"],
+ ["Greenland sofa","3D","#5B6B4A","1000/712","pg/sofa.mp4"],
+ ["Sofa detail","3D","#2A2E3A","1000/596","pg/sofa-detail.mp4"],
+ ["35mm","35mm","#777","1200/796","pg/35mm-01.jpg"],
+ ["35mm","35mm","#777","1200/796","pg/35mm-02.jpg"],
+ ["35mm","35mm","#777","1200/796","pg/35mm-03.jpg"],
+ ["35mm","35mm","#777","1200/804","pg/35mm-04.jpg"],
+ ["35mm","35mm","#777","1200/804","pg/35mm-05.jpg"],
+ ["35mm","35mm","#777","1200/810","pg/35mm-06.jpg"],
+ ["35mm","35mm","#777","1200/814","pg/35mm-07.jpg"],
+ ["35mm","35mm","#777","1200/800","pg/35mm-08.jpg"],
+ ["35mm","35mm","#777","1200/816","pg/35mm-09.jpg"],
+ ["35mm","35mm","#777","1200/810","pg/35mm-10.jpg"],
+ ["35mm","35mm","#777","1200/810","pg/35mm-11.jpg"],
+ ["35mm","35mm","#777","1200/810","pg/35mm-12.jpg"],
+ ["35mm","35mm","#777","1168/1200","pg/35mm-13.jpg"],
 ];
+// TEMP: repeated three times to preview a fuller Playground. Replace with the real list when more work arrives.
+const G=G_BASE.concat(G_BASE,G_BASE);
+
 
 const pad=n=>String(n).padStart(2,"0");
-const isVid=x=>/\.mp4$/.test(x), isImg=x=>/^img\//.test(x);
+const isVid=x=>/\.mp4$/.test(x), isImg=x=>/\.(jpe?g|png|webp|gif)$/i.test(x);
 const dims=r=>{const [a,b]=String(r).split("/");return Number(a)>20?`${a} × ${b} px`:`${a} : ${b}`};
 function media(src,r,poster,alt){
   if(isVid(src))return `<video src="${src}"${poster?` poster="${poster}"`:""} autoplay muted loop playsinline preload="metadata" aria-label="${alt||""}"></video>`;
@@ -357,11 +384,19 @@ function project(p){
   <section class="next g12 up"><span class="l soft">Next project</span><a href="#${nx.id}">${nx.name} →</a></section>`;
 }
 function playground(){
-  // Contact sheet: 8 square tiles per row, black and white until hovered. Add a file as the 5th field of a G entry (img/... or vid/...mp4).
-  const tile=(g,i)=>{const src=g[4];const m=src?media(src,"1/1",null,g[0]):"";
-    return `<figure class="tile"><div class="tm" style="--t:${g[2]}">${m}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
-  return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="soft">Animations, zines, books, cards, experiments and 35mm photography</span></div>
-  <section class="pg8">${G.map(tile).join("")}</section>`;
+  // Justified rows: every item keeps its own proportions, rows share one height. Black and white until hovered.
+  const cats=["All",...new Set(G.map(g=>g[1]))];
+  const tile=(g,i)=>{const [a,b]=g[3].split("/").map(Number),r=(a/b).toFixed(4);
+    return `<figure class="tile" data-cat="${g[1]}" style="flex:${r} 1 calc(${r} * var(--row))"><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
+  return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="filters">${cats.map((c,i)=>`<button type="button" data-f="${c}"${i?"":' aria-pressed="true"'}>${c}</button>`).join("")}</span></div>
+  <section class="pgj" id="pgj">${G.map(tile).join("")}</section>`;
+}
+function bindFilters(){
+  const box=document.getElementById("pgj");if(!box)return;
+  document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
+    document.querySelectorAll(".filters button").forEach(x=>x.removeAttribute("aria-pressed"));b.setAttribute("aria-pressed","true");
+    box.querySelectorAll(".tile").forEach(t=>t.hidden=!(b.dataset.f==="All"||t.dataset.cat===b.dataset.f));
+  }));
 }
 function info(){
   // Original About (big statement + four columns), then a figure pair: portrait on the left, a short text in place of the second figure.
@@ -402,6 +437,7 @@ function route(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("video").forEach(v=>{v.removeAttribute("autoplay");v.pause()});
   keepShort(app);
   if(view==="home")runStack();
+  if(view==="playground")bindFilters();
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
