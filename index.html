@@ -315,7 +315,7 @@ function runStack(){
   paint();
   const show=id=>{const ci=cards.findIndex(c=>c.dataset.id===id);if(ci<0)return;order=[ci,...order.filter(x=>x!==ci)];paint()};
   document.querySelectorAll(".row[data-id]").forEach(r=>r.addEventListener("mouseenter",()=>show(r.dataset.id)));
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>{order.push(order.shift());paint()},2800);
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>{order.push(order.shift());paint()},1950);
 }
 function project(p){
   const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
