@@ -123,9 +123,9 @@ header .back{grid-column:10/13;justify-self:end}
 .wide .flow .st,.wide .flow .stn{margin-block:64px}
 .wide .p-hero{padding-top:8px}
 /* About: portrait + text as a figure pair */
-.about-pair{padding-block:24px 80px;align-items:stretch}
+.about-pair{padding-block:60px 100px;align-items:start}
 .about-pair .fig{grid-column:1/7;--maxh:82vh}
-.about-text{grid-column:7/13;display:flex;flex-direction:column;justify-content:space-between;gap:48px;padding-bottom:42px}
+.about-text{grid-column:7/13;display:flex;flex-direction:column;gap:12px}
 .about-text .st{margin:0;max-width:30em;font-size:var(--mid);line-height:1.12;letter-spacing:-.02em;font-weight:450;text-wrap:pretty}
 .about-text .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px var(--g)}
 .about-text h3{font:inherit;margin:0 0 8px;color:var(--soft)}
@@ -348,19 +348,21 @@ function playground(){
   <section class="pg g12">${G.map((g,i)=>fig("",g[3],[`${pad(i+1)} ${g[0]}`,g[1]])).join("")}</section>`;
 }
 function info(){
-  // Laid out like a pair of figures in a project: portrait on the left, text in place of the second figure.
-  return `<section class="about-pair g12">
+  // Original About (big statement + four columns), then a figure pair: portrait on the left, a short text in place of the second figure.
+  return `<section class="about"><div class="g12"><p class="lead">${CFG.lead}</p></div>
+  <div class="cols g12 up">
+   <div><h3>(01) Services</h3><ul>${CFG.services.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+   <div><h3>(02) Collaborations</h3><ul><li><a href="https://www.widelab.co/" target="_blank" rel="noopener">Widelab</a> &amp; <a href="https://www.widehue.co/" target="_blank" rel="noopener">Widehue</a></li><li><a href="https://www.ontostudio.pl/" target="_blank" rel="noopener">Onto Studio</a></li><li><a href="https://muzeumazji.pl/" target="_blank" rel="noopener">Muzeum Azji i Pacyfiku</a></li><li><a href="https://www.magdalenazych.com/" target="_blank" rel="noopener">Magdalena Zych</a></li><li>Sparkz.EQ</li><li>Pauso Ceramics</li></ul></div>
+   <div><h3>(03) Contact</h3><ul><li class="todo">[e-mail]</li><li><a href="https://www.instagram.com/patrycja.gor/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.behance.net/gorkapatrycja" target="_blank" rel="noopener">Behance</a></li></ul></div>
+   <div><h3>(04) Based in</h3><ul><li>Warsaw, Poland</li></ul></div>
+  </div></section>
+  <div class="sec up"><span>(02) Figures</span><span class="soft">02</span></div>
+  <section class="about-pair g12">
    ${fig("img/portrait.jpg","1500/2000",["Fig. 01","Patrycja Górka"],null,"Patrycja Górka","left")}
-   <div class="about-text right">
-    <p class="st">${CFG.lead}</p>
-    <div class="cols up">
-     <div><h3>(01) Services</h3><ul>${CFG.services.map(s=>`<li>${s}</li>`).join("")}</ul></div>
-     <div><h3>(02) Collaborations</h3><ul><li><a href="https://www.widelab.co/" target="_blank" rel="noopener">Widelab</a> &amp; <a href="https://www.widehue.co/" target="_blank" rel="noopener">Widehue</a></li><li><a href="https://www.ontostudio.pl/" target="_blank" rel="noopener">Onto Studio</a></li><li><a href="https://muzeumazji.pl/" target="_blank" rel="noopener">Muzeum Azji i Pacyfiku</a></li><li><a href="https://www.magdalenazych.com/" target="_blank" rel="noopener">Magdalena Zych</a></li><li>Sparkz.EQ</li><li>Pauso Ceramics</li></ul></div>
-     <div><h3>(03) Contact</h3><ul><li class="todo">[e-mail]</li><li><a href="https://www.instagram.com/patrycja.gor/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.behance.net/gorkapatrycja" target="_blank" rel="noopener">Behance</a></li></ul></div>
-     <div><h3>(04) Based in</h3><ul><li>Warsaw, Poland</li></ul></div>
-    </div>
-   </div></section>`;
+   <div class="about-text right"><span class="stn up soft">(→01)</span><p class="st">${ABOUT_BIO}</p></div>
+  </section>`;
 }
+const ABOUT_BIO="I started in digital products and moved towards identity, print and exhibitions, where a single idea has to hold on a wall, on paper and on screen. Outside client work I make my own books, zines and analogue photographs.";
 const SHORT=/(?<=^|[\s (])(a|an|the|of|to|in|on|at|by|for|and|or|&|i|w|z|o|u|we|na|do) +/gi;
 function keepShort(root){root.querySelectorAll(".st,.a,.lead,.row .d").forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(SHORT,"$1 ")})}
 function tick(){try{const t=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"}).format(new Date());document.getElementById("clock").textContent="PL "+t}catch(e){}}
