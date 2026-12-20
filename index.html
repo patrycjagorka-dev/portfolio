@@ -4,196 +4,153 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Patrycja Górka, designer and art director working across brand, web and exhibitions.">
-<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Patrycja Górka Brand &amp; Web</title>
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Patrycja Górka</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap">
 <style>
-/* Layout: Pentagram-style. White page, one grotesk. Index = mixed-size grid of cards (image, title, one line).
-   Project = title + one line + tags, full-width hero, then large statements alternating with images, then Next project. */
+/* Layout: a print sheet. 12 columns, 16px gutters and margins, everything pinned to columns.
+   One tiny uppercase size for labels, images carry the scale, crop marks and dimension lines around figures. */
 :root{
   --paper:#FFFFFF;
-  --ink:#111111;
-  --soft:#5E5E5B;
-  --mute:#9A9A96;
-  --line:#E4E4E1;
-  --ph:#EFEFEC;
+  --ink:#0E0E0E;
+  --soft:#8A8A86;
+  --line:#E2E2DF;
+  --ph:#F1F1EE;
   --sans:"Switzer","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --g:16px;              /* gutter and page margin */
+  --xs:clamp(10px,.72vw,12px);
+  --mid:clamp(18px,1.9vw,30px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#0F0F0F;--ink:#EDEDEA;--soft:#B3B3AE;--mute:#7C7C78;--line:#262625;--ph:#1B1B1A;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0F0F0F;--ink:#EDEDEA;--soft:#B3B3AE;--mute:#7C7C78;--line:#262625;--ph:#1B1B1A;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E0E0E;--ink:#EDEDEA;--soft:#7E7E7A;--line:#262625;--ph:#1A1A19;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0E0E0E;--ink:#EDEDEA;--soft:#7E7E7A;--line:#262625;--ph:#1A1A19;color-scheme:dark}
 
 *{box-sizing:border-box}
-body{background:var(--paper);color:var(--ink);font:400 clamp(12px,.78vw,15px)/1.22 var(--sans);-webkit-font-smoothing:antialiased;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 var(--xs)/1.25 var(--sans);-webkit-font-smoothing:antialiased;
+  padding-left:max(var(--g),env(safe-area-inset-left,0px));padding-right:max(var(--g),env(safe-area-inset-right,0px));padding-bottom:120px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
-.wrap{max-width:none;margin:0}
+.up{text-transform:uppercase;letter-spacing:.01em;font-weight:600}
+.soft{color:var(--soft)}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
 
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--paper);
-  display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-block:16px}
-.logo{font-weight:500;font-size:1em;letter-spacing:-.01em}
-nav{display:flex;gap:20px;flex-wrap:wrap}
-nav a{color:var(--soft)}
-nav a:hover,nav a[aria-current="page"]{color:var(--ink)}
+/* header pinned to the grid */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--paper);padding-block:var(--g)}
+header .logo{grid-column:1/4}
+header .count{grid-column:7/9}
+header .back{grid-column:10/13;justify-self:end}
 
-/* placeholder image */
-.ph{position:relative;background:color-mix(in srgb,var(--t,#888) 18%,var(--ph));width:100%;max-width:100%;
-  aspect-ratio:var(--r,4/3);display:flex;align-items:flex-end;padding:14px}
-.ph.pic{padding:0;overflow:hidden}
-.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block}
-.p-flow>.ph.pic img,.pair .ph.pic img,.p-flow>.ph.pic video{object-fit:contain;background:var(--ph)}
-.ph span{font-size:.9em;color:var(--soft);max-width:34ch;line-height:1.35}
+/* floating nav */
+.pill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--g) + env(safe-area-inset-bottom,0px));z-index:7;
+  display:flex;gap:18px;align-items:baseline;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 18px;white-space:nowrap}
+.pill a{display:inline-flex;gap:3px;align-items:baseline}
+.pill sup{font-size:.75em;color:var(--soft);font-weight:500}
+.pill a[aria-current="page"]{text-decoration:underline;text-underline-offset:3px}
+.pill .clock{color:var(--soft)}
+
+/* figure with crop marks + dimension line */
+.fig{position:relative;margin:0}
+.fig .media{position:relative;width:100%;aspect-ratio:var(--r,4/3);background:var(--ph);overflow:hidden}
+.fig img,.fig video{width:100%;height:100%;object-fit:cover;display:block}
+.fig .media span{position:absolute;left:10px;bottom:10px;color:var(--soft)}
+.crop{position:absolute;inset:-10px;pointer-events:none}
+.crop i{position:absolute;width:10px;height:10px;border-color:var(--ink)}
+.crop i:nth-child(1){left:0;top:0;border-right:1px solid;border-bottom:1px solid}
+.crop i:nth-child(2){right:0;top:0;border-left:1px solid;border-bottom:1px solid}
+.crop i:nth-child(3){left:0;bottom:0;border-right:1px solid;border-top:1px solid}
+.crop i:nth-child(4){right:0;bottom:0;border-left:1px solid;border-top:1px solid}
+.dim{display:flex;align-items:center;gap:8px;margin-top:14px;color:var(--soft)}
+.dim::before,.dim::after{content:"";flex:1;height:5px;border-top:1px solid var(--soft);border-left:1px solid var(--soft)}
+.dim::after{border-left:0;border-right:1px solid var(--soft)}
+.cap{display:flex;justify-content:space-between;margin-top:6px}
 
 /* index */
-.page-title{font-weight:400;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.025em;line-height:1;margin:5vh 0 10px}
-.count{color:var(--soft);font-size:1em;margin-bottom:22px}
-.sub-title{font-weight:400;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.02em;line-height:1;margin:0 0 10px;padding-top:24px;border-top:1px solid var(--line)}
-.cards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:40px 16px;padding-bottom:14vh}
-.card{display:flex;flex-direction:column;gap:10px;min-width:0}
-.card h3{font-weight:500;font-size:1em;margin:0}
-.card p{margin:-6px 0 0;color:var(--soft);max-width:48ch}
-.card:hover h3{text-decoration:underline;text-underline-offset:3px}
-.s4{grid-column:span 4}.s8{grid-column:span 8}.s6{grid-column:span 6}
+.stage{display:grid;place-items:center;min-height:calc(100svh - 150px);padding-block:20px}
+.stack{position:relative;width:min(26vw,360px);aspect-ratio:3/4}
+.stack a{position:absolute;inset:0;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.stack .fig .media{height:100%;aspect-ratio:auto}
+.stack .dim,.stack .cap{display:none}
+.stack .crop{opacity:0;transition:opacity .3s}
+.stack a.top .crop{opacity:1}
+.stack-cap{margin-top:28px;text-align:center}
+.index{border-top:1px solid var(--ink);margin-top:40px}
+.index h2{margin:0;padding-block:10px;border-bottom:1px solid var(--line);font:inherit}
+.row{padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
+.row .n{grid-column:1/2}.row .t{grid-column:2/5}.row .d{grid-column:5/9}.row .k{grid-column:9/12}.row .y{grid-column:12/13;justify-self:end}
+.row:hover{background:var(--ph)}
 
 /* project */
-.p-top{padding-block:5vh 28px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.p-top h1{grid-column:1/-1;font-weight:400;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.025em;line-height:1;margin:0}
-.p-line{grid-column:1/9;font-size:clamp(18px,1.7vw,22px);line-height:1.3;margin:0;color:var(--soft);text-wrap:balance}
-.tags{grid-column:1/9;display:flex;gap:8px;flex-wrap:wrap}
-.tags span{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:12px;color:var(--soft)}
-.about{grid-column:9/13;align-self:end;justify-self:end}
-.about button{font:inherit;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;display:flex;gap:10px}
-.about-body{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px;border-top:1px solid var(--line);padding-top:18px}
-.about-body p{grid-column:1/7;margin:0;max-width:60ch}
-.about-body dl{grid-column:8/13;margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 16px}
-.about-body dt{color:var(--soft)}.about-body dd{margin:0}
-.p-flow{display:flex;flex-direction:column;gap:16px;padding-bottom:12vh}
-.statement{font-size:clamp(22px,2.4vw,32px);line-height:1.2;letter-spacing:-.015em;margin:9vh 0;max-width:30em;text-wrap:pretty}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.todo{color:var(--mute)}
-.next{border-top:1px solid var(--line);padding-block:20px 12vh;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
-.next .lbl{grid-column:1/-1;color:var(--soft);font-size:1em}
-.next a{grid-column:1/9;display:flex;flex-direction:column;gap:6px}
-.next a h2{font-weight:400;font-size:clamp(26px,3vw,40px);letter-spacing:-.02em;margin:0}
-.next a p{margin:0;color:var(--soft);max-width:56ch}
-.next a:hover h2{text-decoration:underline;text-underline-offset:4px}
+.p-hero{padding-block:24px 40px}
+.p-hero .fig{grid-column:4/10}
+.p-meta{border-top:1px solid var(--ink);padding-block:10px 60px;row-gap:10px;align-items:start}
+.p-meta .t{grid-column:1/4}.p-meta .k{grid-column:4/7}.p-meta .a{grid-column:7/11;font-size:var(--mid);line-height:1.12;letter-spacing:-.02em;font-weight:450;text-wrap:pretty}
+.p-meta dl{grid-column:7/11;display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:20px 0 0}
+.p-meta dt{color:var(--soft)}.p-meta dd{margin:0}
+.sec{border-top:1px solid var(--ink);padding-block:10px 0;display:flex;justify-content:space-between}
+.flow{row-gap:80px;padding-block:60px 100px;align-items:start}
+.flow .full{grid-column:3/11}
+.flow .left{grid-column:1/7}.flow .right{grid-column:7/13}
+.flow .st{grid-column:7/11;font-size:var(--mid);line-height:1.12;letter-spacing:-.02em;font-weight:450;text-wrap:pretty}
+.flow .stn{grid-column:1/2;color:var(--soft)}
+.next{border-top:1px solid var(--ink);padding-block:10px 40px}
+.next .l{grid-column:1/4}.next a{grid-column:7/13;font-size:var(--mid);line-height:1.1;letter-spacing:-.02em;font-weight:450}
 
 /* playground */
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px;padding-bottom:14vh;align-items:end}
-.grid figure{margin:0;display:flex;flex-direction:column;gap:8px}
-.grid figcaption{font-size:1em}.grid figcaption span{color:var(--soft)}
+.pg{row-gap:56px;padding-block:40px 80px;align-items:end}
+.pg .fig{grid-column:span 3}
 
 /* about */
-.lead{font-size:clamp(24px,2.8vw,38px);line-height:1.15;letter-spacing:-.02em;max-width:24em;margin:5vh 0 8vh;text-wrap:pretty}
-.cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-bottom:14vh}
-.cols h3{font-weight:400;color:var(--soft);font-size:1em;margin:0 0 8px}
-.cols ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
-.cols a{text-decoration:none}
-.cols a:hover{color:var(--soft)}
+.about{min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:space-between;gap:60px;padding-top:24px}
+.about .lead{grid-column:1/9;margin:0;font-size:clamp(26px,2.9vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:450;text-wrap:pretty}
+.about .cols>div{grid-column:span 3}
+.about h3{font:inherit;margin:0 0 8px;color:var(--soft)}
+.about ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.about a:hover{color:var(--soft)}
+.todo{color:var(--soft)}
 
-.g6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:48px 16px;align-items:start;padding-bottom:12vh}
-.g6 .card{grid-column:span var(--span,3);min-width:0}
-@media (max-width:760px){.g6 .card{grid-column:1/-1}}
-.info-page{min-height:calc(100svh - 64px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;justify-content:space-between;gap:10vh;padding-bottom:24px}
-.info-page .lead{margin:3vh 0 0;max-width:61%;font-size:clamp(26px,2.8vw,56px);line-height:1.18;letter-spacing:-.03em}
-@media (max-width:760px){.info-page .lead{max-width:100%;font-size:clamp(28px,8vw,40px)}}
-.info-page .cols{padding-bottom:0}
-/* Modernist pass: one neo-grotesk, medium weight for everything that speaks, tight tracking, plain-text tags */
-.logo,.page-title,.sub-title,.p-top h1,.next a h2,.statement,.lead,.card h3{font-weight:500}
-.page-title,.p-top h1{letter-spacing:-.03em;line-height:.95}
-.sub-title,.next a h2{letter-spacing:-.022em}
-.statement{letter-spacing:-.018em;line-height:1.1}
-.lead{letter-spacing:-.018em;line-height:1.08}
-.info-page .lead{letter-spacing:-.03em;line-height:1.18;font-weight:500}
-.p-line{color:var(--ink);font-weight:500;letter-spacing:-.01em}
-.card h3{letter-spacing:0}
-.tags{gap:0}
-.tags span{border:0;border-radius:0;padding:0;font-size:1em}
-.tags span:not(:last-child)::after{content:",\00a0"}
+/* Titles stay in capitals; descriptions read as normal sentences. */
+.row .d,.p-meta dd,.cap .soft,.sec .soft,.index h2 .soft,.p-meta .k,.row .k{text-transform:none;letter-spacing:0;font-weight:500}
+/* keep tall figures inside the screen: width = allowed height x ratio */
+.fig{width:min(100%,calc(var(--maxh,400vh) * var(--rn,1)))}
+.p-hero .fig{--maxh:74vh;justify-self:center}
+.flow .full{--maxh:86vh;justify-self:center}
+.flow .left,.flow .right{--maxh:80vh}
 @media (max-width:760px){
-  .s4,.s8,.s6{grid-column:1/-1}
-  .p-top>*,.about-body>*,.next>*{grid-column:1/-1!important}
-  .about{justify-self:start}
-  .pair{grid-template-columns:1fr}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cols{grid-template-columns:1fr 1fr}
-  .statement{margin:6vh 0}
+  :root{--g:12px;--xs:11px;--mid:20px}
+  header .count{display:none}
+  header .logo{grid-column:1/7}header .back{grid-column:7/13}
+  .stack{width:62vw}
+  .row .d,.row .k{display:none}.row .t{grid-column:2/11}
+  .p-hero .fig,.flow .full,.flow .left,.flow .right,.flow .st,.pg .fig{grid-column:1/-1}
+  .flow .stn{display:none}
+  .p-meta>*,.p-meta .a,.p-meta dl,.next .l,.next a{grid-column:1/-1}
+  .pg .fig{grid-column:span 6}
+  .about .lead,.about .cols>div{grid-column:1/-1}
+  .pill{gap:12px;padding:9px 14px}
 }
-/* Two-size type system, Obys proportions: big = 40 when small = 11 (ratio 3.64). */
-:root{--small:clamp(11px,.764vw,15px);--big:clamp(40px,2.78vw,55px)}
-body{font-size:var(--small);line-height:1.2}
-.page-title,.p-top h1,.statement,.info-page .lead,.next a h2,.sub-title{font-size:var(--big);letter-spacing:-.03em}
-.page-title,.p-top h1,.sub-title,.next a h2{line-height:.875}
-.statement,.info-page .lead{line-height:1.03}
-.p-line{font-size:var(--small)}
-@media (max-width:760px){:root{--small:12px;--big:30px}}
-/* Sensible line breaks: no lonely last word, balanced titles, short words kept with the next word (see keepShort). */
-.statement,.info-page .lead,.p-line,.card p,.about-body p,.next a p{text-wrap:pretty;hyphens:manual}
-.page-title,.p-top h1,.next a h2,.card h3{text-wrap:balance}
-/* Page margin: 24px on every side (16px on phones). */
-body{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-bottom:24px}
-header{padding-block:24px 16px}
-.info-page{min-height:calc(100svh - 64px - 1.2em - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-bottom:0}
-@media (max-width:760px){
-  body{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-bottom:16px}
-  header{padding-block:16px 12px}
-  .info-page{min-height:calc(100svh - 44px - 1.2em - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
-}
-/* Tighter inner spacing: roughly half of the previous gaps. */
-header{padding-bottom:12px}
-.page-title{margin:2vh 0 8px}
-.count{margin-bottom:16px}
-.sub-title{padding-top:16px}
-.g6{gap:32px 12px;padding-bottom:6vh}
-.p-top{padding-block:2vh 16px;gap:12px}
-.p-flow{gap:12px;padding-bottom:8vh}
-.pair{gap:12px}
-.statement{margin:5vh 0}
-.next{padding-block:16px 6vh;gap:12px}
-.grid{gap:24px 12px;padding-bottom:6vh}
-.cols{gap:12px}
-.info-page{gap:6vh}
-@media (max-width:760px){.statement{margin:4vh 0}.g6{gap:28px 12px}}
-/* Big text at 450: between Regular and Medium (Inter Tight is a variable font). */
-.page-title,.sub-title,.p-top h1,.next a h2,.statement,.lead,.info-page .lead{font-weight:450}
-/* Obys margins: page edge = 0.9 x small text (about 10px at 1440px), header sits on the edge, big text starts one small line below it. */
-:root{--edge:calc(var(--small) * 1.25)}
-body{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-right:max(var(--edge),env(safe-area-inset-right,0px));padding-bottom:var(--edge)}
-header{padding-block:var(--edge) var(--small)}
-.page-title{margin:0 0 var(--small)}
-.p-top{padding-block:0 var(--small)}
-.info-page .lead{margin-top:0}
-.info-page{min-height:calc(100svh - var(--small) * 4.4 - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
-@media (max-width:760px){
-  body{padding-left:max(var(--edge),env(safe-area-inset-left,0px));padding-right:max(var(--edge),env(safe-area-inset-right,0px));padding-bottom:var(--edge)}
-  header{padding-block:var(--edge) var(--small)}
-  .info-page{min-height:calc(100svh - var(--small) * 4.4 - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
-}
+@media (prefers-reduced-motion:reduce){.stack a{transition:none}}
 </style>
 </head>
 <body>
 
 
-<div class="wrap">
-  <header>
-    <a href="#" class="logo">Patrycja Górka</a>
-    <nav aria-label="Main">
-      <a href="#" data-nav="home">Work</a>
-      <a href="#playground" data-nav="playground">Playground</a>
-      <a href="#info" data-nav="info">About</a>
-    </nav>
-  </header>
-  <main id="app"></main>
-</div>
+<header class="g12 up">
+  <a class="logo" href="#">Patrycja Górka</a>
+  <span class="count soft" id="count"></span>
+  <a class="back" id="back" href="#" hidden>← Back to index</a>
+</header>
+<main id="app"></main>
+<nav class="pill up" aria-label="Main">
+  <a href="#" data-nav="home"><sup>01</sup>Index</a>
+  <a href="#playground" data-nav="playground"><sup>02</sup>Playground</a>
+  <a href="#info" data-nav="info"><sup>03</sup>About</a>
+  <span class="clock" id="clock">PL --:--</span>
+</nav>
 
 <script>
-// T(...) marks text she still has to confirm or write; it renders in grey.
 const T=s=>`<span class="todo">${s}</span>`;
 const P=[
  {id:"granice-koloru",name:"Granice koloru",tint:"#D9467E",
@@ -309,76 +266,91 @@ const G=[
  ["Lectio Divina cards","Unpublished","#9A6B4C","2/3"],["Zine","Self-initiated","#8A8A80","3/4"],["Artist book","Self-initiated","#7B6F66","4/5"],["35mm","Analogue photography","#8C7A63","3/2"],
  ["Penguin","Paper cut","#E3A21A","4/5"],["Tribute to Matisse","Painting","#2D4E8F","4/5"],["Objects","3D","#2E3A30","1/1"]
 ];
-const isImg=x=>/^img\//.test(x);
-const isVid=x=>/\.mp4$/.test(x);
-const ph=(label,r,t,alt,poster)=>isVid(label)
-  ?`<div class="ph pic" style="--r:${r};--t:${t}"><video src="${label}"${poster?` poster="${poster}"`:""} autoplay muted loop playsinline preload="metadata" aria-label="${alt||""}"></video></div>`
-  :isImg(label)
-  ?`<div class="ph pic" style="--r:${r};--t:${t}"><img src="${label}" alt="${alt||""}" loading="lazy"></div>`
-  :`<div class="ph" style="--r:${r};--t:${t}"><span>${label}</span></div>`;
-const sizes=["s4","s8","s8","s4","s6","s6"];
-const cardR={s4:"4/5",s8:"16/10",s6:"4/3"};
 
-// 6-column grid. Each card spans the columns set in SPAN and keeps its first image's real ratio (no crop).
-const SPAN={
- external:{"granice-koloru":2,"przepoczwarzanie":4,"book":3,"sparkz":3,"tint":2,"pauso":4},
- widelab:{"sparkz":4,"pauso":2,"granice-koloru":2,"tint":4,"przepoczwarzanie":4,"book":2,"skpb":2,"yestem":2,"taurus":2}
-}[MODE];
-const card=p=>{const f=p.flow[0];return `<a class="card" style="--span:${SPAN[p.id]||3}" href="#${p.id}">${ph(f[1],f[2],p.tint,"",f[4])}<h3>${p.name}</h3><p>${p.line}</p></a>`};
+const pad=n=>String(n).padStart(2,"0");
+const isVid=x=>/\.mp4$/.test(x), isImg=x=>/^img\//.test(x);
+const dims=r=>{const [a,b]=String(r).split("/");return Number(a)>20?`${a} × ${b} px`:`${a} : ${b}`};
+function media(src,r,poster,alt){
+  if(isVid(src))return `<video src="${src}"${poster?` poster="${poster}"`:""} autoplay muted loop playsinline preload="metadata" aria-label="${alt||""}"></video>`;
+  if(isImg(src))return `<img src="${src}" alt="${alt||""}" loading="lazy">`;
+  return `<span>${src}</span>`;
+}
+function fig(src,r,cap,poster,alt,cls=""){
+  const [ra,rb]=String(r).split("/").map(Number);
+  return `<figure class="fig ${cls}" style="--rn:${(ra/(rb||1)).toFixed(4)}"><div class="media" style="--r:${r}"><div class="crop"><i></i><i></i><i></i><i></i></div>${media(src,r,poster,alt)}</div>
+  <div class="dim up">${dims(r)}</div>${cap?`<div class="cap up"><span>${cap[0]}</span><span class="soft">${cap[1]||""}</span></div>`:""}</figure>`;
+}
+const LIST=P.concat(CFG.web?W:[]);
+const num=p=>pad(LIST.indexOf(p)+1);
+
 function home(){
-  return `<h1 class="page-title">Work</h1><div class="count">${CFG.intro} · ${P.length} projects</div>
-  <div class="g6">${P.map(card).join("")}</div>
-  ${CFG.web?`<h2 class="sub-title">Websites</h2><div class="count">${W.length} projects</div><div class="g6">${W.map(card).join("")}</div>`:""}`;
+  const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="n soft">${num(p)}</span><span class="t">${p.name}</span><span class="d soft">${p.line}</span><span class="k soft">${p.tags.slice(0,2).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
+  return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.flow[0][1],"3/4",null,p.flow[0][4],p.name)}</a>`).join("")}</div>
+    <div class="stack-cap up" id="stackcap"></div></div></section>
+  <section class="index"><h2 class="g12 up"><span style="grid-column:1/4">Index (${pad(P.length)})</span><span class="soft" style="grid-column:7/13">${CFG.intro}</span></h2>${rows(P)}</section>
+  ${CFG.web?`<section class="index"><h2 class="g12 up"><span style="grid-column:1/4">Websites (${pad(W.length)})</span></h2>${rows(W)}</section>`:""}`;
+}
+let timer;
+function runStack(){
+  const st=document.getElementById("stack");if(!st)return;
+  const cards=[...st.children];let order=cards.map((_,i)=>i);
+  const cap=document.getElementById("stackcap");
+  const paint=()=>{order.forEach((ci,pos)=>{const c=cards[ci];c.style.zIndex=cards.length-pos;c.classList.toggle("top",pos===0);
+      const rot=[0,-3,4,-6,6,-2][pos%6];c.style.transform=`translate(${pos*6}px,${pos*-4}px) rotate(${pos?rot:0}deg)`;c.style.opacity=pos<4?1:0});
+    const p=P.find(x=>x.id===cards[order[0]].dataset.id);cap.textContent=`${num(p)} — ${p.name}`;};
+  paint();
+  const show=id=>{const ci=cards.findIndex(c=>c.dataset.id===id);if(ci<0)return;order=[ci,...order.filter(x=>x!==ci)];paint()};
+  document.querySelectorAll(".row[data-id]").forEach(r=>r.addEventListener("mouseenter",()=>show(r.dataset.id)));
+  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>{order.push(order.shift());paint()},1600);
 }
 function project(p){
-  const list=P.includes(p)?P:W,i=list.indexOf(p),nx=list[(i+1)%list.length];
-  const body=p.flow.map(b=>{
-    if(b[0]==="text")return `<p class="statement">${b[1]}</p>`;
-    if(b[0]==="pair")return `<div class="pair">${ph(b[1][0],b[1][1],p.tint)}${ph(b[2][0],b[2][1],p.tint)}</div>`;
-    return ph(b[1],b[2],p.tint,b[3],b[4]);
+  const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
+  let f=0,s=0;const figs=p.flow.filter(b=>b[0]!=="text").reduce((n,b)=>n+(b[0]==="pair"?2:1),0);
+  const body=p.flow.slice(1).map(b=>{
+    if(b[0]==="text"){s++;return `<span class="stn up">(→${pad(s)})</span><p class="st">${b[1]}</p>`}
+    if(b[0]==="pair"){f+=2;return fig(b[1][0],b[1][1],[`Fig. ${pad(f)}`,""],null,"","left")+fig(b[2][0],b[2][1],[`Fig. ${pad(f+1)}`,""],null,"","right")}
+    f++;return fig(b[1],b[2],[`Fig. ${pad(f+1)}`,b[3]||""],b[4],b[3],"full");
   }).join("");
-  return `<section class="p-top"><h1>${p.name}</h1><p class="p-line">${p.line}</p>
-    <div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join("")}</div>
-    <div class="about"><button id="about-toggle" aria-expanded="false" aria-controls="about-body">About the project <span aria-hidden="true">+</span></button></div>
-    <div class="about-body" id="about-body" hidden><p>${p.about}</p><dl>${p.meta.map(m=>`<dt>${m[0]}</dt><dd>${m[1]}</dd>`).join("")}</dl></div></section>
-    <div class="p-flow">${body}</div>
-    <section class="next"><div class="lbl">Next project</div><a href="#${nx.id}"><h2>${nx.name}</h2><p>${nx.line}</p></a></section>`;
+  const h=p.flow[0];
+  return `<section class="p-hero g12">${fig(h[1],h[2],[`Fig. 01`,h[3]||""],h[4],p.name)}</section>
+  <section class="p-meta g12"><span class="t up">(${num(p)}) ${p.name}</span><span class="k up soft">${p.tags.join(", ")}</span>
+    <p class="a">${p.line} ${p.about}</p><dl class="up">${p.meta.map(m=>`<dt>${m[0]}</dt><dd>${m[1]}</dd>`).join("")}</dl></section>
+  <div class="sec up"><span>(${pad(figs)}) Figures</span><span class="soft">${pad(figs)}</span></div>
+  <section class="flow g12">${body}</section>
+  <section class="next g12 up"><span class="l soft">Next project</span><a href="#${nx.id}">${nx.name} →</a></section>`;
 }
 function playground(){
-  return `<h1 class="page-title">Playground</h1><div class="count">Exercises, posters, type experiments and things made for myself.</div>
-  <div class="grid">${G.map(g=>`<figure>${ph("",g[3],g[2])}<figcaption>${g[0]} <span>${g[1]}</span></figcaption></figure>`).join("")}</div>`;
+  return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="soft">Exercises, posters, type experiments and things made for myself</span></div>
+  <section class="pg g12">${G.map((g,i)=>fig("",g[3],[`${pad(i+1)} ${g[0]}`,g[1]])).join("")}</section>`;
 }
 function info(){
-  return `<div class="info-page"><p class="lead">${CFG.lead}</p>
-  <div class="cols">
-   <div><h3>Services</h3><ul>${CFG.services.map(s=>`<li>${s}</li>`).join("")}</ul></div>
-   <div><h3>Collaborations</h3><ul><li><a href="https://www.widelab.co/" target="_blank" rel="noopener">Widelab</a> &amp; <a href="https://www.widehue.co/" target="_blank" rel="noopener">Widehue</a></li><li><a href="https://muzeumazji.pl/" target="_blank" rel="noopener">Muzeum Azji i Pacyfiku</a></li><li><a href="https://www.magdalenazych.com/" target="_blank" rel="noopener">Magdalena Zych</a></li><li>Sparkz.EQ</li><li>Pauso Ceramics</li></ul></div>
-   <div><h3>Contact</h3><ul><li class="todo">[e-mail]</li><li><a href="https://www.instagram.com/patrycja.gor/">Instagram</a></li><li><a href="https://www.behance.net/gorkapatrycja">Behance</a></li></ul></div>
-   <div><h3>Based in</h3><ul><li>Warsaw, Poland</li></ul></div>
-  </div></div>`;
+  return `<section class="about"><div class="g12"><p class="lead">${CFG.lead}</p></div>
+  <div class="cols g12 up">
+   <div><h3>(01) Services</h3><ul>${CFG.services.map(s=>`<li>${s}</li>`).join("")}</ul></div>
+   <div><h3>(02) Collaborations</h3><ul><li><a href="https://www.widelab.co/" target="_blank" rel="noopener">Widelab</a> &amp; <a href="https://www.widehue.co/" target="_blank" rel="noopener">Widehue</a></li><li><a href="https://muzeumazji.pl/" target="_blank" rel="noopener">Muzeum Azji i Pacyfiku</a></li><li><a href="https://www.magdalenazych.com/" target="_blank" rel="noopener">Magdalena Zych</a></li><li>Sparkz.EQ</li><li>Pauso Ceramics</li></ul></div>
+   <div><h3>(03) Contact</h3><ul><li class="todo">[e-mail]</li><li><a href="https://www.instagram.com/patrycja.gor/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.behance.net/gorkapatrycja" target="_blank" rel="noopener">Behance</a></li></ul></div>
+   <div><h3>(04) Based in</h3><ul><li>Warsaw, Poland</li></ul></div>
+  </div></section>`;
 }
-// Keep short words (articles, prepositions, Polish one-letter words) on the same line as the next word.
-const SHORT=/(?<=^|[\s\u00a0(])(a|an|the|of|to|in|on|at|by|for|and|or|&|i|w|z|o|u|we|na|do) +/gi;
-function keepShort(root){
-  root.querySelectorAll(".statement,.info-page .lead,.p-line,.card p,.about-body p,.next a p,.p-top h1,.next a h2").forEach(el=>{
-    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
-    while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(SHORT,"$1\u00a0");
-  });
-}
+const SHORT=/(?<=^|[\s (])(a|an|the|of|to|in|on|at|by|for|and|or|&|i|w|z|o|u|we|na|do) +/gi;
+function keepShort(root){root.querySelectorAll(".st,.a,.lead,.row .d").forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(SHORT,"$1 ")})}
+function tick(){try{const t=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"}).format(new Date());document.getElementById("clock").textContent="PL "+t}catch(e){}}
+tick();setInterval(tick,20000);
+
 const app=document.getElementById("app");
 function route(){
-  const h=location.hash.slice(1),p=ALL.find(x=>x.id===h);
-  let view="home";
+  clearInterval(timer);
+  const h=location.hash.slice(1),p=LIST.find(x=>x.id===h);let view="home";
   if(p){app.innerHTML=project(p);view="project"}
   else if(h==="playground"){app.innerHTML=playground();view="playground"}
   else if(h==="info"){app.innerHTML=info();view="info"}
   else app.innerHTML=home();
-  document.querySelectorAll("nav a").forEach(a=>{
-    if(a.dataset.nav===view||(view==="project"&&a.dataset.nav==="home"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
-  const t=document.getElementById("about-toggle");
-  if(t)t.addEventListener("click",()=>{const b=document.getElementById("about-body");b.hidden=!b.hidden;t.setAttribute("aria-expanded",String(!b.hidden));t.lastElementChild.textContent=b.hidden?"+":"–"});
+  document.getElementById("back").hidden=view!=="project";
+  document.getElementById("count").textContent=view==="project"?`${num(p)} / ${pad(LIST.length)}`:`${pad(LIST.length)} projects`;
+  document.querySelectorAll(".pill a").forEach(a=>{if(a.dataset.nav===view||(view==="project"&&a.dataset.nav==="home"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("video").forEach(v=>{v.removeAttribute("autoplay");v.pause()});
   keepShort(app);
+  if(view==="home")runStack();
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
