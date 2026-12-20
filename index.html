@@ -114,6 +114,12 @@ header .back{grid-column:10/13;justify-self:end}
 
 /* Titles stay in capitals; descriptions read as normal sentences. */
 .row .d,.p-meta dd,.cap .soft,.sec .soft,.index h2 .soft,.p-meta .k,.row .k{text-transform:none;letter-spacing:0;font-weight:500}
+/* Wide layout (per project): figures run margin to margin, pairs split the width, tight gaps like the Figma case. */
+.wide .p-hero .fig,.wide .flow .full{grid-column:1/-1;--maxh:1000vh;justify-self:stretch}
+.wide .flow .left,.wide .flow .right{--maxh:1000vh}
+.wide .flow{row-gap:var(--g);padding-top:var(--g)}
+.wide .flow .st,.wide .flow .stn{margin-block:64px}
+.wide .p-hero{padding-top:8px}
 /* keep tall figures inside the screen: width = allowed height x ratio */
 .fig{width:min(100%,calc(var(--maxh,400vh) * var(--rn,1)))}
 .p-hero .fig{--maxh:74vh;justify-self:center}
@@ -187,7 +193,7 @@ const P=[
   flow:[["hero","img/book-cover.jpg","3581/2253","Cover, spine and back"],
    ["text","A black cover with a single white form and quiet serif type."]]},
  {id:"sparkz",name:"Sparkz.EQ",tint:"#8B4DF0",
-  theme:{paper:"#000000",ink:"#FFFFFF",soft:"#8C8C8C",line:"#2A2A2A",ph:"#141414"},
+  theme:{paper:"#1F2027",ink:"#F2F3E6",soft:"#9A9B90",line:"#36373F",ph:"#2A2B33"},layout:"wide",
   line:"A brand world for a kids' emotional wellbeing app, where every feeling gets a shape, a colour and a face.",
   tags:["Brand identity","Art direction","User experience","Motion"],
   about:"Sparkz.EQ helps kids at school notice and name how they feel. Made at Widelab, from the first discovery workshop to a prototype tested with educators.",
@@ -198,11 +204,9 @@ const P=[
    ["text","Everything sits on a dark base so colour can do the talking. Every shade carries a feeling a kid can sense before reading a word."],
    ["full","vid/cards-eyes-rug.mp4","2800/1972","Characters on purple fur","img/sparkz-cards.jpg"],
    ["text","Wherever you'd expect a number or a score, there's a friendly face instead."],
-   ["full","vid/emotions-steps-v2.mp4","2800/1800","Emotions, step by step"],
-   ["full","vid/about-you-sky-loop.mp4","2800/2060","About you"],
+   ["pair",["vid/emotions-steps-v2.mp4","2800/1800"],["vid/about-you-sky-loop.mp4","2800/2060"]],
    ["full","vid/journey-peek-v2.mp4","2800/800","Journey"],
-   ["full","vid/carousel-v3-figma.mp4","1400/900","Carousel"],
-   ["full","vid/checkins.mp4","2800/2062","Check-ins"],
+   ["pair",["vid/carousel-v3-figma.mp4","1400/900"],["vid/checkins.mp4","2800/2062"]],
    ["full","vid/recap-zoom-v14.mp4","2800/1800","Monthly recap"],
    ["full","img/sparkz2-type.jpg","1400/900","Typography"],
    ["text","On Friday the app falls asleep. See you on Monday, Sophie."],
@@ -356,6 +360,7 @@ function route(){
   // Per-project colour theme (e.g. Sparkz.EQ is black with white type); every other view uses the default tokens.
   const rs=document.documentElement.style;["paper","ink","soft","line","ph"].forEach(k=>rs.removeProperty("--"+k));
   if(p&&p.theme){Object.entries(p.theme).forEach(([k,v])=>rs.setProperty("--"+k,v));document.documentElement.style.colorScheme="dark"}else{document.documentElement.style.colorScheme=""}
+  app.classList.toggle("wide",!!(p&&p.layout==="wide"));
   document.getElementById("back").hidden=view!=="project";
   document.getElementById("count").textContent=view==="project"?`${num(p)} / ${pad(LIST.length)}`:`${pad(LIST.length)} projects`;
   document.querySelectorAll(".pill a").forEach(a=>{if(a.dataset.nav===view||(view==="project"&&a.dataset.nav==="home"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
