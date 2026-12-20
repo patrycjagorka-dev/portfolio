@@ -146,13 +146,13 @@ header .back{grid-column:10/13;justify-self:end}
 @media (hover:hover){.tile .tm{filter:grayscale(1);transition:filter .25s}.tile:hover .tm{filter:none}}
 @media (max-width:760px){.pg8{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Playground: justified rows in original proportions + category filters */
-.pgj{--row:120px;display:flex;flex-wrap:wrap;gap:20px 8px;padding-block:24px 100px}
-.pgj::after{content:"";flex:999 1 0}
+/* regular 8-column grid: equal widths, each item keeps its own height (ratio) */
+.pgj{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:20px 8px;align-items:start;padding-block:24px 100px}
 .pgj .tile{min-width:0}
 .filters{display:flex;gap:14px}
 .filters button{font:inherit;text-transform:inherit;letter-spacing:inherit;background:none;border:0;padding:0;color:var(--soft);cursor:pointer}
 .filters button[aria-pressed="true"],.filters button:hover{color:var(--ink)}
-@media (max-width:760px){.pgj{--row:90px}.filters{gap:10px}}
+@media (max-width:760px){.pgj{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{gap:10px}}
 /* keep tall figures inside the screen: width = allowed height x ratio */
 .fig{width:min(100%,calc(var(--maxh,400vh) * var(--rn,1)))}
 .p-hero .fig{--maxh:74vh;justify-self:center}
@@ -387,7 +387,7 @@ function playground(){
   // Justified rows: every item keeps its own proportions, rows share one height. Black and white until hovered.
   const cats=["All",...new Set(G.map(g=>g[1]))];
   const tile=(g,i)=>{const [a,b]=g[3].split("/").map(Number),r=(a/b).toFixed(4);
-    return `<figure class="tile" data-cat="${g[1]}" style="flex:${r} 1 calc(${r} * var(--row))"><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
+    return `<figure class="tile" data-cat="${g[1]}"><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
   return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="filters">${cats.map((c,i)=>`<button type="button" data-f="${c}"${i?"":' aria-pressed="true"'}>${c}</button>`).join("")}</span></div>
   <section class="pgj" id="pgj">${G.map(tile).join("")}</section>`;
 }
