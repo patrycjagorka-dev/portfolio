@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Font comparison</title>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Geist:wght@100..900&family=Hanken+Grotesk:wght@100..900&family=Inter+Tight:wght@100..900&display=swap">
+<style>
+/* Same sizes and grid as the portfolio, one block per typeface. */
+:root{--ink:#0E0E0E;--soft:#8A8A86;--line:#E2E2DF;--paper:#fff;--g:16px;--xs:clamp(10px,.72vw,12px);--mid:clamp(18px,1.9vw,30px);--big:clamp(26px,2.9vw,52px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);padding:0 var(--g) 80px;-webkit-font-smoothing:antialiased}
+.g12{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+.top{position:sticky;top:0;background:var(--paper);z-index:2;padding:var(--g) 0;font:600 12px/1.2 "Inter Tight",sans-serif;text-transform:uppercase;display:flex;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--ink)}
+.top a{color:inherit;text-decoration:none}.top a:hover{color:var(--soft)}
+.block{padding:56px 0 64px;border-bottom:1px solid var(--ink)}
+.name{font:600 12px/1.2 "Inter Tight",sans-serif;text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:28px}
+.name span{color:var(--soft);text-transform:none;font-weight:500}
+.f{font-size:var(--xs);line-height:1.25;font-weight:500}
+.up{text-transform:uppercase;letter-spacing:.01em;font-weight:600}
+.soft{color:var(--soft)}
+.head{padding-bottom:18px}
+.head .a{grid-column:1/4}.head .b{grid-column:7/9}.head .c{grid-column:10/13;justify-self:end}
+.idx{border-top:1px solid var(--ink)}
+.row{padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
+.row .n{grid-column:1/2}.row .t{grid-column:2/5}.row .d{grid-column:5/9;max-width:80%}.row .k{grid-column:9/12}
+.say{margin-top:40px;align-items:start}
+.say .l{grid-column:1/2}
+.say .st{grid-column:7/11;font-size:var(--mid);line-height:1.12;letter-spacing:-.02em;font-weight:450;margin:0}
+.lead{grid-column:1/9;margin:40px 0 0;font-size:var(--big);line-height:1.02;letter-spacing:-.03em;font-weight:450}
+@media (max-width:760px){.row .d,.row .k,.head .b{display:none}.row .t{grid-column:2/13}.say .st,.lead{grid-column:1/-1}.say .l{display:none}}
+</style>
+</head>
+<body>
+<nav class="top" id="nav"></nav>
+<main id="list"></main>
+<script>
+const FONTS=[
+ ["Switzer","'Switzer'","Fontshare · free incl. commercial","normal"],
+ ["Archivo Narrow (wdth 80)","'Archivo'","Google Fonts · OFL","80%"],
+ ["Geist","'Geist'","Google Fonts · OFL","normal"],
+ ["Hanken Grotesk","'Hanken Grotesk'","Google Fonts · OFL","normal"],
+ ["Inter Tight","'Inter Tight'","Google Fonts · OFL","normal"]
+];
+const P=[
+ ["Sparkz.EQ","A brand world for a kids' emotional wellbeing app, where every feeling gets a shape, a colour and a face.","Brand identity, Art direction"],
+ ["Pauso Ceramics","Identity for a ceramics studio in Warsaw, built around a mug.","Brand identity, Art direction"],
+ ["Granice koloru","Identity for Granice koloru. Tkaniny ikatowe Azji, an exhibition of Asian ikat textiles at the Asia and Pacific Museum in Warsaw.","Exhibition identity, Art direction"],
+ ["Tint","Identity for my own studio, blending vintage imagery with pixels.","Brand identity, Art direction"],
+ ["Przepoczwarzanie","Identity, lettering and animation for Magdalena Zych's exhibition at Rotacyjny Dom Kultury na Jazdowie.","Exhibition identity, Lettering"],
+ ["Przecież nie będę płakać","My own small book about great grief, written and designed by me.","Book design, Art direction"]
+];
+const pad=n=>String(n).padStart(2,"0");
+document.getElementById("nav").innerHTML=FONTS.map((f,i)=>`<a href="#f${i}">${pad(i+1)} ${f[0]}</a>`).join("");
+document.getElementById("list").innerHTML=FONTS.map((f,i)=>`
+<section class="block" id="f${i}">
+ <div class="name">${pad(i+1)} ${f[0]} <span>${f[2]}</span></div>
+ <div class="f" style="font-family:${f[1]},sans-serif;font-stretch:${f[3]}">
+  <div class="head g12 up"><span class="a">Patrycja Górka</span><span class="b soft">06 projects</span><span class="c">← Back to index</span></div>
+  <div class="idx">${P.map((p,j)=>`<div class="row g12"><span class="n up soft">${pad(j+1)}</span><span class="t up">${p[0]}</span><span class="d soft">${p[1]}</span><span class="k soft">${p[2]}</span></div>`).join("")}</div>
+  <div class="say g12"><span class="l up soft">(→01)</span><p class="st">Dyeing ikat leaves the colour slightly blurred, and the closer you look, the softer it gets, like a long exposure in photography.</p></div>
+  <div class="g12"><p class="lead">Patrycja Górka is a designer and art director working across brand, web and exhibitions.</p></div>
+ </div>
+</section>`).join("");
+</script>
+</body>
+</html>
