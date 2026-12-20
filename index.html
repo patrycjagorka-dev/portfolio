@@ -68,7 +68,10 @@ header .back{grid-column:10/13;justify-self:end}
 .cap{display:flex;justify-content:space-between;margin-top:6px}
 
 /* index */
-.stage{display:grid;place-items:center;min-height:calc(100svh - 150px);padding-block:20px}
+.stage{display:grid;place-items:center;min-height:calc(100svh - 200px);padding-block:20px}
+/* table header uses the same columns as the rows: number, name, description, discipline, year */
+.row-h{align-items:baseline}.index h2.row-h .soft{text-transform:uppercase;font-weight:600;letter-spacing:.01em}.row-h .n{grid-column:1/2}.row-h .t{grid-column:2/5}.row-h .d{grid-column:5/9}.row-h .k{grid-column:9/12}.row-h .y{grid-column:12/13;justify-self:end}
+@media (max-width:760px){.row-h .d,.row-h .k{display:none}.row-h .t{grid-column:2/11}}
 .stack{position:relative;width:min(26vw,360px);aspect-ratio:3/4}
 .stack a{position:absolute;inset:0;transition:transform .6s cubic-bezier(.25,.8,.25,1)}
 /* every card is the same 3:4 box; images are cropped to fill it */
@@ -312,8 +315,8 @@ function home(){
   const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="n soft">${num(p)}</span><span class="t">${p.name}</span><span class="d soft">${p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
   return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.flow[0][1],"3/4",null,p.flow[0][4],p.name)}</a>`).join("")}</div>
     <div class="stack-cap up" id="stackcap"></div></div></section>
-  <section class="index"><h2 class="g12 up"><span style="grid-column:1/4">Identities (${pad(P.length)})</span></h2>${rows(P)}</section>
-  ${CFG.web?`<section class="index"><h2 class="g12 up"><span style="grid-column:1/4">Websites (${pad(W.length)})</span></h2>${rows(W)}</section>`:""}`;
+  <section class="index"><h2 class="g12 up row-h"><span class="n soft">(${pad(P.length)})</span><span class="t">Identities</span><span class="d soft">Description</span><span class="k soft">Discipline</span><span class="y soft">Year</span></h2>${rows(P)}</section>
+  ${CFG.web?`<section class="index"><h2 class="g12 up row-h"><span class="n soft">(${pad(W.length)})</span><span class="t">Websites</span><span class="d soft">Description</span><span class="k soft">Discipline</span><span class="y soft">Year</span></h2>${rows(W)}</section>`:""}`;
 }
 let timer;
 function runStack(){
