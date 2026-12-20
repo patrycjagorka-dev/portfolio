@@ -136,6 +136,15 @@ header .back{grid-column:10/13;justify-self:end}
 .about-text ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .about-text a:hover{color:var(--soft)}
 @media (max-width:760px){.about-pair .fig,.about-text{grid-column:1/-1}.about-text{padding-bottom:0}}
+/* Playground contact sheet */
+.pg8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:20px 8px;padding-block:24px 100px}
+.tile{margin:0}
+.tile .tm{aspect-ratio:1;background:color-mix(in srgb,var(--t,#888) 45%,var(--ph));overflow:hidden}
+.tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block}
+.tile figcaption{display:flex;flex-direction:column;gap:2px;margin-top:6px}
+.tile figcaption .soft{text-transform:none;font-weight:500;letter-spacing:0}
+@media (hover:hover){.tile .tm{filter:grayscale(1);transition:filter .25s}.tile:hover .tm{filter:none}}
+@media (max-width:760px){.pg8{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* keep tall figures inside the screen: width = allowed height x ratio */
 .fig{width:min(100%,calc(var(--maxh,400vh) * var(--rn,1)))}
 .p-hero .fig{--maxh:74vh;justify-self:center}
@@ -348,8 +357,11 @@ function project(p){
   <section class="next g12 up"><span class="l soft">Next project</span><a href="#${nx.id}">${nx.name} →</a></section>`;
 }
 function playground(){
-  return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="soft">Exercises, posters, type experiments and things made for myself</span></div>
-  <section class="pg g12">${G.map((g,i)=>fig("",g[3],[`${pad(i+1)} ${g[0]}`,g[1]])).join("")}</section>`;
+  // Contact sheet: 8 square tiles per row, black and white until hovered. Add a file as the 5th field of a G entry (img/... or vid/...mp4).
+  const tile=(g,i)=>{const src=g[4];const m=src?media(src,"1/1",null,g[0]):"";
+    return `<figure class="tile"><div class="tm" style="--t:${g[2]}">${m}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
+  return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="soft">Animations, zines, books, cards, experiments and 35mm photography</span></div>
+  <section class="pg8">${G.map(tile).join("")}</section>`;
 }
 function info(){
   // Original About (big statement + four columns), then a figure pair: portrait on the left, a short text in place of the second figure.
