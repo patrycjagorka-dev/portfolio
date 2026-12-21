@@ -100,11 +100,11 @@ header .back{grid-column:10/13;justify-self:end}
 .p-hero{padding-block:24px 40px}
 .p-hero .fig{grid-column:4/10}
 .p-meta{border-top:1px solid var(--ink);padding-block:10px 60px;row-gap:10px;align-items:start}
-.p-meta .t{grid-column:1/4}.p-meta .k{grid-column:4/7}.p-meta .a{grid-column:7/11;font-size:var(--mid);line-height:1.12;letter-spacing:-.02em;font-weight:450;text-wrap:pretty}
+.p-meta .t{grid-column:1/4}.p-meta .k{grid-column:4/7}.p-meta .a{grid-column:7/13;font-size:var(--mid);line-height:1.12;letter-spacing:-.02em;font-weight:450;text-wrap:pretty}
 .p-meta dl{grid-column:7/11;display:grid;grid-template-columns:auto 1fr;gap:3px 16px;margin:20px 0 0}
 .p-meta dt{color:var(--soft)}.p-meta dd{margin:0}
 .sec{border-top:1px solid var(--ink);padding-block:10px 0;display:flex;justify-content:space-between}
-.flow{row-gap:80px;padding-block:60px 100px;align-items:start}
+.flow{row-gap:clamp(120px,13vw,240px);padding-block:60px 120px;align-items:start}
 .flow .full{grid-column:3/11}
 /* Bleed: an occasional figure that runs margin to margin, for screens with a lot going on */
 .flow .bleed{grid-column:1/-1;--maxh:1000vh;justify-self:stretch}
@@ -114,6 +114,17 @@ header .back{grid-column:10/13;justify-self:end}
 .flow .left{grid-column:1/7}.flow .right{grid-column:7/13}
 .flow .st{grid-column:7/11;font-size:var(--mid);line-height:1.12;letter-spacing:-.02em;font-weight:450;text-wrap:pretty}
 .flow .stn{grid-column:1/2;color:var(--soft)}
+/* Text blocks set like the About page: label above a mid-size statement, in the right half */
+.flow .ftxt{grid-column:7/11;display:flex;flex-direction:column;gap:12px}
+/* Figure beside a text block (as on About): a little narrower than half, the text starts at column 7 */
+.flow .fig.side{grid-column:1/6}
+.flow .ftxt .st{margin:0;max-width:30em}
+/* Bleed figures run edge to edge of the window, past the page margins, with no caption */
+.flow .fig.bleed{width:auto;margin-left:calc(-1*max(var(--g),env(safe-area-inset-left,0px)));margin-right:calc(-1*max(var(--g),env(safe-area-inset-right,0px)))}
+/* Placeholder for a visual still to be made */
+.fig.ph .media{background:var(--line);display:grid;place-items:center}
+.fig.ph .media span{position:static;color:var(--ink);max-width:70%;text-align:center;text-transform:uppercase;letter-spacing:.01em;font-weight:600;font-size:var(--xs)}
+.fig.ph .media span::before{content:"To prepare \2192  "}
 .next{border-top:1px solid var(--ink);padding-block:10px 40px}
 .next .l{grid-column:1/4}.next a{grid-column:7/13;font-size:var(--mid);line-height:1.1;letter-spacing:-.02em;font-weight:450}
 
@@ -193,7 +204,7 @@ a.row .d,a.row .k,a.row .y{color:var(--soft)}
   header .logo{grid-column:1/7}header .back,header .contact{grid-column:7/13}
   .stack{width:62vw}
   .row .d,.row .k{display:none}.row .t{grid-column:1/11}
-  .p-hero .fig,.flow .mid,.flow .full,.flow .left,.flow .right,.flow .st,.pg .fig{grid-column:1/-1}
+  .flow .ftxt,.p-hero .fig,.flow .mid,.flow .full,.flow .left,.flow .right,.flow .st,.pg .fig{grid-column:1/-1}
   .flow .stn{display:none}
   .p-meta>*,.p-meta .a,.p-meta dl,.next .l,.next a{grid-column:1/-1}
   .pg .fig{grid-column:span 6}
@@ -256,26 +267,36 @@ const P=[
   flow:[["hero","img/book-cover.jpg","3581/2253","Cover, spine and back"],
    ["text","A black cover with a single white form and quiet serif type."]]},
  {id:"sparkz",name:"Sparkz.EQ",tint:"#8B4DF0",
-  theme:{paper:"#1F1F26",ink:"#F2F3E6",soft:"#9A9B90",line:"#36373F",ph:"#2A2B33"},
+  // dark theme tried and dropped (2026-12-21): theme:{paper:"#1F1F26",ink:"#F2F3E6",soft:"#9A9B90",line:"#36373F",ph:"#2A2B33"},
   line:"A brand world for a kids' emotional wellbeing app, where every feeling gets a shape, a colour and a face.",
   tags:["Brand identity","Art direction","User experience","Motion"],
-  about:"Sparkz.EQ helps kids at school notice and name how they feel. Made at Widelab, from the first discovery workshop to a prototype tested with educators.",
-  meta:[["Year","2026"],["Client","Sparkz.EQ"],["Agency","Widelab"],["Art direction","Patrycja Górka, Artur Zawiasiński"],["Role","Brand, characters, motion, UX copy, product design"]],
+  about:"Sparkz.EQ is a tablet check-in app kids use at school a few times a week, to notice and name how they feel. Made at Widelab, from the first discovery workshop to a coded prototype tested with educators.",
+  meta:[["Year","2026"],["Client","Sparkz.EQ"],["Agency","Widelab"],["Art direction","Patrycja Górka, Artur Zawiasiński"],["Role","Brand, illustration and mascot, motion, UX copy, product design"]],
   flow:[["hero","img/sparkz2-hero.jpg","1400/900","Check-in on a tablet"],
+   ["side","img/sparkz-sophie.jpg","1200/806","Meet Sophie","What would make a 10-year-old tell an app how they really feel? We designed for one kid: Sophie, 10. Instead of one long survey, she gets a few small cards. Each one takes a minute, she picks which to open, and none of them is required."],
+   ["full","Moodboard and first sketches","16/10","Art direction"],
+   ["text","Every feeling gets a shape, a colour and a face. We built a feeling list from words kids use, gave each feeling a colour and a shape, and made \u201cI don't know\u201d a valid answer. Kids can show how they feel, even when they can't explain it."],
    ["full","img/sparkz2-title.jpg","1400/900","Sparkz.EQ"],
-   ["full","img/sparkz2-palette.jpg","1400/900","Colour palette"],
-   ["text","Everything sits on a dark base so colour can do the talking. Every shade carries a feeling a kid can sense before reading a word."],
+   ["mid","img/sparkz2-type.jpg","1400/900","Typography: Anton and Barlow"],
+   ["side","img/sparkz2-palette.jpg","1400/900","Colour palette","In the dark, colour speaks louder. Everything sits on a dark base, so colour can do the talking: every shade carries a feeling a kid can sense before reading a single word."],
    ["full","vid/cards-eyes-rug.mp4","2800/1972","Characters on purple fur","img/sparkz-cards.jpg"],
-   ["text","Wherever you'd expect a number or a score, there's a friendly face instead."],
+   ["mid","Character sheet: every feeling with its shape, colour and face","4/3","Character system"],
    ["bleed","vid/emotions-steps-v2.mp4","2800/1800","Emotions, step by step"],
+   ["text","Wherever you'd expect a number or a score, there's a friendly face instead."],
    ["full","vid/about-you-sky-loop.mp4","2800/2060","About you"],
-   ["bleed","vid/journey-peek-v2.mp4","2800/800","Journey",null,"bare"],
+   ["bleed","vid/journey-peek-v2.mp4","2800/800","Journey"],
+   ["side","vid/checkins.mp4","2800/2062","Check-ins","We kept asking: would this make a kid feel bad for missing a day? Points and streaks didn't fit. Instead, a shape fills up over time: something nice to come back to, without pressure."],
    ["mid","vid/carousel-v3-figma.mp4","1400/900",""],
-   ["full","vid/checkins.mp4","2800/2062",""],
+   ["text","A hard month shouldn't look like a failing grade. The recap celebrates showing up, not results: every check-in, every note, every time Sophie took a moment for herself."],
    ["bleed","vid/recap-zoom-v14.mp4","2800/1800","Monthly recap"],
-   ["full","img/sparkz2-type.jpg","1400/900","Typography"],
+   ["mid","Classroom poster: \u201cHow do you feel today?\u201d with every character","3/4","Classroom poster"],
+   ["side","Sticker sheet with the characters","1/1","Stickers","Beyond the screen, the characters leave the tablet: on the classroom wall, on a sticker sheet, in a notebook. The same shapes and colours, so a kid recognises a feeling anywhere."],
+   ["full","Feelings journal: cover and one spread","3/2","Feelings journal"],
+   ["pair",["Social post: a character and one line","4/5"],["Social post: an animated feeling","4/5"]],
+   ["mid","Emotion cards for teachers","4/3","Teacher cards"],
+   ["text",T("[Outcome: one line or a quote from testing the prototype with educators]")],
    ["text","On Friday the app falls asleep. See you on Monday, Sophie."],
-   ["full","vid/sleeping-black.mp4","2800/1956","The app asleep","img/sparkz-sleep.jpg"]]},
+   ["bleed","vid/sleeping-black.mp4","2800/1956","The app asleep","img/sparkz-sleep.jpg"]]},
  {id:"tint",name:"Tint",tint:"#1A1A1A",
   line:"Identity for my own studio, blending vintage imagery with pixels.",
   tags:["Brand identity","Art direction","Self-initiated"],
@@ -411,6 +432,7 @@ function media(src,r,poster,alt){
   return `<span>${src}</span>`;
 }
 function fig(src,r,cap,poster,alt,cls=""){
+  if(!isImg(src)&&!isVid(src))cls+=" ph";   // no file yet: a coloured placeholder with the label
   const [ra,rb]=String(r).split("/").map(Number);
   return `<figure class="fig ${cls}" style="--rn:${(ra/(rb||1)).toFixed(4)}"><div class="media" style="--r:${r}"><div class="crop"><i></i><i></i><i></i><i></i></div>${media(src,r,poster,alt)}</div>
   ${dimLine(src)}${cap?`<div class="cap up"><span>${cap[0]}</span><span class="soft">${cap[1]||""}</span></div>`:""}</figure>`;
@@ -440,18 +462,21 @@ function runStack(){
 }
 function project(p){
   const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
-  let f=0,s=0;const figs=p.flow.filter(b=>b[0]!=="text"&&b[5]!=="bare").reduce((n,b)=>n+(b[0]==="pair"?2:1),0);
+  let f=0,s=0;const figs=p.flow.filter(b=>b[0]!=="text"&&b[0]!=="bleed"&&b[5]!=="bare").reduce((n,b)=>n+(b[0]==="pair"?2:1),0);
   const body=p.flow.slice(1).map(b=>{
-    if(b[0]==="text"){s++;return `<span class="stn up">(→${pad(s)})</span><p class="st">${b[1]}</p>`}
+    // Text is set like the About page: a small label above a mid-size statement, in the right half
+    const txt=(t,cls="")=>`<div class="ftxt ${cls}"><span class="stn up soft">(→${pad(s)})</span><p class="st">${t}</p></div>`;
+    if(b[0]==="text"){s++;return txt(b[1])}
+    if(b[0]==="side"){f++;s++;return fig(b[1],b[2],[`Fig. ${pad(f+1)}`,b[3]||""],b[5],b[3],"left side")+txt(b[4],"right")}
     if(b[0]==="pair"){f+=2;return fig(b[1][0],b[1][1],[`Fig. ${pad(f)}`,""],null,"","left")+fig(b[2][0],b[2][1],[`Fig. ${pad(f+1)}`,""],null,"","right")}
     const size={bleed:"bleed",mid:"mid"}[b[0]]||"full";
-    // "bare" (6th item): no number, caption or dimension line; it is left out of the figure count
-    if(b[5]==="bare")return fig(b[1],b[2],null,b[4],b[3],size+" bare");
+    // full-bleed and "bare" (6th item) figures: no number, caption or dimension line, left out of the figure count
+    if(b[5]==="bare"||size==="bleed")return fig(b[1],b[2],null,b[4],b[3],size+" bare");
     f++;return fig(b[1],b[2],[`Fig. ${pad(f+1)}`,b[3]||""],b[4],b[3],size);
   }).join("");
   const h=p.flow[0];
   return `<section class="p-hero g12">${fig(h[1],h[2],[`Fig. 01`,h[3]||""],h[4],p.name)}</section>
-  <section class="p-meta g12"><span class="t up">(${num(p)}) ${p.name}</span><span class="k up soft">${p.tags.join(", ")}</span>
+  <section class="p-meta g12"><span class="t up">(${num(p)}) ${p.name}</span>
     <p class="a">${p.line} ${p.about}</p><dl class="up">${p.meta.map(m=>`<dt>${m[0]}</dt><dd>${m[1]}</dd>`).join("")}</dl></section>
   <div class="sec up"><span>(${pad(figs)}) Figures</span><span class="soft">${pad(figs)}</span></div>
   <section class="flow g12">${body}</section>
