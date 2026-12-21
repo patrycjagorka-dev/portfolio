@@ -108,6 +108,8 @@ header .back{grid-column:10/13;justify-self:end}
 .flow .full{grid-column:3/11}
 /* Bleed: an occasional figure that runs margin to margin, for screens with a lot going on */
 .flow .bleed{grid-column:1/-1;--maxh:1000vh;justify-self:stretch}
+/* Mid: a single figure at the hero size (6 columns), for variety between full-size figures */
+.flow .mid{grid-column:4/10;--maxh:74vh;justify-self:center}
 .flow .left{grid-column:1/7}.flow .right{grid-column:7/13}
 .flow .st{grid-column:7/11;font-size:var(--mid);line-height:1.12;letter-spacing:-.02em;font-weight:450;text-wrap:pretty}
 .flow .stn{grid-column:1/2;color:var(--soft)}
@@ -190,7 +192,7 @@ a.row .d,a.row .k,a.row .y{color:var(--soft)}
   header .logo{grid-column:1/7}header .back,header .contact{grid-column:7/13}
   .stack{width:62vw}
   .row .d,.row .k{display:none}.row .t{grid-column:1/11}
-  .p-hero .fig,.flow .full,.flow .left,.flow .right,.flow .st,.pg .fig{grid-column:1/-1}
+  .p-hero .fig,.flow .mid,.flow .full,.flow .left,.flow .right,.flow .st,.pg .fig{grid-column:1/-1}
   .flow .stn{display:none}
   .p-meta>*,.p-meta .a,.p-meta dl,.next .l,.next a{grid-column:1/-1}
   .pg .fig{grid-column:span 6}
@@ -266,8 +268,9 @@ const P=[
    ["text","Wherever you'd expect a number or a score, there's a friendly face instead."],
    ["bleed","vid/emotions-steps-v2.mp4","2800/1800","Emotions, step by step"],
    ["full","vid/about-you-sky-loop.mp4","2800/2060","About you"],
-   ["full","vid/journey-peek-v2.mp4","2800/800","Journey"],
-   ["pair",["vid/carousel-v3-figma.mp4","1400/900"],["vid/checkins.mp4","2800/2062"]],
+   ["bleed","vid/journey-peek-v2.mp4","2800/800","Journey"],
+   ["mid","vid/carousel-v3-figma.mp4","1400/900",""],
+   ["full","vid/checkins.mp4","2800/2062",""],
    ["bleed","vid/recap-zoom-v14.mp4","2800/1800","Monthly recap"],
    ["full","img/sparkz2-type.jpg","1400/900","Typography"],
    ["text","On Friday the app falls asleep. See you on Monday, Sophie."],
@@ -440,7 +443,7 @@ function project(p){
   const body=p.flow.slice(1).map(b=>{
     if(b[0]==="text"){s++;return `<span class="stn up">(→${pad(s)})</span><p class="st">${b[1]}</p>`}
     if(b[0]==="pair"){f+=2;return fig(b[1][0],b[1][1],[`Fig. ${pad(f)}`,""],null,"","left")+fig(b[2][0],b[2][1],[`Fig. ${pad(f+1)}`,""],null,"","right")}
-    f++;return fig(b[1],b[2],[`Fig. ${pad(f+1)}`,b[3]||""],b[4],b[3],b[0]==="bleed"?"bleed":"full");
+    f++;return fig(b[1],b[2],[`Fig. ${pad(f+1)}`,b[3]||""],b[4],b[3],{bleed:"bleed",mid:"mid"}[b[0]]||"full");
   }).join("");
   const h=p.flow[0];
   return `<section class="p-hero g12">${fig(h[1],h[2],[`Fig. 01`,h[3]||""],h[4],p.name)}</section>
