@@ -164,6 +164,9 @@ header .back{grid-column:10/13;justify-self:end}
 .wrow .t{grid-column:1/3}.wrow .d{grid-column:3/6;text-wrap:pretty}.wrow .k{grid-column:6/8}.wrow .y{grid-column:8/9;justify-self:end}
 a.wrow:hover .t{text-decoration:underline;text-underline-offset:3px}
 @media (max-width:760px){.works .lab,.works .tbl{grid-column:1/-1}.works .lab{margin-bottom:16px}.wrow .d,.wrow .k{display:none}.wrow .t{grid-column:1/8}}
+/* empty cells in the Playground sheet */
+.pgj .gap{min-height:1px}
+@media (max-width:760px){.pgj .gap{display:none}}
 /* keep tall figures inside the screen: width = allowed height x ratio */
 .fig{width:min(100%,calc(var(--maxh,400vh) * var(--rn,1)))}
 .p-hero .fig{--maxh:74vh;justify-self:center}
@@ -418,19 +421,34 @@ function project(p){
   <section class="flow g12">${body}</section>
   <section class="next g12 up"><span class="l soft">Next project</span><a href="#${nx.id}">${nx.name} →</a></section>`;
 }
+// Leave some cells empty so the sheet breathes: rows hold a varying number of pieces (5, 2, 7, 1, ...),
+// placed in fixed pseudo-random columns. Gaps only show in "All"; a filter packs the grid tight.
+function withGaps(tiles){
+  const pattern=[5,2,7,1,6,3,8,2,4,6,1,5,7,3];
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const out=[];let i=0,r=0;
+  while(i<tiles.length){
+    const n=Math.min(pattern[r%pattern.length],tiles.length-i);
+    const cols=[0,1,2,3,4,5,6,7].sort(()=>rnd()-.5).slice(0,n).sort((x,y)=>x-y);
+    for(let c=0;c<8;c++)out.push(cols.includes(c)?tiles[i++]:'<div class="gap" aria-hidden="true"></div>');
+    r++;
+  }
+  return out.join("");
+}
 function playground(){
   // Justified rows: every item keeps its own proportions, rows share one height. Black and white until hovered.
   const present=new Set(G.map(g=>g[1]));const cats=["All",...["Poster","Motion","Experiment","Web","3D","35mm","Print"].filter(c=>present.has(c)),...[...present].filter(c=>!["Poster","Motion","Experiment","Web","3D","35mm","Print"].includes(c))];
   const tile=(g,i)=>{const [a,b]=g[3].split("/").map(Number),r=(a/b).toFixed(4);
     return `<figure class="tile" data-cat="${g[1]}"><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
   return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="filters">${cats.map((c,i)=>`<button type="button" data-f="${c}"${i?"":' aria-pressed="true"'}>${c}</button>`).join("")}</span></div>
-  <section class="pgj" id="pgj">${G.map(tile).join("")}</section>`;
+  <section class="pgj" id="pgj">${withGaps(G.map(tile))}</section>`;
 }
 function bindFilters(){
   const box=document.getElementById("pgj");if(!box)return;
   document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
     document.querySelectorAll(".filters button").forEach(x=>x.removeAttribute("aria-pressed"));b.setAttribute("aria-pressed","true");
     box.querySelectorAll(".tile").forEach(t=>t.hidden=!(b.dataset.f==="All"||t.dataset.cat===b.dataset.f));
+    box.querySelectorAll(".gap").forEach(g=>g.hidden=b.dataset.f!=="All");
   }));
 }
 function info(){
