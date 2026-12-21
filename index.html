@@ -108,6 +108,7 @@ header .back{grid-column:10/13;justify-self:end}
 .flow .full{grid-column:3/11}
 /* Bleed: an occasional figure that runs margin to margin, for screens with a lot going on */
 .flow .bleed{grid-column:1/-1;--maxh:1000vh;justify-self:stretch}
+.fig.bare .dim{display:none}
 /* Mid: a single figure at the hero size (6 columns), for variety between full-size figures */
 .flow .mid{grid-column:4/10;--maxh:74vh;justify-self:center}
 .flow .left{grid-column:1/7}.flow .right{grid-column:7/13}
@@ -255,7 +256,7 @@ const P=[
   flow:[["hero","img/book-cover.jpg","3581/2253","Cover, spine and back"],
    ["text","A black cover with a single white form and quiet serif type."]]},
  {id:"sparkz",name:"Sparkz.EQ",tint:"#8B4DF0",
-  theme:{paper:"#1F2027",ink:"#F2F3E6",soft:"#9A9B90",line:"#36373F",ph:"#2A2B33"},
+  theme:{paper:"#1F1F26",ink:"#F2F3E6",soft:"#9A9B90",line:"#36373F",ph:"#2A2B33"},
   line:"A brand world for a kids' emotional wellbeing app, where every feeling gets a shape, a colour and a face.",
   tags:["Brand identity","Art direction","User experience","Motion"],
   about:"Sparkz.EQ helps kids at school notice and name how they feel. Made at Widelab, from the first discovery workshop to a prototype tested with educators.",
@@ -268,7 +269,7 @@ const P=[
    ["text","Wherever you'd expect a number or a score, there's a friendly face instead."],
    ["bleed","vid/emotions-steps-v2.mp4","2800/1800","Emotions, step by step"],
    ["full","vid/about-you-sky-loop.mp4","2800/2060","About you"],
-   ["bleed","vid/journey-peek-v2.mp4","2800/800","Journey"],
+   ["bleed","vid/journey-peek-v2.mp4","2800/800","Journey",null,"bare"],
    ["mid","vid/carousel-v3-figma.mp4","1400/900",""],
    ["full","vid/checkins.mp4","2800/2062",""],
    ["bleed","vid/recap-zoom-v14.mp4","2800/1800","Monthly recap"],
@@ -439,11 +440,14 @@ function runStack(){
 }
 function project(p){
   const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
-  let f=0,s=0;const figs=p.flow.filter(b=>b[0]!=="text").reduce((n,b)=>n+(b[0]==="pair"?2:1),0);
+  let f=0,s=0;const figs=p.flow.filter(b=>b[0]!=="text"&&b[5]!=="bare").reduce((n,b)=>n+(b[0]==="pair"?2:1),0);
   const body=p.flow.slice(1).map(b=>{
     if(b[0]==="text"){s++;return `<span class="stn up">(→${pad(s)})</span><p class="st">${b[1]}</p>`}
     if(b[0]==="pair"){f+=2;return fig(b[1][0],b[1][1],[`Fig. ${pad(f)}`,""],null,"","left")+fig(b[2][0],b[2][1],[`Fig. ${pad(f+1)}`,""],null,"","right")}
-    f++;return fig(b[1],b[2],[`Fig. ${pad(f+1)}`,b[3]||""],b[4],b[3],{bleed:"bleed",mid:"mid"}[b[0]]||"full");
+    const size={bleed:"bleed",mid:"mid"}[b[0]]||"full";
+    // "bare" (6th item): no number, caption or dimension line; it is left out of the figure count
+    if(b[5]==="bare")return fig(b[1],b[2],null,b[4],b[3],size+" bare");
+    f++;return fig(b[1],b[2],[`Fig. ${pad(f+1)}`,b[3]||""],b[4],b[3],size);
   }).join("");
   const h=p.flow[0];
   return `<section class="p-hero g12">${fig(h[1],h[2],[`Fig. 01`,h[3]||""],h[4],p.name)}</section>
