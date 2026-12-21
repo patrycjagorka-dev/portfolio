@@ -70,19 +70,24 @@ header .back{grid-column:10/13;justify-self:end}
 .cap{display:flex;justify-content:space-between;margin-top:6px}
 
 /* index */
-.stage{display:grid;place-items:center;min-height:calc(100svh - 200px);padding-block:20px}
+/* Equal gap (--deck-gap) from "09 projects" to the top of the deck and from the front card to its caption */
+.stage{--deck-gap:48px;display:grid;place-items:start center;min-height:calc(100svh - 200px);padding:calc(var(--deck-gap) - var(--g)) 0 20px;overflow:hidden}
 /* table header uses the same columns as the rows: number, name, description, discipline, year */
 .row-h{align-items:baseline}.index h2.row-h .soft{text-transform:uppercase;font-weight:600;letter-spacing:.01em}.row-h .l{grid-column:1/3}.row-h .t{grid-column:4/6}.row-h .d{grid-column:6/9}.row-h .k{grid-column:9/12}.row-h .y{grid-column:12/13;justify-self:start}
 @media (max-width:760px){.row-h .d,.row-h .k,.row-h .t{display:none}.row-h .l{grid-column:1/11}}
-.stack{position:relative;width:min(26vw,360px);aspect-ratio:3/4}
-.stack a{position:absolute;inset:0;transition:transform .6s cubic-bezier(.25,.8,.25,1)}
+/* Deck: cards recede upward and get smaller; the front card slides out at the bottom and re-enters at the back */
+.stack{position:relative;width:min(36vw,540px);aspect-ratio:4/3;margin-top:calc(min(36vw,540px)*.2625)} /* room for the back cards: 5 slots × 7% of card height */
+.stack a{position:absolute;inset:0;transform-origin:50% 0;will-change:transform}
+/* Cards behind the front one are grey, like Playground tiles; only the front card is in colour */
+.stack .fig .media{transition:filter .6s}
+.stack a:not(.top) .fig .media{filter:grayscale(1)}
 /* every card is the same 3:4 box; images are cropped to fill it */
 .stack a .fig{width:100%;height:100%}
 .stack .fig .media{position:absolute;inset:0;height:auto;aspect-ratio:auto}
 .stack .dim,.stack .cap{display:none}
 .stack .crop{opacity:0;transition:opacity .3s}
 .stack a.top .crop{opacity:1}
-.stack-cap{margin-top:28px;text-align:center}
+.stack-cap{margin-top:var(--deck-gap);text-align:center}
 .index{border-top:1px solid var(--ink);margin-top:40px}
 .index h2{margin:0;padding-block:10px;border-bottom:1px solid var(--line);font:inherit}
 .row{padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
@@ -202,7 +207,7 @@ a.row .d,a.row .k,a.row .y{color:var(--soft)}
   :root{--g:12px;--xs:11px;--mid:20px}
   header .count{display:none}
   header .logo{grid-column:1/7}header .back,header .contact{grid-column:7/13}
-  .stack{width:62vw}
+  .stack{width:78vw;margin-top:calc(78vw*.2625)}
   .row .d,.row .k{display:none}.row .t{grid-column:1/11}
   .flow .ftxt,.p-hero .fig,.flow .mid,.flow .full,.flow .left,.flow .right,.flow .st,.pg .fig{grid-column:1/-1}
   .flow .stn{display:none}
@@ -442,7 +447,7 @@ const num=p=>pad(LIST.indexOf(p)+1);
 
 function home(){
   const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="t">${p.name}</span><span class="d soft">${p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
-  return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.flow[0][1],"3/4",null,p.flow[0][4],p.name)}</a>`).join("")}</div>
+  return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.flow[0][1],"4/3",null,p.flow[0][4],p.name)}</a>`).join("")}</div>
     <div class="stack-cap up" id="stackcap"></div></div></section>
   <section class="index"><h2 class="g12 up row-h"><span class="l">Identities (${pad(P.length)})</span><span class="t">Project</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></h2>${rows(P)}</section>
   ${CFG.web?`<section class="index"><h2 class="g12 up row-h"><span class="l">Websites (${pad(W.length)})</span><span class="t">Project</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></h2>${rows(W)}</section>`:""}`;
@@ -450,15 +455,42 @@ function home(){
 let timer;
 function runStack(){
   const st=document.getElementById("stack");if(!st)return;
-  const cards=[...st.children];let order=cards.map((_,i)=>i);
-  const cap=document.getElementById("stackcap");
-  const paint=()=>{order.forEach((ci,pos)=>{const c=cards[ci];c.style.zIndex=cards.length-pos;c.classList.toggle("top",pos===0);
-      const rot=[0,-1.5,2,-2.5,1.5,-1][pos%6];c.style.transform=`translate(${pos*4}px,${pos*-3}px) rotate(${pos?rot:0}deg)`;c.style.opacity=1});
-    const p=P.find(x=>x.id===cards[order[0]].dataset.id);cap.textContent=`${num(p)} — ${p.name}`;};
-  paint();
-  const show=id=>{const ci=cards.findIndex(c=>c.dataset.id===id);if(ci<0)return;order=[ci,...order.filter(x=>x!==ci)];paint()};
-  document.querySelectorAll(".row[data-id]").forEach(r=>r.addEventListener("mouseenter",()=>show(r.dataset.id)));
-  if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>{order.push(order.shift());paint()},1950);
+  const cards=[...st.children],N=cards.length,cap=document.getElementById("stackcap");
+  // One clock drives the whole deck, so every step is identical and the loop never drifts.
+  // Each step: hold, then 0.9s of motion. The others move one slot forward; the front card goes straight to the
+  // back slot, hidden under the back card, and the deck uncovers it. A copy of it drops out behind a mask.
+  const HOLD=1300,MOVE=900,T=HOLD+MOVE,DROP=.45;
+  const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+  const slot=x=>`translateY(${(-x*7).toFixed(3)}%) scale(${(1-x*.06).toFixed(4)})`;
+  let t=0,last=null,shown=-1,ghostN=-1;
+  const ghost=document.createElement("a");ghost.className="top";ghost.setAttribute("aria-hidden","true");ghost.tabIndex=-1;
+  ghost.style.cssText="z-index:200;display:none;pointer-events:none";st.appendChild(ghost);
+  const render=()=>{
+    const n=Math.floor(t/T),f=ease(Math.min(Math.max((t-n*T-HOLD)/MOVE,0),1));
+    cards.forEach((c,i)=>{
+      const s=((i-n)%N+N)%N;let tr,clip="none",z;
+      if(s>0){const x=s-f;tr=slot(x);z=100-Math.round(x*10)}
+      else if(f===0){tr=slot(0);z=100}
+      else{tr=slot(N-1);z=0}   // already waiting under the back card; the deck moving forward uncovers it
+      c.style.transform=tr;c.style.clipPath=clip;c.style.zIndex=z;
+      c.classList.toggle("top",s===0?f===0:s===1&&f>0);
+    });
+    // The drop is played by a copy, so the real card can already sit at the back.
+    if(n!==ghostN){ghostN=n;const src=cards[((n%N)+N)%N];ghost.innerHTML=src.innerHTML;ghost.querySelectorAll("video").forEach(v=>{v.muted=true;v.play&&v.play().catch(()=>{})})}
+    if(f>0&&f<DROP*1.6){const y=Math.min(f/(DROP*1.6),1)**2*100;ghost.style.display="";ghost.style.transform=`translateY(${y.toFixed(2)}%)`;
+      ghost.style.clipPath=`inset(-24px -24px calc(${y.toFixed(2)}% - ${(24*(1-y/100)).toFixed(1)}px) -24px)`}
+    else ghost.style.display="none";
+    const front=cards.findIndex((c,i)=>((i-n)%N+N)%N===(f<.5?0:1));
+    if(front!==shown){shown=front;const p=P.find(x=>x.id===cards[front].dataset.id);cap.textContent=`${num(p)} — ${p.name}`}
+  };
+  render();
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const tick=now=>{
+    if(!st.isConnected)return;               // page changed: stop
+    if(last!==null)t+=Math.min(now-last,50); // a background tab resumes where it paused, not mid-jump
+    last=now;render();requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
 }
 function project(p){
   const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
