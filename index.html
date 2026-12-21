@@ -325,7 +325,7 @@ const G_BASE=[
  ["Sofa detail","3D","#2A2E3A","1000/596","pg/sofa-detail.mp4"],
  ["Blur Festival","Web","#CFCFCF","998/1000","pg/blur-mobile.mp4"],
  ["Pierrot","Motion","#C9B98A","1/1","pg/pierrot.mp4"],
- ["Oktopost","Motion","#7A5CF0","1000/814","pg/oktopost-blocks.mp4"],
+ ["Oktopost","Motion","#7A5CF0","4/3","pg/oktopost-blocks.mp4"],
  ["Przepoczwarzanie","Motion","#C23A63","1/1","pg/przep-motion.mp4"],
  ["35mm","35mm","#777","1200/796","pg/35mm-03.jpg"],
  ["Blur Festival","Web","#111","1/1","pg/blur-fourtet.jpg"],
@@ -420,15 +420,15 @@ function project(p){
   <section class="flow g12">${body}</section>
   <section class="next g12 up"><span class="l soft">Next project</span><a href="#${nx.id}">${nx.name} →</a></section>`;
 }
-// Leave some cells empty so the sheet breathes: rows hold a varying number of pieces (5, 2, 7, 1, ...),
+// Leave some cells empty so the sheet breathes: rows hold 3-8 pieces, with work on both halves of every row,
 // placed in fixed pseudo-random columns. Gaps only show in "All"; a filter packs the grid tight.
 function withGaps(tiles){
-  const pattern=[5,2,7,1,6,3,8,2,4,6,1,5,7,3];
+  const pattern=[6,4,7,5,8,4,6,5,7,3,6,8,5];
   let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
   const out=[];let i=0,r=0;
   while(i<tiles.length){
     const n=Math.min(pattern[r%pattern.length],tiles.length-i);
-    const cols=[0,1,2,3,4,5,6,7].sort(()=>rnd()-.5).slice(0,n).sort((x,y)=>x-y);
+    let cols;do{cols=[0,1,2,3,4,5,6,7].sort(()=>rnd()-.5).slice(0,n).sort((x,y)=>x-y)}while(n>1&&!(cols.some(c=>c<4)&&cols.some(c=>c>3)));
     for(let c=0;c<8;c++)out.push(cols.includes(c)?tiles[i++]:'<div class="gap" aria-hidden="true"></div>');
     r++;
   }
