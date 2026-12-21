@@ -40,7 +40,9 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset
 /* header pinned to the grid */
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--paper);padding-block:var(--g)}
 header .logo{grid-column:1/4}
-header .count{grid-column:7/9}
+header .count{grid-column:5/9;justify-self:center}
+header .count:hover{color:var(--ink)}
+header .contact{grid-column:10/13;justify-self:end}
 header .back{grid-column:10/13;justify-self:end}
 
 /* floating nav */
@@ -70,8 +72,8 @@ header .back{grid-column:10/13;justify-self:end}
 /* index */
 .stage{display:grid;place-items:center;min-height:calc(100svh - 200px);padding-block:20px}
 /* table header uses the same columns as the rows: number, name, description, discipline, year */
-.row-h{align-items:baseline}.index h2.row-h .soft{text-transform:uppercase;font-weight:600;letter-spacing:.01em}.row-h .n{grid-column:1/2}.row-h .t{grid-column:2/5}.row-h .d{grid-column:5/9}.row-h .k{grid-column:9/12}.row-h .y{grid-column:12/13;justify-self:end}
-@media (max-width:760px){.row-h .d,.row-h .k{display:none}.row-h .t{grid-column:2/11}}
+.row-h{align-items:baseline}.index h2.row-h .soft{text-transform:uppercase;font-weight:600;letter-spacing:.01em}.row-h .l{grid-column:1/3}.row-h .t{grid-column:4/6}.row-h .d{grid-column:6/9}.row-h .k{grid-column:9/12}.row-h .y{grid-column:12/13;justify-self:start}
+@media (max-width:760px){.row-h .d,.row-h .k,.row-h .t{display:none}.row-h .l{grid-column:1/11}}
 .stack{position:relative;width:min(26vw,360px);aspect-ratio:3/4}
 .stack a{position:absolute;inset:0;transition:transform .6s cubic-bezier(.25,.8,.25,1)}
 /* every card is the same 3:4 box; images are cropped to fill it */
@@ -84,9 +86,15 @@ header .back{grid-column:10/13;justify-self:end}
 .index{border-top:1px solid var(--ink);margin-top:40px}
 .index h2{margin:0;padding-block:10px;border-bottom:1px solid var(--line);font:inherit}
 .row{padding-block:9px;border-bottom:1px solid var(--line);align-items:baseline}
-.row .n{grid-column:1/2}.row .t{grid-column:2/5}.row .d{grid-column:5/9}.row .k{grid-column:9/12}.row .y{grid-column:12/13;justify-self:end}
+/* Table: section label + count in the first two columns, then project, description, discipline, year */
+.row .t{grid-column:4/6}.row .d{grid-column:6/9}.row .k{grid-column:9/12}.row .y{grid-column:12/13;justify-self:start}
 .row:hover{background:var(--ph)}
-.row .d{max-width:80%}
+.row .d{max-width:none}
+/* Desktop table: columns sized to their longest text with one equal gap between them; description takes the rest */
+@media (min-width:761px){
+  .index .row,.index .row-h{grid-template-columns:calc((100% - 11*var(--g))/6 + var(--g)) 17.6em minmax(0,1fr) 20.6em 2.6em;column-gap:clamp(32px,3.7vw,64px)}
+  .row-h .l{grid-column:1}.row-h .t,.row .t{grid-column:2}.row-h .d,.row .d{grid-column:3}.row-h .k,.row .k{grid-column:4}.row-h .y,.row .y{grid-column:5;justify-self:start}
+}
 
 /* project */
 .p-hero{padding-block:24px 40px}
@@ -98,6 +106,8 @@ header .back{grid-column:10/13;justify-self:end}
 .sec{border-top:1px solid var(--ink);padding-block:10px 0;display:flex;justify-content:space-between}
 .flow{row-gap:80px;padding-block:60px 100px;align-items:start}
 .flow .full{grid-column:3/11}
+/* Bleed: an occasional figure that runs margin to margin, for screens with a lot going on */
+.flow .bleed{grid-column:1/-1;--maxh:1000vh;justify-self:stretch}
 .flow .left{grid-column:1/7}.flow .right{grid-column:7/13}
 .flow .st{grid-column:7/11;font-size:var(--mid);line-height:1.12;letter-spacing:-.02em;font-weight:450;text-wrap:pretty}
 .flow .stn{grid-column:1/2;color:var(--soft)}
@@ -168,7 +178,7 @@ a.wrow:hover .t{text-decoration:underline;text-underline-offset:3px}
 .pgj .gap{min-height:1px}
 @media (max-width:760px){.pgj .gap{display:none}}
 /* Works table: description and discipline in full ink */
-a.row .d,a.row .k{color:var(--ink)}
+a.row .d,a.row .k,a.row .y{color:var(--soft)}
 /* keep tall figures inside the screen: width = allowed height x ratio */
 .fig{width:min(100%,calc(var(--maxh,400vh) * var(--rn,1)))}
 .p-hero .fig{--maxh:74vh;justify-self:center}
@@ -177,9 +187,9 @@ a.row .d,a.row .k{color:var(--ink)}
 @media (max-width:760px){
   :root{--g:12px;--xs:11px;--mid:20px}
   header .count{display:none}
-  header .logo{grid-column:1/7}header .back{grid-column:7/13}
+  header .logo{grid-column:1/7}header .back,header .contact{grid-column:7/13}
   .stack{width:62vw}
-  .row .d,.row .k{display:none}.row .t{grid-column:2/11}
+  .row .d,.row .k{display:none}.row .t{grid-column:1/11}
   .p-hero .fig,.flow .full,.flow .left,.flow .right,.flow .st,.pg .fig{grid-column:1/-1}
   .flow .stn{display:none}
   .p-meta>*,.p-meta .a,.p-meta dl,.next .l,.next a{grid-column:1/-1}
@@ -195,8 +205,9 @@ a.row .d,a.row .k{color:var(--ink)}
 
 <header class="g12 up">
   <a class="logo" href="#">Patrycja Górka</a>
-  <span class="count soft" id="count"></span>
+  <a class="count soft" id="count" href="#works"></a>
   <a class="back" id="back" href="#" hidden>← Back to works</a>
+  <a class="contact" id="contact" href="#info">Contact</a>
 </header>
 <main id="app"></main>
 <nav class="pill up" aria-label="Main">
@@ -223,14 +234,14 @@ const P=[
    ["full","img/ikat-window.jpg","4/3"],
    ["full","img/ikat-install.jpg","4/3","Installing the exhibition"]]},
  {id:"przepoczwarzanie",name:"Przepoczwarzanie",tint:"#D2477A",
-  line:"Identity, lettering and animation for Magdalena Zych's exhibition at Rotacyjny Dom Kultury na Jazdowie.",
-  tags:["Exhibition identity","Lettering","Motion"],
-  about:"Przepoczwarzanie was shown at Rotacyjny Dom Kultury na Jazdowie in Warsaw from 26 October to 3 November 2023. The identity includes custom lettering, posters in several formats, a set of postcards and animations shown in the space.",
-  meta:[["Year","2023"],["Artist","Magdalena Zych"],["Venue","Rotacyjny Dom Kultury na Jazdowie, Warsaw"],["Role","Identity, lettering, posters, postcards, animation"]],
+  line:"Identity and animation for Magdalena Zych's exhibition at Rotacyjny Dom Kultury na Jazdowie.",
+  tags:["Exhibition identity","Print","Motion"],
+  about:"Przepoczwarzanie was shown at Rotacyjny Dom Kultury na Jazdowie in Warsaw from 26 October to 3 November 2023. The identity includes posters in several formats, a set of postcards and animations shown in the space.",
+  meta:[["Year","2023"],["Artist","Magdalena Zych"],["Venue","Rotacyjny Dom Kultury na Jazdowie, Warsaw"],["Role","Identity, posters, postcards, animation"]],
   flow:[["hero","img/prz-hero.jpg","1920/1005"],
    ["text","Przepoczwarzanie means metamorphosis, the way a pupa turns into something else. The title goes through the same change: its letters are caught mid-transformation."],
    ["pair",["img/prz-1.jpg","1/1"],["img/prz-2.jpg","1/1"]],
-   ["text","The colours come from Magdalena Zych's paintings. The lettering sits on a pale pink frame laid over her work, so the paintings always stay at the centre."],
+   ["text","The colours come from Magdalena Zych's paintings. The title sits on a pale pink frame laid over her work, so the paintings always stay at the centre."],
    ["pair",["img/prz-3.jpg","1/1"],["img/prz-4.jpg","1/1"]],
    ["text","Every format shares the same frame, from the poster to the postcards and the event banners, and the animations carry it into the space."],
    ["full","img/prz-wide.jpg","1920/1005"]]},
@@ -242,7 +253,7 @@ const P=[
   flow:[["hero","img/book-cover.jpg","3581/2253","Cover, spine and back"],
    ["text","A black cover with a single white form and quiet serif type."]]},
  {id:"sparkz",name:"Sparkz.EQ",tint:"#8B4DF0",
-  theme:{paper:"#1F2027",ink:"#F2F3E6",soft:"#9A9B90",line:"#36373F",ph:"#2A2B33"},layout:"wide",
+  theme:{paper:"#1F2027",ink:"#F2F3E6",soft:"#9A9B90",line:"#36373F",ph:"#2A2B33"},
   line:"A brand world for a kids' emotional wellbeing app, where every feeling gets a shape, a colour and a face.",
   tags:["Brand identity","Art direction","User experience","Motion"],
   about:"Sparkz.EQ helps kids at school notice and name how they feel. Made at Widelab, from the first discovery workshop to a prototype tested with educators.",
@@ -253,10 +264,11 @@ const P=[
    ["text","Everything sits on a dark base so colour can do the talking. Every shade carries a feeling a kid can sense before reading a word."],
    ["full","vid/cards-eyes-rug.mp4","2800/1972","Characters on purple fur","img/sparkz-cards.jpg"],
    ["text","Wherever you'd expect a number or a score, there's a friendly face instead."],
-   ["pair",["vid/emotions-steps-v2.mp4","2800/1800"],["vid/about-you-sky-loop.mp4","2800/2060"]],
+   ["bleed","vid/emotions-steps-v2.mp4","2800/1800","Emotions, step by step"],
+   ["full","vid/about-you-sky-loop.mp4","2800/2060","About you"],
    ["full","vid/journey-peek-v2.mp4","2800/800","Journey"],
    ["pair",["vid/carousel-v3-figma.mp4","1400/900"],["vid/checkins.mp4","2800/2062"]],
-   ["full","vid/recap-zoom-v14.mp4","2800/1800","Monthly recap"],
+   ["bleed","vid/recap-zoom-v14.mp4","2800/1800","Monthly recap"],
    ["full","img/sparkz2-type.jpg","1400/900","Typography"],
    ["text","On Friday the app falls asleep. See you on Monday, Sophie."],
    ["full","vid/sleeping-black.mp4","2800/1956","The app asleep","img/sparkz-sleep.jpg"]]},
@@ -309,14 +321,15 @@ const W=[
 ];
 // MODE: "external" = identity, print, exhibitions (no websites). "widelab" = brand, web, exhibitions.
 const MODE="widelab";
+const EMAIL=""; // e.g. "hello@example.com"; until set, Contact opens the About page
 const CFG={
  external:{order:["granice-koloru","przepoczwarzanie","book","sparkz","tint","pauso"],web:false,
   intro:"Identity, print and exhibitions",
-  lead:"Patrycja Górka is a designer and art director working across identity, print and exhibitions. She builds visual worlds from type, image and motion, made to work on a wall, on paper and on screen.",
-  services:["Art direction","Visual identity","Exhibition graphics","Books and print","Lettering"]},
+  lead:"I'm Patrycja Górka, a designer\u00a0and\u00a0art\u00a0director working across identity, print and exhibitions. I build visual worlds from type, image and motion, made to work on a wall, on paper and on screen.",
+  services:["Art direction","Visual identity","Exhibition graphics","Books and print","Motion"]},
  widelab:{order:["sparkz","pauso","granice-koloru","tint","przepoczwarzanie","book"],web:true,
   intro:"Brand, web and exhibitions",
-  lead:"Patrycja Górka is a designer and art director working across brand, web and exhibitions. She builds visual worlds from type, image and motion and carries them from an identity to a website, a poster or a gallery wall.",
+  lead:"I'm Patrycja Górka, a designer\u00a0and\u00a0art\u00a0director working across brand, web and exhibitions. I build visual worlds from type, image and motion and carries them from an identity to a website, a poster or a gallery wall.",
   services:["Art direction","Brand identity","Websites","Motion","Exhibition graphics"]}
 }[MODE];
 P.sort((a,b)=>CFG.order.indexOf(a.id)-CFG.order.indexOf(b.id));
@@ -372,7 +385,22 @@ const G=G_BASE;
 
 const pad=n=>String(n).padStart(2,"0");
 const isVid=x=>/\.mp4$/.test(x), isImg=x=>/\.(jpe?g|png|webp|gif)$/i.test(x);
-const dims=r=>{const [a,b]=String(r).split("/");return Number(a)>20?`${a} × ${b} px`:`${a} : ${b}`};
+// Dimension line = what the object really is (format, size). Videos also get their loop length, read from the file.
+// Images with no entry show no line. Add real print sizes here, e.g. "Poster · 700 × 1000 mm".
+const FMT={
+ "img/ikat-poster.jpg":"Poster · Press ad","img/ikat-label.jpg":"Object label","img/ikat-glossary.jpg":"Glossary","img/ikat-install.jpg":"Exhibition space",
+ "img/book-cover.jpg":"Book · Cover, spine, back",
+ "img/sparkz2-hero.jpg":"Tablet app · iPad","img/sparkz2-title.jpg":"Key visual","img/sparkz2-type.jpg":"Type specimen",
+ "vid/cards-eyes-rug.mp4":"Characters","vid/emotions-steps-v2.mp4":"Tablet app","vid/about-you-sky-loop.mp4":"Tablet app","vid/journey-peek-v2.mp4":"Tablet app",
+ "vid/carousel-v3-figma.mp4":"Tablet app","vid/checkins.mp4":"Tablet app","vid/recap-zoom-v14.mp4":"Tablet app","vid/sleeping-black.mp4":"Tablet app",
+ "img/pauso-mug.jpg":"Mug","img/pauso-bag.jpg":"Paper bag","img/pauso-pattern.jpg":"Pattern · A4",
+ "img/skpb-hero.jpg":"Website · Desktop 1440","img/skpb-trips.jpg":"Website · Desktop","img/skpb-places.jpg":"Website · Desktop 1440",
+ "img/yestem-hero.jpg":"Website","img/yestem-1.jpg":"Website","img/yestem-2.jpg":"Website","img/taurus-mobile.jpg":"Website · Mobile"
+};
+const dimLine=src=>{const t=FMT[src]||"";return t||isVid(src)?`<div class="dim up" data-f="${t}">${t||"&nbsp;"}</div>`:""};
+const mmss=s=>`${Math.floor(s/60)}:${String(Math.round(s%60)).padStart(2,"0")}`;
+document.addEventListener("loadedmetadata",e=>{const v=e.target,d=v.closest&&v.closest(".fig")?.querySelector(".dim");
+  if(!d||!isFinite(v.duration))return;const t=d.dataset.f;d.textContent=(t?t+" · ":"")+"Loop "+mmss(v.duration)},true);
 function media(src,r,poster,alt){
   if(isVid(src))return `<video src="${src}"${poster?` poster="${poster}"`:""} autoplay muted loop playsinline preload="metadata" aria-label="${alt||""}"></video>`;
   if(isImg(src))return `<img src="${src}" alt="${alt||""}" loading="lazy">`;
@@ -381,17 +409,17 @@ function media(src,r,poster,alt){
 function fig(src,r,cap,poster,alt,cls=""){
   const [ra,rb]=String(r).split("/").map(Number);
   return `<figure class="fig ${cls}" style="--rn:${(ra/(rb||1)).toFixed(4)}"><div class="media" style="--r:${r}"><div class="crop"><i></i><i></i><i></i><i></i></div>${media(src,r,poster,alt)}</div>
-  <div class="dim up">${dims(r)}</div>${cap?`<div class="cap up"><span>${cap[0]}</span><span class="soft">${cap[1]||""}</span></div>`:""}</figure>`;
+  ${dimLine(src)}${cap?`<div class="cap up"><span>${cap[0]}</span><span class="soft">${cap[1]||""}</span></div>`:""}</figure>`;
 }
 const LIST=P.concat(CFG.web?W:[]);
 const num=p=>pad(LIST.indexOf(p)+1);
 
 function home(){
-  const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="n soft">${num(p)}</span><span class="t">${p.name}</span><span class="d soft">${p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
+  const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="t">${p.name}</span><span class="d soft">${p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
   return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.flow[0][1],"3/4",null,p.flow[0][4],p.name)}</a>`).join("")}</div>
     <div class="stack-cap up" id="stackcap"></div></div></section>
-  <section class="index"><h2 class="g12 up row-h"><span class="n soft">(${pad(P.length)})</span><span class="t">Identities</span><span class="d soft">Description</span><span class="k soft">Discipline</span><span class="y soft">Year</span></h2>${rows(P)}</section>
-  ${CFG.web?`<section class="index"><h2 class="g12 up row-h"><span class="n soft">(${pad(W.length)})</span><span class="t">Websites</span><span class="d soft">Description</span><span class="k soft">Discipline</span><span class="y soft">Year</span></h2>${rows(W)}</section>`:""}`;
+  <section class="index"><h2 class="g12 up row-h"><span class="l">Identities (${pad(P.length)})</span><span class="t">Project</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></h2>${rows(P)}</section>
+  ${CFG.web?`<section class="index"><h2 class="g12 up row-h"><span class="l">Websites (${pad(W.length)})</span><span class="t">Project</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></h2>${rows(W)}</section>`:""}`;
 }
 let timer;
 function runStack(){
@@ -412,7 +440,7 @@ function project(p){
   const body=p.flow.slice(1).map(b=>{
     if(b[0]==="text"){s++;return `<span class="stn up">(→${pad(s)})</span><p class="st">${b[1]}</p>`}
     if(b[0]==="pair"){f+=2;return fig(b[1][0],b[1][1],[`Fig. ${pad(f)}`,""],null,"","left")+fig(b[2][0],b[2][1],[`Fig. ${pad(f+1)}`,""],null,"","right")}
-    f++;return fig(b[1],b[2],[`Fig. ${pad(f+1)}`,b[3]||""],b[4],b[3],"full");
+    f++;return fig(b[1],b[2],[`Fig. ${pad(f+1)}`,b[3]||""],b[4],b[3],b[0]==="bleed"?"bleed":"full");
   }).join("");
   const h=p.flow[0];
   return `<section class="p-hero g12">${fig(h[1],h[2],[`Fig. 01`,h[3]||""],h[4],p.name)}</section>
@@ -486,15 +514,21 @@ function route(){
   if(p&&p.theme){Object.entries(p.theme).forEach(([k,v])=>rs.setProperty("--"+k,v));document.documentElement.style.colorScheme="dark"}else{document.documentElement.style.colorScheme=""}
   app.classList.toggle("wide",!!(p&&p.layout==="wide"));
   document.getElementById("back").hidden=view!=="project";
+  // Contact sits top right; on a project page that spot belongs to "Back to works". Set EMAIL to link straight to mail.
+  const ct=document.getElementById("contact");ct.hidden=view==="project";if(EMAIL)ct.href="mailto:"+EMAIL;
   document.getElementById("count").textContent=view==="project"?`${num(p)} / ${pad(LIST.length)}`:`${pad(LIST.length)} projects`;
   document.querySelectorAll(".pill a").forEach(a=>{if(a.dataset.nav===view||(view==="project"&&a.dataset.nav==="home"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("video").forEach(v=>{v.removeAttribute("autoplay");v.pause()});
   keepShort(app);
   if(view==="home")runStack();
   if(view==="playground")bindFilters();
-  window.scrollTo(0,0);
+  // "#works" is the home page scrolled to the Works table (the "09 projects" link in the header)
+  if(h==="works"){const t=document.querySelector(".index");window.scrollTo(0,t.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight)}
+  else window.scrollTo(0,0);
 }
 addEventListener("hashchange",route);route();
+// clicking "09 projects" again while already on #works still scrolls to the table
+document.getElementById("count").addEventListener("click",e=>{if(location.hash==="#works"){e.preventDefault();route()}});
 </script>
 
 </body>
