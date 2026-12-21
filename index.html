@@ -306,39 +306,38 @@ const CFG={
 P.sort((a,b)=>CFG.order.indexOf(a.id)-CFG.order.indexOf(b.id));
 const ALL=CFG.web?P.concat(W):P;
 const G_BASE=[
- ["Pierrot","Poster","#EDE6CF","1/1","pg/pierrot-poster.jpg"],
  ["Pierrot","Motion","#C9B98A","1/1","pg/pierrot.mp4"],
- ["Sztuka latania","Poster","#3D7090","1/1","pg/sztuka-latania.jpg"],
- ["En Pointe","Motion","#C8B9A8","996/1000","pg/en-pointe.mp4"],
- ["Frustrated / Pixel perfect","Experiment","#3F6B3A","1/1","pg/frustrated.jpg"],
- ["Tint × Vogue","Motion","#E8D9C4","994/1000","pg/tint-vogue.mp4"],
- ["Analogue Photography Festival","Motion","#3E5A3A","1000/626","pg/analog-festival.mp4"],
- ["Lifeness","Motion","#F0C24A","458/1000","pg/lifeness.mp4"],
- ["Chairman","Web","#B2ABA2","1200/1196","pg/chairman.jpg"],
- ["Blur Festival","Web","#B8B0E8","994/1000","pg/blur-web.mp4"],
- ["Blur Festival","Web","#222","998/1000","pg/blur-festival.mp4"],
- ["Matcha","Web","#B5A89A","994/1000","pg/matcha.mp4"],
- ["Bizu e-commerce","Web","#2B4BB8","994/1000","pg/bizu.mp4"],
- ["Bottles","3D","#B8D8E0","994/1000","pg/bottles-grid.mp4"],
- ["Bottle","3D","#8C8C8C","1/1","pg/bottle.mp4"],
- ["Greenland sofa","3D","#5B6B4A","1000/712","pg/sofa.mp4"],
- ["Sofa detail","3D","#2A2E3A","1000/596","pg/sofa-detail.mp4"],
  ["35mm","35mm","#777","1200/796","pg/35mm-01.jpg"],
+ ["Chairman","Web","#B2ABA2","1200/1196","pg/chairman.jpg"],
  ["35mm","35mm","#777","1200/796","pg/35mm-02.jpg"],
+ ["Bottles","3D","#B8D8E0","994/1000","pg/bottles-grid.mp4"],
  ["35mm","35mm","#777","1200/796","pg/35mm-03.jpg"],
+ ["Pierrot","Poster","#EDE6CF","1/1","pg/pierrot-poster.jpg"],
  ["35mm","35mm","#777","1200/804","pg/35mm-04.jpg"],
+ ["Frustrated / Pixel perfect","Experiment","#3F6B3A","1/1","pg/frustrated.jpg"],
  ["35mm","35mm","#777","1200/804","pg/35mm-05.jpg"],
+ ["En Pointe","Motion","#C8B9A8","996/1000","pg/en-pointe.mp4"],
  ["35mm","35mm","#777","1200/810","pg/35mm-06.jpg"],
+ ["Blur Festival","Web","#B8B0E8","994/1000","pg/blur-web.mp4"],
  ["35mm","35mm","#777","1200/814","pg/35mm-07.jpg"],
+ ["Bottle","3D","#8C8C8C","1/1","pg/bottle.mp4"],
  ["35mm","35mm","#777","1200/800","pg/35mm-08.jpg"],
+ ["Sztuka latania","Poster","#3D7090","1/1","pg/sztuka-latania.jpg"],
  ["35mm","35mm","#777","1200/816","pg/35mm-09.jpg"],
+ ["Tint × Vogue","Motion","#E8D9C4","994/1000","pg/tint-vogue.mp4"],
  ["35mm","35mm","#777","1200/810","pg/35mm-10.jpg"],
+ ["Blur Festival","Web","#222","998/1000","pg/blur-festival.mp4"],
  ["35mm","35mm","#777","1200/810","pg/35mm-11.jpg"],
+ ["Greenland sofa","3D","#5B6B4A","1000/712","pg/sofa.mp4"],
  ["35mm","35mm","#777","1200/810","pg/35mm-12.jpg"],
+ ["Analogue Photography Festival","Motion","#3E5A3A","1000/626","pg/analog-festival.mp4"],
  ["35mm","35mm","#777","1168/1200","pg/35mm-13.jpg"],
+ ["Matcha","Web","#B5A89A","994/1000","pg/matcha.mp4"],
+ ["Sofa detail","3D","#2A2E3A","1000/596","pg/sofa-detail.mp4"],
+ ["Bizu e-commerce","Web","#2B4BB8","994/1000","pg/bizu.mp4"],
 ];
-// TEMP: repeated three times to preview a fuller Playground. Replace with the real list when more work arrives.
-const G=G_BASE.concat(G_BASE,G_BASE);
+// Mixed order: categories rotate and photographs alternate with other work.
+const G=G_BASE;
 
 
 const pad=n=>String(n).padStart(2,"0");
@@ -395,7 +394,7 @@ function project(p){
 }
 function playground(){
   // Justified rows: every item keeps its own proportions, rows share one height. Black and white until hovered.
-  const cats=["All",...new Set(G.map(g=>g[1]))];
+  const present=new Set(G.map(g=>g[1]));const cats=["All",...["Poster","Motion","Experiment","Web","3D","35mm","Print"].filter(c=>present.has(c)),...[...present].filter(c=>!["Poster","Motion","Experiment","Web","3D","35mm","Print"].includes(c))];
   const tile=(g,i)=>{const [a,b]=g[3].split("/").map(Number),r=(a/b).toFixed(4);
     return `<figure class="tile" data-cat="${g[1]}"><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
   return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="filters">${cats.map((c,i)=>`<button type="button" data-f="${c}"${i?"":' aria-pressed="true"'}>${c}</button>`).join("")}</span></div>
