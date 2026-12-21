@@ -153,6 +153,17 @@ header .back{grid-column:10/13;justify-self:end}
 .filters button{font:inherit;text-transform:inherit;letter-spacing:inherit;background:none;border:0;padding:0;color:var(--soft);cursor:pointer}
 .filters button[aria-pressed="true"],.filters button:hover{color:var(--ink)}
 @media (max-width:760px){.pgj{grid-template-columns:repeat(3,minmax(0,1fr))}.filters{gap:10px}}
+/* Works index: label left, table right */
+.works{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);border-top:1px solid var(--ink);padding-top:14px;margin-top:40px}
+.works + .works{margin-top:72px}
+.works .lab{grid-column:1/5}
+.works .lab h2{font:450 var(--mid)/1.05 var(--sans);letter-spacing:-.02em;margin:0 0 6px}
+.works .tbl{grid-column:5/13}
+.wrow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--g);padding-block:14px;border-bottom:1px solid var(--line);align-items:baseline}
+.wrow.h{padding-block:0 10px;border-bottom-color:var(--ink)}
+.wrow .t{grid-column:1/3}.wrow .d{grid-column:3/6;text-wrap:pretty}.wrow .k{grid-column:6/8}.wrow .y{grid-column:8/9;justify-self:end}
+a.wrow:hover .t{text-decoration:underline;text-underline-offset:3px}
+@media (max-width:760px){.works .lab,.works .tbl{grid-column:1/-1}.works .lab{margin-bottom:16px}.wrow .d,.wrow .k{display:none}.wrow .t{grid-column:1/8}}
 /* keep tall figures inside the screen: width = allowed height x ratio */
 .fig{width:min(100%,calc(var(--maxh,400vh) * var(--rn,1)))}
 .p-hero .fig{--maxh:74vh;justify-self:center}
@@ -180,11 +191,11 @@ header .back{grid-column:10/13;justify-self:end}
 <header class="g12 up">
   <a class="logo" href="#">Patrycja Górka</a>
   <span class="count soft" id="count"></span>
-  <a class="back" id="back" href="#" hidden>← Back to index</a>
+  <a class="back" id="back" href="#" hidden>← Back to works</a>
 </header>
 <main id="app"></main>
 <nav class="pill up" aria-label="Main">
-  <a href="#" data-nav="home"><sup>01</sup>Index</a>
+  <a href="#" data-nav="home"><sup>01</sup>Works</a>
   <a href="#playground" data-nav="playground"><sup>02</sup>Playground</a>
   <a href="#info" data-nav="info"><sup>03</sup>About</a>
   <span class="clock" id="clock">PL --:--</span>
@@ -368,11 +379,15 @@ const LIST=P.concat(CFG.web?W:[]);
 const num=p=>pad(LIST.indexOf(p)+1);
 
 function home(){
-  const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="n soft">${num(p)}</span><span class="t">${p.name}</span><span class="d soft">${p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
+  // Works list: section name on the left (cols 1-4), table on the right (cols 5-12), like a printed index.
+  const yr=p=>(p.meta.find(m=>m[0]==="Year")||["","—"])[1];
+  const rows=arr=>arr.map(p=>`<a class="wrow" href="#${p.id}" data-id="${p.id}"><span class="t up"><span class="soft">${num(p)}</span>&nbsp;&nbsp;${p.name}</span><span class="d soft">${p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="y soft">${yr(p)}</span></a>`).join("");
+  const head=`<div class="wrow h up soft"><span class="t">No. &nbsp;Project</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></div>`;
+  const block=(title,arr)=>`<section class="works"><div class="lab"><h2>${title}</h2><span class="soft up">(${pad(arr.length)})</span></div><div class="tbl">${head}${rows(arr)}</div></section>`;
   return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.flow[0][1],"3/4",null,p.flow[0][4],p.name)}</a>`).join("")}</div>
     <div class="stack-cap up" id="stackcap"></div></div></section>
-  <section class="index"><h2 class="g12 up row-h"><span class="n soft">(${pad(P.length)})</span><span class="t">Identities</span><span class="d soft">Description</span><span class="k soft">Discipline</span><span class="y soft">Year</span></h2>${rows(P)}</section>
-  ${CFG.web?`<section class="index"><h2 class="g12 up row-h"><span class="n soft">(${pad(W.length)})</span><span class="t">Websites</span><span class="d soft">Description</span><span class="k soft">Discipline</span><span class="y soft">Year</span></h2>${rows(W)}</section>`:""}`;
+  ${block("Identities",P)}
+  ${CFG.web?block("Websites",W):""}`;
 }
 let timer;
 function runStack(){
@@ -384,7 +399,7 @@ function runStack(){
     const p=P.find(x=>x.id===cards[order[0]].dataset.id);cap.textContent=`${num(p)} — ${p.name}`;};
   paint();
   const show=id=>{const ci=cards.findIndex(c=>c.dataset.id===id);if(ci<0)return;order=[ci,...order.filter(x=>x!==ci)];paint()};
-  document.querySelectorAll(".row[data-id]").forEach(r=>r.addEventListener("mouseenter",()=>show(r.dataset.id)));
+  document.querySelectorAll(".wrow[data-id]").forEach(r=>r.addEventListener("mouseenter",()=>show(r.dataset.id)));
   if(!matchMedia("(prefers-reduced-motion: reduce)").matches)timer=setInterval(()=>{order.push(order.shift());paint()},1950);
 }
 function project(p){
@@ -435,7 +450,7 @@ function info(){
 }
 const ABOUT_BIO="I started in digital products and moved towards identity, print and exhibitions, where a single idea has to hold on a wall, on paper and on screen. Outside client work I make my own books, zines and analogue photographs.";
 const SHORT=/(?<=^|[\s (])(a|an|the|of|to|in|on|at|by|for|and|or|&|i|w|z|o|u|we|na|do) +/gi;
-function keepShort(root){root.querySelectorAll(".st,.a,.lead,.row .d").forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(SHORT,"$1 ")})}
+function keepShort(root){root.querySelectorAll(".st,.a,.lead,.row .d,.wrow .d").forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(SHORT,"$1 ")})}
 function tick(){try{const t=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"}).format(new Date());document.getElementById("clock").textContent="PL "+t}catch(e){}}
 tick();setInterval(tick,20000);
 
