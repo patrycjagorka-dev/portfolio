@@ -5,6 +5,27 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Patrycja Górka, designer and art director working across brand, web and exhibitions.">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
+<style id="tracking">/* looser tracking for the small uppercase labels (table, header, captions, nav) */
+.up,.index h2.row-h .soft,.fig.ph .media span{letter-spacing:.05em!important}
+</style>
+<style id="case">/* Project pages: sticky info column on the left, tight image grid on the right */
+.aa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,14fr);column-gap:var(--g);align-items:start;padding-block:8px 120px}
+.aa-info{position:sticky;top:calc(var(--hh,48px) + 8px);display:flex;flex-direction:column;gap:22px;padding-right:8px}
+/* Title at the About H2 size (--mid), sentence case; description sits 14px under it, the list 32px under the description */
+.aa-info .nm{margin-bottom:-8px;font-size:var(--mid);line-height:1.02;letter-spacing:-.02em;font-weight:450}
+/* the column fills the screen height so "Next" sits on the bottom margin */
+@media (min-width:761px){.aa-info{height:calc(100svh - var(--hh,48px) - 8px - var(--g))}.aa-info a.nx{margin-top:auto}}
+.aa-info p{margin:0;font-size:13px;line-height:1.3;font-weight:450;max-width:26em;text-wrap:pretty}
+.aa-info dl{display:grid;grid-template-columns:1fr 1.3fr;gap:6px 12px;margin:0;font-size:12px;line-height:1.25}
+.aa-info>dl{margin-top:10px}.aa-info dt{color:var(--soft)}.aa-info dd{margin:0}
+.aa-info dd a{text-decoration:none}.aa-info dd a:hover{text-decoration:underline;text-underline-offset:2px}
+.aa-info .lbl{color:var(--soft);font-size:12px;margin-bottom:-14px}
+.aa-info a.nx{font-size:12px;text-transform:uppercase;font-weight:600;letter-spacing:.05em}
+.aa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.aa-grid .fig{margin:0}.aa-grid .full{grid-column:1/-1}
+.aa-grid .fig .dim,.aa-grid .fig .cap,.aa-grid .crop{display:none}
+@media (max-width:760px){.aa{grid-template-columns:1fr;row-gap:24px}.aa-info{position:static}}
+</style>
 <title>Patrycja Górka</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://api.fontshare.com">
@@ -16,7 +37,7 @@
 :root{
   --paper:#FFFFFF;
   --ink:#0E0E0E;
-  --soft:#8A8A86;
+  --soft:#0E0E0E /* no grey text: everything in ink (2026-12-23) */;
   --line:#E2E2DF;
   --ph:#F1F1EE;
   --sans:"Switzer","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
@@ -24,8 +45,8 @@
   --xs:clamp(10px,.72vw,12px);
   --mid:clamp(18px,1.9vw,30px);
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E0E0E;--ink:#EDEDEA;--soft:#7E7E7A;--line:#262625;--ph:#1A1A19;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0E0E0E;--ink:#EDEDEA;--soft:#7E7E7A;--line:#262625;--ph:#1A1A19;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0E0E0E;--ink:#EDEDEA;--soft:#EDEDEA;--line:#262625;--ph:#1A1A19;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0E0E0E;--ink:#EDEDEA;--soft:#EDEDEA;--line:#262625;--ph:#1A1A19;color-scheme:dark}
 
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:500 var(--xs)/1.25 var(--sans);-webkit-font-smoothing:antialiased;
@@ -306,7 +327,7 @@ const P=[
   line:"Identity for my own studio, blending vintage imagery with pixels.",
   tags:["Brand identity","Art direction","Self-initiated"],
   about:"Tint is my own design studio. The identity is built from one pixel construction and used across social media and print.",
-  meta:[["Year","2023"],["Client","Own studio"],["Role","Identity, type system, art direction"]],
+  meta:[["Year","2023"],["Client","Own studio"],["Role","Identity, typography, art direction"]],
   flow:[["hero","img/tint-color.jpg","1/1"],
    ["text","Ideas that could look opposite become complementary: technical language combined with femininity. Old Vogue postcards were the starting point."],
    ["pair",["img/tint-bw.jpg","1/1"],["img/tint-grid.jpg","1/1"]],
@@ -492,7 +513,50 @@ function runStack(){
   };
   requestAnimationFrame(tick);
 }
+
+// Project pages: sticky info column on the left, a tight image grid on the right. Sparkz.EQ has a hand-picked order:
+// (one wide 4:3, then two portrait 3:4 side by side, 8px gaps, no captions).
+const AA={sparkz:[["F",0],["P",1,2],["F",4],["P",5,6],["F",7],["P",8,13],["F",9],["P",14,21],["F",11],["F",12,"2800/800"],["P",17,18],["F",19],["P",[20,0],[20,1]],["F",16],["F",24]]};
+
+
+// Every other project: same rhythm built automatically from its flow. Wide pictures go full width (4:3, or their own
+// ratio when very wide); the next slot takes two side by side at 3:4. A tall picture never gets a full-width 4:3 crop.
+function autoGrid(p){
+  const items=[];
+  p.flow.forEach(b=>{if(b[0]==="text")return;
+    if(b[0]==="pair"){items.push([b[1][0],b[1][1],null,""],[b[2][0],b[2][1],null,""]);return}
+    items.push([b[1],b[2],b[0]==="side"?b[5]:b[4],b[3]||""])});
+  const ratio=r=>{const [a,c]=String(r).split("/").map(Number);return a/(c||1)};
+  const t=(it,r,cls)=>fig(it[0],r,null,isImg(it[2]||"")?it[2]:null,it[3]||p.name,cls);
+  const out=[];let want="F";
+  while(items.length){
+    if(want==="F"){
+      const i=items.slice(0,3).findIndex(it=>ratio(it[1])>=1);
+      if(i>=0){const [it]=items.splice(i,1);const r=ratio(it[1]);out.push(t(it,r>1.8?it[1]:"4/3","full"))}
+      else if(items.length>1)out.push(t(items.shift(),"3/4","half")+t(items.shift(),"3/4","half"));
+      else{const it=items.shift();out.push(t(it,it[1],"full"))}
+      want="P";
+    }else{
+      if(items.length>1)out.push(t(items.shift(),"3/4","half")+t(items.shift(),"3/4","half"));
+      else{const it=items.shift();out.push(t(it,ratio(it[1])>1.8?it[1]:"4/3","full"))}
+      want="F";
+    }
+  }
+  return out.join("");
+}
+// Names in the project lists that link out. Only addresses already used elsewhere on the site.
+const LINKS={"Asia and Pacific Museum":"https://muzeumazji.pl/","Magdalena Zych":"https://www.magdalenazych.com/","Widelab":"https://www.widelab.co/"};
+function atelier(p){
+  const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
+  const item=ref=>{if(Array.isArray(ref)){const b=p.flow[ref[0]][ref[1]+1];return [b[0],b[0]]}const b=p.flow[ref];return [b[1],b[3]||b[1],b[0]==="side"?b[5]:b[4]]};
+  const tile=(ref,r,cls)=>{const [src,alt,poster]=item(ref);return fig(src,r,null,isImg(poster||"")?poster:null,alt,cls)};
+  const grid=AA[p.id]?AA[p.id].map(([k,a,b])=>k==="F"?tile(a,typeof b==="string"?b:"4/3","full"):tile(a,"3/4","half")+tile(b,"3/4","half")).join(""):autoGrid(p);
+  return `<section class="aa"><aside class="aa-info"><span class="nm">${p.name}</span><p>${[p.line,p.about].filter(Boolean).join(" ")}</p>
+    <dl>${p.meta.map(m=>`<dt>${m[0]}</dt><dd>${LINKS[m[1]]?`<a href="${LINKS[m[1]]}" target="_blank" rel="noopener">${m[1]}</a>`:m[1]}</dd>`).join("")}</dl>
+    <a class="nx" href="#${nx.id}">Next: ${nx.name} →</a></aside><div class="aa-grid">${grid}</div></section>`;
+}
 function project(p){
+  return atelier(p);
   const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
   let f=0,s=0;const figs=p.flow.filter(b=>b[0]!=="text"&&b[0]!=="bleed"&&b[5]!=="bare").reduce((n,b)=>n+(b[0]==="pair"?2:1),0);
   const body=p.flow.slice(1).map(b=>{
@@ -583,7 +647,7 @@ function route(){
   document.getElementById("count").textContent=view==="project"?`${num(p)} / ${pad(LIST.length)}`:`${pad(LIST.length)} projects`;
   document.querySelectorAll(".pill a").forEach(a=>{if(a.dataset.nav===view||(view==="project"&&a.dataset.nav==="home"))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("video").forEach(v=>{v.removeAttribute("autoplay");v.pause()});
-  keepShort(app);
+  keepShort(app);document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
   if(view==="home")runStack();
   if(view==="playground")bindFilters();
   // "#works" is the home page scrolled to the Works table (the "09 projects" link in the header)
