@@ -10,17 +10,17 @@
 </style>
 <style id="case">/* Project pages: sticky info column on the left, tight image grid on the right */
 .aa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,14fr);column-gap:var(--g);align-items:start;padding-block:8px 120px}
-.aa-info{position:sticky;top:calc(var(--hh,48px) + 8px);display:flex;flex-direction:column;gap:22px;padding-right:8px}
+.aa-info{position:sticky;top:calc(var(--hh,48px) + 8px);display:flex;flex-direction:column;gap:16px;padding-right:8px}
 /* Title at the About H2 size (--mid), sentence case; description sits 14px under it, the list 32px under the description */
-.aa-info .nm{margin-bottom:-8px;font-size:var(--mid);line-height:1.02;letter-spacing:-.02em;font-weight:450}
+.aa-info .nm{margin:0;font-size:11.5px;line-height:1.15;letter-spacing:0;font-weight:450}
 /* the column fills the screen height so "Next" sits on the bottom margin */
 @media (min-width:761px){.aa-info{height:calc(100svh - var(--hh,48px) - 8px - var(--g))}.aa-info a.nx{margin-top:auto}}
-.aa-info p{margin:0;font-size:13px;line-height:1.3;font-weight:450;max-width:26em;text-wrap:pretty}
-.aa-info dl{display:grid;grid-template-columns:1fr 1.3fr;gap:6px 12px;margin:0;font-size:12px;line-height:1.25}
-.aa-info>dl{margin-top:10px}.aa-info dt{color:var(--soft)}.aa-info dd{margin:0}
+.aa-info p{margin:0;font-size:11.5px;line-height:1.15;font-weight:450;max-width:29em;text-wrap:pretty}
+.aa-info dl{display:grid;grid-template-columns:1fr 1.3fr;gap:4px 12px;margin:0;font-size:11.5px;line-height:1.15}
+.aa-info dt{color:var(--soft)}.aa-info dd{margin:0}
 .aa-info dd a{text-decoration:none}.aa-info dd a:hover{text-decoration:underline;text-underline-offset:2px}
 .aa-info .lbl{color:var(--soft);font-size:12px;margin-bottom:-14px}
-.aa-info a.nx{font-size:12px;text-transform:uppercase;font-weight:600;letter-spacing:.05em}
+.aa-info a.nx{font-size:11.5px;text-transform:uppercase;font-weight:600;letter-spacing:.05em}
 .aa-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .aa-grid .fig{margin:0}.aa-grid .full{grid-column:1/-1}
 .aa-grid .fig .dim,.aa-grid .fig .cap,.aa-grid .crop{display:none}
@@ -28,9 +28,8 @@
 </style>
 <title>Patrycja Górka</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Inter+Tight:wght@400..700&display=swap">
 <style>
 /* Layout: a print sheet. 12 columns, 16px gutters and margins, everything pinned to columns.
    One tiny uppercase size for labels, images carry the scale, crop marks and dimension lines around figures. */
@@ -40,7 +39,8 @@
   --soft:#0E0E0E /* no grey text: everything in ink (2026-12-23) */;
   --line:#E2E2DF;
   --ph:#F1F1EE;
-  --sans:"Switzer","Inter Tight","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --sans:"Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --display:"Inter Tight","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;  /* big text only */
   --g:16px;              /* gutter and page margin */
   --xs:clamp(10px,.72vw,12px);
   --mid:clamp(18px,1.9vw,30px);
@@ -239,6 +239,27 @@ a.row .d,a.row .k,a.row .y{color:var(--soft)}
 }
 @media (prefers-reduced-motion:reduce){.stack a{transition:none}}
 </style>
+<style id="type">
+/* Inter for small text (optical sizes on), Inter Tight for the big lines */
+body{font-optical-sizing:auto}
+.p-meta .a,.flow .st,.next a,.about .lead,.about-text .st,.works .lab h2{font-family:var(--display)}
+</style>
+<style id="about-grey">
+/* Grey only for the About section labels (Services, Collaborations...) */
+:root{--label:#8A8A86}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--label:#7E7E7A}}
+:root[data-theme="dark"]{--label:#7E7E7A}
+.about h3,.about-text h3{color:var(--label)}
+</style>
+<style id="table">
+/* Works table: one table, four equal columns (project, description, discipline, year), one size, sentence case */
+.index .row,.index .row-h{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g)}
+.index .row,.index .row-h,.index .row *,.index .row-h *{font-size:11.5px!important;line-height:1.15;font-weight:450!important;text-transform:none!important;letter-spacing:0!important;color:var(--ink)}
+.index .row-h .t,.index .row .t{grid-column:1}.index .row-h .d,.index .row .d{grid-column:2}.index .row-h .k,.index .row .k{grid-column:3}.index .row-h .y,.index .row .y{grid-column:4;justify-self:start}
+.index .row .d{max-width:30em;padding-right:var(--g);text-wrap:pretty}
+.index .row{align-items:start}
+@media (max-width:760px){.index .row .t,.index .row-h .t{grid-column:1/4}}
+</style>
 </head>
 <body>
 
@@ -261,6 +282,7 @@ a.row .d,a.row .k,a.row .y{color:var(--soft)}
 const T=s=>`<span class="todo">${s}</span>`;
 const P=[
  {id:"granice-koloru",name:"Granice koloru",tint:"#D9467E",
+  short:"Exhibition of Asian ikat textiles, Asia and Pacific Museum.",
   line:"Identity for Granice koloru. Tkaniny ikatowe Azji, an exhibition of Asian ikat textiles at the Asia and Pacific Museum in Warsaw.",
   tags:["Exhibition identity","Art direction","Print"],
   about:"Granice koloru (Borders of Colour) runs at the Asia and Pacific Museum in Warsaw from 26 November 2026 to 30 April 2027. The identity covers the poster and press ads, bilingual wall texts and object labels, a small glossary of terms and printed invitations.",
@@ -272,8 +294,16 @@ const P=[
    ["pair",["img/ikat-glossary.jpg","3/4"],["img/ikat-binder.jpg","3/4"]],
    ["text","The same system runs through a small glossary of terms, the object labels, the posters and the printed invitations."],
    ["full","img/ikat-window.jpg","4/3"],
-   ["full","img/ikat-install.jpg","4/3","Installing the exhibition"]]},
+   ["full","img/ikat-install.jpg","4/3","Installing the exhibition"],
+   ["full","Exhibition view: textiles and wall texts","4/3"],
+   ["pair",["Book: cover","3/4"],["Book: a spread","3/4"]],
+   ["full","Book: spreads laid out","4/3"],
+   ["pair",["Glossary: a spread","3/4"],["Posters in the city","3/4"]],
+   ["full","Exhibition view: a gallery room","4/3"],
+   ["pair",["Social media: a post","3/4"],["Social media: a story","3/4"]],
+   ["full","Exhibition view: detail of a label next to a textile","4/3"]]},
  {id:"przepoczwarzanie",name:"Przepoczwarzanie",tint:"#D2477A",
+  short:"Exhibition by Magdalena Zych, Warsaw.",
   line:"Identity and animation for Magdalena Zych's exhibition at Rotacyjny Dom Kultury na Jazdowie.",
   tags:["Exhibition identity","Print","Motion"],
   about:"Przepoczwarzanie was shown at Rotacyjny Dom Kultury na Jazdowie in Warsaw from 26 October to 3 November 2023. The identity includes posters in several formats, a set of postcards and animations shown in the space.",
@@ -284,15 +314,25 @@ const P=[
    ["text","The colours come from Magdalena Zych's paintings. The title sits on a pale pink frame laid over her work, so the paintings always stay at the centre."],
    ["pair",["img/prz-3.jpg","1/1"],["img/prz-4.jpg","1/1"]],
    ["text","Every format shares the same frame, from the poster to the postcards and the event banners, and the animations carry it into the space."],
-   ["full","img/prz-wide.jpg","1920/1005"]]},
+   ["full","img/prz-wide.jpg","1920/1005"],
+   ["full","Animation playing in the space","4/3"],
+   ["pair",["Postcards: the full set","3/4"],["Postcard: front and back","3/4"]],
+   ["full","Posters on the street","4/3"],
+   ["pair",["Banner on the building","3/4"],["Exhibition opening","3/4"]],
+   ["full","Exhibition view with the paintings","4/3"]]},
  {id:"book",name:"Przecież nie będę płakać",tint:"#5F5F5C",
+  short:"Book about grief.",
   line:"My own small book about great grief, written and designed by me.",
-  tags:["Book design","Art direction","Self-published"],
-  about:"A self-published book, printed in a small run of about 20 copies.",
-  meta:[["Year","2026"],["Edition","About 20 copies"],["Publisher","Self-published"],["Role","Writing, book design, art direction"]],
+  tags:["Book design","Art direction"],
+  about:"A small run of about 20 copies.",
+  meta:[["Year","2026"],["Edition","About 20 copies"],["Role","Writing, book design, art direction"]],
   flow:[["hero","img/book-cover.jpg","3581/2253","Cover, spine and back"],
-   ["text","A black cover with a single white form and quiet serif type."]]},
+   ["text","A black cover with a single white form and quiet serif type."],
+   ["pair",["The book in hand","3/4"],["Spine and edge","3/4"]],
+   ["full","An open spread","4/3"],
+   ["pair",["Detail: a page","3/4"],["The whole edition stacked","3/4"]]]},
  {id:"sparkz",name:"Sparkz.EQ",tint:"#8B4DF0",
+  short:"Brand world for a kids' wellbeing app.",
   // dark theme tried and dropped (2026-12-21): theme:{paper:"#1F1F26",ink:"#F2F3E6",soft:"#9A9B90",line:"#36373F",ph:"#2A2B33"},
   line:"A brand world for a kids' emotional wellbeing app, where every feeling gets a shape, a colour and a face.",
   tags:["Brand identity","Art direction","User experience","Motion"],
@@ -324,15 +364,22 @@ const P=[
    ["text","On Friday the app falls asleep. See you on Monday, Sophie."],
    ["bleed","vid/sleeping-black.mp4","2800/1956","The app asleep","img/sparkz-sleep.jpg"]]},
  {id:"tint",name:"Tint",tint:"#1A1A1A",
-  line:"Identity for my own studio, blending vintage imagery with pixels.",
-  tags:["Brand identity","Art direction","Self-initiated"],
-  about:"Tint is my own design studio. The identity is built from one pixel construction and used across social media and print.",
-  meta:[["Year","2023"],["Client","Own studio"],["Role","Identity, typography, art direction"]],
+  short:"Identity for a design studio.",
+  line:"Identity for Tint, a design studio, blending vintage imagery with pixels.",
+  tags:["Brand identity","Art direction","Print"],
+  about:"Tint is a design studio. The identity is built from one pixel construction and used across social media and print.",
+  meta:[["Year","2023"],["Client","Tint"],["Role","Identity, typography, art direction"]],
   flow:[["hero","img/tint-color.jpg","1/1"],
    ["text","Ideas that could look opposite become complementary: technical language combined with femininity. Old Vogue postcards were the starting point."],
    ["pair",["img/tint-bw.jpg","1/1"],["img/tint-grid.jpg","1/1"]],
-   ["text","The wordmark is drawn on a pixel grid, one square at a time, and generates into endless variants in black, red, blue and yellow."]]},
+   ["text","The wordmark is drawn on a pixel grid, one square at a time, and generates into endless variants in black, red, blue and yellow."],
+   ["full","Construction: the wordmark on its pixel grid","4/3"],
+   ["pair",["Business cards","3/4"],["Letterhead and invoice","3/4"]],
+   ["full","Wordmark variants in four colours","4/3"],
+   ["pair",["Poster: vintage image with pixels","3/4"],["Stickers","3/4"]],
+   ["full","Instagram grid","4/3"]]},
  {id:"pauso",name:"Pauso Ceramics",tint:"#5A4230",
+  short:"Identity for a ceramics studio.",
   line:"Identity for a ceramics studio in Warsaw, built around a mug.",
   tags:["Brand identity","Art direction","Print"],
   about:"Pauso is a small ceramics studio in Warsaw. It needed a very simple, versatile logo that would carry its most recognisable object: a mug with a round handle.",
@@ -342,10 +389,17 @@ const P=[
    ["pair",["img/pauso-cards2.jpg","1/1"],["img/pauso-mug.jpg","334/445"]],
    ["full","img/pauso-bag.jpg","1448/1086","Paper bag"],
    ["text","Each letter of the wordmark is 10% smaller than the one before it, for a studio that keeps growing."],
-   ["full","img/pauso-pattern.jpg","595/842","Mug pattern"]]}
+   ["full","img/pauso-pattern.jpg","595/842","Mug pattern"],
+   ["full","Stamp pressed into raw clay","4/3"],
+   ["pair",["Underside of a mug with the stamp","3/4"],["The brass stamp itself","3/4"]],
+   ["full","Mug box: closed and open","4/3"],
+   ["pair",["Tissue paper and sticker seal","3/4"],["Care card and price tag","3/4"]],
+   ["full","Studio sign or shop window","4/3"],
+   ["pair",["Instagram: a product post","3/4"],["Apron or tote with the wordmark","3/4"]]]}
 ];
 const W=[
  {id:"skpb",name:"SKPB Warszawa",tint:"#E8692C",
+  short:"Website for a mountain hiking club.",
   line:"Website for SKPB Warszawa, a mountain hiking club with a community, courses and trips for more than 60 years.",
   tags:["Website","Art direction"],
   about:`A new website for one of Warsaw's oldest student hiking clubs. ${T("[Twoja rola, rok, czy strona jest online.]")}`,
@@ -355,6 +409,7 @@ const W=[
    ["full","img/skpb-trips.jpg","1445/971"],
    ["full","img/skpb-places.jpg","1440/1142"]]},
  {id:"yestem",name:"Yestem studio",tint:"#B89C8C",
+  short:"Website for a yoga studio.",
   line:"Website for Yestem, a yoga studio.",
   tags:["Website","Art direction"],
   about:`${T("[Gdzie jest studio, Twoja rola, czy identyfikacja była Twoja.]")}`,
@@ -363,6 +418,7 @@ const W=[
    ["text","Warm, quiet tones and large studio photography, so the site feels as calm as a class."],
    ["pair",["img/yestem-1.jpg","1/1"],["img/yestem-2.jpg","1/1"]]]},
  {id:"taurus",name:"Taurus",tint:"#E04FD0",
+  short:"Website for a digital asset company.",
   line:"Website for Taurus, a digital asset infrastructure company, designed within its existing brand.",
   tags:["Website","Existing brand"],
   about:"Made at Widelab. The brand was already in place; the work was carrying it into a website.",
@@ -467,11 +523,10 @@ const LIST=P.concat(CFG.web?W:[]);
 const num=p=>pad(LIST.indexOf(p)+1);
 
 function home(){
-  const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="t">${p.name}</span><span class="d soft">${p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
+  const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="t">${p.name}</span><span class="d soft">${p.short||p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
   return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.flow[0][1],"4/3",null,p.flow[0][4],p.name)}</a>`).join("")}</div>
     <div class="stack-cap up" id="stackcap"></div></div></section>
-  <section class="index"><h2 class="g12 up row-h"><span class="l">Identities (${pad(P.length)})</span><span class="t">Project</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></h2>${rows(P)}</section>
-  ${CFG.web?`<section class="index"><h2 class="g12 up row-h"><span class="l">Websites (${pad(W.length)})</span><span class="t">Project</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></h2>${rows(W)}</section>`:""}`;
+  <section class="index"><h2 class="g12 up row-h"><span class="t">Projects (${pad(P.length+(CFG.web?W.length:0))})</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></h2>${rows(P)}${CFG.web?rows(W):""}</section>`;
 }
 let timer;
 function runStack(){
@@ -619,8 +674,8 @@ function info(){
   </div></section>
   <div class="sec up"><span>(02) Figures</span><span class="soft">02</span></div>
   <section class="about-pair g12">
-   ${fig("img/portrait.jpg","1500/2000",["Fig. 01","Patrycja Górka"],null,"Patrycja Górka","left")}
-   <div class="about-text right"><span class="stn up soft">(→01)</span><p class="st">${ABOUT_BIO}</p></div>
+   ${fig("img/portrait.jpg","1500/2000",null,null,"Patrycja Górka","left bare")}
+   <div class="about-text right"><p class="st">${ABOUT_BIO}</p></div>
   </section>`;
 }
 const ABOUT_BIO="I started in digital products and moved towards identity, print and exhibitions, where a single idea has to hold on a wall, on paper and on screen. Outside client work I make my own books, zines and analogue photographs.";
