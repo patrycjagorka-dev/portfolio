@@ -12,7 +12,7 @@
 .aa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,14fr);column-gap:var(--g);align-items:start;padding-block:8px 120px}
 .aa-info{position:sticky;top:calc(var(--hh,48px) + 8px);display:flex;flex-direction:column;gap:16px;padding-right:8px}
 /* Title at the About H2 size (--mid), sentence case; description sits 14px under it, the list 32px under the description */
-.aa-info .nm{margin:0;font-size:11.5px;line-height:1.15;letter-spacing:0;font-weight:450}
+.aa-info .nm{margin:0 0 6px;font-size:11.5px;line-height:1.15;letter-spacing:0;font-weight:450}
 /* the column fills the screen height so "Next" sits on the bottom margin */
 @media (min-width:761px){.aa-info{height:calc(100svh - var(--hh,48px) - 8px - var(--g))}.aa-info a.nx{margin-top:auto}}
 .aa-info p{margin:0;font-size:11.5px;line-height:1.15;font-weight:450;max-width:29em;text-wrap:pretty}
@@ -259,6 +259,34 @@ body{font-optical-sizing:auto}
 .index .row .d{max-width:30em;padding-right:var(--g);text-wrap:pretty}
 .index .row{align-items:start}
 @media (max-width:760px){.index .row .t,.index .row-h .t{grid-column:1/4}}
+@media (max-width:760px){.about .cols{row-gap:32px}.about-pair{row-gap:20px}.about-text .st{font-size:clamp(26px,2.9vw,52px);line-height:1.02;letter-spacing:-.03em}}
+/* Header row only: caps like the About labels, black */
+.index .row-h *{font-size:var(--xs)!important;font-weight:600!important;text-transform:uppercase!important;letter-spacing:.05em!important;color:var(--ink)}
+/* No line above the table; the line under the header row is the black one */
+.index{border-top:0}.index h2{border-bottom-color:var(--ink)}
+/* Bottom nav without the clock */
+#clock{display:none}
+/* Bottom nav without the 01/02/03 numbers */
+nav.pill sup{display:none}
+nav.pill{gap:28px}
+/* Next link: arrow centred on the capitals (Inter case-sensitive forms); on phones it moves below all images, centred */
+.up,.aa-info a.nx,.aa a.nx-end{font-feature-settings:"case" 1}
+.aa a.nx-end{display:none}
+@media (max-width:760px){.aa-info a.nx{display:none}.aa a.nx-end{display:block;justify-self:center;text-align:center;margin-top:40px;font-size:11.5px;text-transform:uppercase;font-weight:600;letter-spacing:.05em}}
+@media (max-width:760px){.aa{row-gap:40px;padding-top:28px}}
+/* On phones the list uses the same two columns as the image pairs */
+@media (max-width:760px){.aa-info{padding-right:0}.aa-info dl{grid-template-columns:1fr 1fr;column-gap:8px}}
+/* Phones: two columns like the image pairs, project name and short description; discipline and year hidden */
+@media (max-width:760px){
+  .index .row,.index .row-h{grid-template-columns:1fr 1fr;column-gap:8px}
+  .index .row .t,.index .row-h .t{display:block;grid-column:1}
+  .index .row .d,.index .row-h .d{display:block;grid-column:2;max-width:none;padding-right:0}
+  .index .row .k,.index .row .y,.index .row-h .k,.index .row-h .y{display:none}
+}
+/* Phones: table closer to the deck, same gap as from the header to the first card */
+@media (max-width:760px){.stage{min-height:0}.index{margin-top:53px}}
+/* Phones: Playground bar shows only the filters */
+@media (max-width:760px){.sec:has(.filters)>span:not(.filters){display:none}.sec:has(.filters){justify-content:flex-start}.sec .filters{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -436,7 +464,7 @@ const CFG={
   services:["Art direction","Visual identity","Exhibition graphics","Books and print","Motion"]},
  widelab:{order:["sparkz","pauso","granice-koloru","tint","przepoczwarzanie","book"],web:true,
   intro:"Brand, web and exhibitions",
-  lead:"I'm Patrycja Górka, a designer\u00a0and\u00a0art\u00a0director working across brand, web and exhibitions. I build visual worlds from type, image and motion and carries them from an identity to a website, a poster or a gallery wall.",
+  lead:"I'm Patrycja Górka, a designer\u00a0and\u00a0art\u00a0director working across brand, web and exhibitions. I build visual worlds from type, image and motion and carry them from an identity to a website, a poster or a gallery wall.",
   services:["Art direction","Brand identity","Websites","Motion","Exhibition graphics"]}
 }[MODE];
 P.sort((a,b)=>CFG.order.indexOf(a.id)-CFG.order.indexOf(b.id));
@@ -471,7 +499,7 @@ const G_BASE=[
  ["En Pointe","Motion","#5A0F12","998/1000","pg/ballet-post.mp4"],
  ["Frustrated / Pixel perfect","Experiment","#3F6B3A","1/1","pg/frustrated.jpg"],
  ["Tint × Vogue","Motion","#E8D9C4","994/1000","pg/tint-vogue.mp4"],
- ["35mm","35mm","#777","1200/814","pg/35mm-07.jpg"],
+ ["35mm","35mm","#777","781/1200","pg/35mm-18.jpg"],
  ["En Pointe","Motion","#C8B9A8","996/1000","pg/en-pointe.mp4"],
  ["Serenity","Experiment","#111","1/1","pg/serenity.mp4"],
  ["Lifeness","Motion","#C9C9C9","1000/562","pg/lifeness-wide.mp4"],
@@ -485,6 +513,18 @@ const G_BASE=[
  ["Sztuka latania","Poster","#3D7090","1/1","pg/sztuka-latania.jpg"],
  ["Chairman","Web","#B2ABA2","1200/1196","pg/chairman.jpg"],
  ["Pierrot","Poster","#EDE6CF","1/1","pg/pierrot-poster.jpg"],
+ // Shown only under the 35mm filter, not in All (6th field true)
+ ["35mm","35mm","#777","1200/795","pg/35mm-14.jpg",true],
+ ["35mm","35mm","#777","803/1200","pg/35mm-23.jpg",true],
+ ["35mm","35mm","#777","1200/803","pg/35mm-16.jpg",true],
+ ["35mm","35mm","#777","1200/803","pg/35mm-17.jpg",true],
+ ["35mm","35mm","#777","1200/814","pg/35mm-07.jpg",true],
+ ["35mm","35mm","#777","1200/810","pg/35mm-19.jpg",true],
+ ["35mm","35mm","#777","1200/804","pg/35mm-20.jpg",true],
+ ["35mm","35mm","#777","1200/804","pg/35mm-21.jpg",true],
+ ["35mm","35mm","#777","1200/804","pg/35mm-22.jpg",true],
+ ["35mm","35mm","#777","1200/795","pg/35mm-15.jpg",true],
+ ["35mm","35mm","#777","1200/804","pg/35mm-24.jpg",true],
 ];
 // Loose, irregular mix (fixed order, so it stays the same on every visit).
 const G=G_BASE;
@@ -608,7 +648,7 @@ function atelier(p){
   const grid=AA[p.id]?AA[p.id].map(([k,a,b])=>k==="F"?tile(a,typeof b==="string"?b:"4/3","full"):tile(a,"3/4","half")+tile(b,"3/4","half")).join(""):autoGrid(p);
   return `<section class="aa"><aside class="aa-info"><span class="nm">${p.name}</span><p>${[p.line,p.about].filter(Boolean).join(" ")}</p>
     <dl>${p.meta.map(m=>`<dt>${m[0]}</dt><dd>${LINKS[m[1]]?`<a href="${LINKS[m[1]]}" target="_blank" rel="noopener">${m[1]}</a>`:m[1]}</dd>`).join("")}</dl>
-    <a class="nx" href="#${nx.id}">Next: ${nx.name} →</a></aside><div class="aa-grid">${grid}</div></section>`;
+    <a class="nx" href="#${nx.id}">Next: ${nx.name} →</a></aside><div class="aa-grid">${grid}</div><a class="nx nx-end" href="#${nx.id}">Next: ${nx.name} →</a></section>`;
 }
 function project(p){
   return atelier(p);
@@ -651,15 +691,15 @@ function playground(){
   // Justified rows: every item keeps its own proportions, rows share one height. Black and white until hovered.
   const present=new Set(G.map(g=>g[1]));const cats=["All",...["Poster","Motion","Experiment","Web","3D","35mm","Print"].filter(c=>present.has(c)),...[...present].filter(c=>!["Poster","Motion","Experiment","Web","3D","35mm","Print"].includes(c))];
   const tile=(g,i)=>{const [a,b]=g[3].split("/").map(Number),r=(a/b).toFixed(4);
-    return `<figure class="tile" data-cat="${g[1]}"><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
+    return `<figure class="tile" data-cat="${g[1]}"${g[5]?' data-only hidden':''}><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
   return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="filters">${cats.map((c,i)=>`<button type="button" data-f="${c}"${i?"":' aria-pressed="true"'}>${c}</button>`).join("")}</span></div>
-  <section class="pgj" id="pgj">${withGaps(G.map(tile))}</section>`;
+  <section class="pgj" id="pgj">${withGaps(G.map((g,i)=>g[5]?null:tile(g,i)).filter(Boolean))}${G.map((g,i)=>g[5]?tile(g,i):"").join("")}</section>`;
 }
 function bindFilters(){
   const box=document.getElementById("pgj");if(!box)return;
   document.querySelectorAll(".filters button").forEach(b=>b.addEventListener("click",()=>{
     document.querySelectorAll(".filters button").forEach(x=>x.removeAttribute("aria-pressed"));b.setAttribute("aria-pressed","true");
-    box.querySelectorAll(".tile").forEach(t=>t.hidden=!(b.dataset.f==="All"||t.dataset.cat===b.dataset.f));
+    box.querySelectorAll(".tile").forEach(t=>t.hidden=b.dataset.f==="All"?t.hasAttribute("data-only"):t.dataset.cat!==b.dataset.f);
     box.querySelectorAll(".gap").forEach(g=>g.hidden=b.dataset.f!=="All");
   }));
 }
@@ -678,7 +718,7 @@ function info(){
    <div class="about-text right"><p class="st">${ABOUT_BIO}</p></div>
   </section>`;
 }
-const ABOUT_BIO="I started in digital products and moved towards identity, print and exhibitions, where a single idea has to hold on a wall, on paper and on screen. Outside client work I make my own books, zines and analogue photographs.";
+const ABOUT_BIO="I started in digital products and moved into branding: visual identities, art direction and exhibitions, where one idea has to work on screen, on paper and on a wall. Outside client work I make my own books, zines and analogue photographs.";
 const SHORT=/(?<=^|[\s (])(a|an|the|of|to|in|on|at|by|for|and|or|&|i|w|z|o|u|we|na|do) +/gi;
 function keepShort(root){root.querySelectorAll(".st,.a,.lead,.row .d,.wrow .d").forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(SHORT,"$1 ")})}
 function tick(){try{const t=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"}).format(new Date());document.getElementById("clock").textContent="PL "+t}catch(e){}}
