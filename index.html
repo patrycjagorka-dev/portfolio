@@ -12,11 +12,11 @@
 .aa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,14fr);column-gap:var(--g);align-items:start;padding-block:8px 120px}
 .aa-info{position:sticky;top:calc(var(--hh,48px) + 8px);display:flex;flex-direction:column;gap:16px;padding-right:8px}
 /* Title at the About H2 size (--mid), sentence case; description sits 14px under it, the list 32px under the description */
-.aa-info .nm{margin:0 0 6px;font-size:11.5px;line-height:1.15;letter-spacing:0;font-weight:450}
+.aa-info .nm{margin:0 0 6px;font-size:11.5px;line-height:1.21;letter-spacing:0;font-weight:450}
 /* the column fills the screen height so "Next" sits on the bottom margin */
 @media (min-width:761px){.aa-info{height:calc(100svh - var(--hh,48px) - 8px - var(--g))}.aa-info a.nx{margin-top:auto}}
-.aa-info p{margin:0;font-size:11.5px;line-height:1.15;font-weight:450;max-width:29em;text-wrap:pretty}
-.aa-info dl{display:grid;grid-template-columns:1fr 1.3fr;gap:4px 12px;margin:0;font-size:11.5px;line-height:1.15}
+.aa-info p{margin:0;font-size:11.5px;line-height:1.21;font-weight:450;max-width:29em;text-wrap:pretty}
+.aa-info dl{display:grid;grid-template-columns:1fr 1.3fr;gap:4px 12px;margin:0;font-size:11.5px;line-height:1.21}
 .aa-info dt{color:var(--soft)}.aa-info dd{margin:0}
 .aa-info dd a{text-decoration:none}.aa-info dd a:hover{text-decoration:underline;text-underline-offset:2px}
 .aa-info .lbl{color:var(--soft);font-size:12px;margin-bottom:-14px}
@@ -191,8 +191,11 @@ header .back{grid-column:10/13;justify-self:end}
 .tile{margin:0}
 .tile .tm{aspect-ratio:1;background:color-mix(in srgb,var(--t,#888) 45%,var(--ph));overflow:hidden}
 .tile img,.tile video{width:100%;height:100%;object-fit:cover;display:block}
-.tile figcaption{display:flex;flex-direction:column;gap:2px;margin-top:6px}
-.tile figcaption .soft{text-transform:none;font-weight:500;letter-spacing:0}
+.tile figcaption,.lb-f figcaption{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px}
+.tile figcaption>span:first-child,.lb-f figcaption>span:first-child{min-width:0}
+.tile figcaption .soft,.lb-f figcaption .soft{flex:none;text-align:right}
+@media (max-width:760px){.tile figcaption{flex-direction:column;gap:2px}.tile figcaption .soft{text-align:left}.tile figcaption>span:first-child{overflow-wrap:anywhere}}
+
 @media (hover:hover){.tile .tm{filter:grayscale(1);transition:filter .25s}.tile:hover .tm{filter:none}}
 @media (max-width:760px){.pg8{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* Playground: justified rows in original proportions + category filters */
@@ -288,6 +291,73 @@ nav.pill{gap:28px}
 /* Phones: Playground bar shows only the filters */
 @media (max-width:760px){.sec:has(.filters)>span:not(.filters){display:none}.sec:has(.filters){justify-content:flex-start}.sec .filters{flex-wrap:wrap}}
 </style>
+<style id="lightbox">
+/* Playground viewer: full window in the page colour, the work fitted to the height, a thin cross top right.
+   Opens with a curtain rising from the bottom, closes with the curtain lifting off the top. */
+.pgj .tile{cursor:pointer}
+.lb{position:fixed;inset:0;z-index:200;background:var(--paper);display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;padding:56px var(--g);
+  clip-path:inset(100% 0 0 0);visibility:hidden;transition:clip-path .75s cubic-bezier(.76,0,.24,1),visibility 0s .75s}
+.lb.open{clip-path:inset(0 0 0 0);visibility:visible;transition:clip-path .75s cubic-bezier(.76,0,.24,1),visibility 0s}
+.lb.closing{clip-path:inset(0 0 100% 0);visibility:visible;transition:clip-path .7s cubic-bezier(.76,0,.24,1),visibility 0s .7s}
+.lb-m{display:grid;place-items:center;width:100%;height:100%;min-height:0;opacity:0;transform:translateY(32px);transition:opacity .3s,transform .3s}
+.lb.open .lb-m{opacity:1;transform:none;transition:opacity .6s .35s,transform .9s .3s cubic-bezier(.2,.7,.2,1)}
+.lb-f{margin:0;display:flex;flex-direction:column;align-items:flex-start;max-width:100%}
+.lb-cap{display:flex;align-items:flex-start;gap:16px;align-self:stretch}
+.lb-cap figcaption{flex:1}
+.lb-snd{margin-top:2px;padding:0;border:0;background:none;color:var(--ink);cursor:pointer;line-height:0}
+.lb-snd .on{display:none}.lb-snd[aria-pressed="true"] .on{display:inline}.lb-snd[aria-pressed="true"] .off{display:none}
+.lb-snd:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+.lb-m img,.lb-m video{display:block;max-width:100%;max-height:calc(100svh - 112px - 40px);width:auto;height:auto;object-fit:contain}
+.lb-x{position:absolute;top:calc(var(--g) - 4px);right:calc(var(--g) - 4px);width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+.lb-x::before,.lb-x::after{content:"";position:absolute;left:4px;right:4px;top:50%;height:1px;background:currentColor;transform:rotate(45deg)}
+.lb-x::after{transform:rotate(-45deg)}
+.lb-x:focus-visible{outline:1px solid var(--ink);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lb,.lb.open,.lb.closing,.lb-m,.lb.open .lb-m{transition:none}}
+</style>
+<style id="zoom">
+/* Per-tile zoom set in the layout editor (and kept when a layout is written in) */
+.fig[style*="--z:"] .media{background:var(--zbg)}
+.fig[style*="--z:"] .media>img,.fig[style*="--z:"] .media>video{transform:scale(var(--z));transform-origin:50% 50%}
+</style>
+<style id="editor">
+/* Layout editor (only with ?edit in the address) */
+.aa-grid .fig.ed{position:relative;cursor:grab;outline:1px dashed transparent;outline-offset:-1px}
+.aa-grid .fig.ed:hover{outline-color:var(--ink)}
+.aa-grid .fig.ed-drag{opacity:.35}
+.aa-grid .fig.ed-before{box-shadow:-6px 0 0 0 var(--ink)}.aa-grid .fig.ed-after{box-shadow:6px 0 0 0 var(--ink)}
+.aa-grid .fig.full.ed-before{box-shadow:0 -6px 0 0 var(--ink)}.aa-grid .fig.full.ed-after{box-shadow:0 6px 0 0 var(--ink)}
+.ed-ghost{position:fixed;left:0;top:0;z-index:300;width:180px;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.25);transform-origin:0 0}
+.ed-ghost img,.ed-ghost video{display:block;width:100%;height:auto}
+body.ed-dragging,body.ed-dragging *{cursor:grabbing!important;user-select:none}
+.aa-grid .fig.ed{user-select:none;-webkit-user-select:none}
+.ed-tools{position:absolute;left:8px;top:8px;right:8px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;opacity:0;transition:opacity .15s;z-index:5}
+.ed-zv{font:600 11px/1 var(--sans);background:var(--paper);color:var(--ink);padding:6px 6px;border-radius:999px}
+.ed-tools [data-del]{margin-left:auto}
+.aa-grid .fig.ed:hover .ed-tools{opacity:1}
+.ed-tools button,#ed-bar button{font:600 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em;background:var(--paper);color:var(--ink);border:1px solid var(--ink);border-radius:999px;padding:6px 10px;cursor:pointer}
+#ed-bar{position:fixed;right:var(--g);bottom:var(--g);z-index:150;display:flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--ink);border-radius:999px;padding:6px 6px 6px 14px;font:600 11px/1 var(--sans);text-transform:uppercase;letter-spacing:.05em}
+</style>
+<style id="list">
+/* Works list like the reference Team page: big names on the left half; description, disciplines and year on the right half with equal gaps between them */
+.index.list{border-top:1px solid var(--line)}
+.index.list h2.row-h{display:none}
+.index.list .row{grid-template-columns:50% 19.2em minmax(0,1fr) 21.6em minmax(0,1fr) 2.6em;column-gap:0;padding-block:8px;align-items:center;border-bottom:1px solid var(--line)}
+.index.list .row .t{grid-column:1;font-family:var(--display);font-size:clamp(24px,2.65vw,40px)!important;line-height:1.05;letter-spacing:-.01em!important}
+.index.list .row .d{display:block;grid-column:2;max-width:none;padding-right:0;white-space:nowrap}
+.index.list .row .k{grid-column:4;white-space:nowrap}
+.index.list .row .y{grid-column:6;justify-self:end;text-align:right}
+@media (max-width:760px){
+  /* Phones like the reference: name left, disciplines right, each in its own half of the screen (wraps if longer), same small size */
+  .index.list .row{grid-template-columns:1fr 1fr;column-gap:8px;padding-block:8px;min-height:calc(2 * 1.15 * 11.5px + 16px + 1px)}
+  .index.list .row .t{grid-column:1;font-family:var(--sans);font-size:11.5px!important;letter-spacing:0!important;white-space:normal}
+  .index.list .row .k{display:block;grid-column:2;text-align:right;white-space:normal;text-wrap:balance}
+  .index.list .row .y,.index.list .row .d{display:none}
+}
+
+/* Phones show only the first discipline (the project's category); the full list stays on desktop and on the project page */
+.index .row .k1{display:none}
+@media (max-width:760px){.index.list .row .k{display:none!important}.index.list .row .k1{display:block;grid-column:2;text-align:right}}
+</style>
 </head>
 <body>
 
@@ -310,7 +380,7 @@ nav.pill{gap:28px}
 const T=s=>`<span class="todo">${s}</span>`;
 const P=[
  {id:"granice-koloru",name:"Granice koloru",tint:"#D9467E",
-  short:"Exhibition of Asian ikat textiles, Asia and Pacific Museum.",
+  short:"Exhibition of Asian ikat textiles.",
   line:"Identity for Granice koloru. Tkaniny ikatowe Azji, an exhibition of Asian ikat textiles at the Asia and Pacific Museum in Warsaw.",
   tags:["Exhibition identity","Art direction","Print"],
   about:"Granice koloru (Borders of Colour) runs at the Asia and Pacific Museum in Warsaw from 26 November 2026 to 30 April 2027. The identity covers the poster and press ads, bilingual wall texts and object labels, a small glossary of terms and printed invitations.",
@@ -331,6 +401,7 @@ const P=[
    ["pair",["Social media: a post","3/4"],["Social media: a story","3/4"]],
    ["full","Exhibition view: detail of a label next to a textile","4/3"]]},
  {id:"przepoczwarzanie",name:"Przepoczwarzanie",tint:"#D2477A",
+  cover:"img/prz-cover.jpg",   // deck card on Works: a still from the animation
   short:"Exhibition by Magdalena Zych, Warsaw.",
   line:"Identity and animation for Magdalena Zych's exhibition at Rotacyjny Dom Kultury na Jazdowie.",
   tags:["Exhibition identity","Print","Motion"],
@@ -343,11 +414,18 @@ const P=[
    ["pair",["img/prz-3.jpg","1/1"],["img/prz-4.jpg","1/1"]],
    ["text","Every format shares the same frame, from the poster to the postcards and the event banners, and the animations carry it into the space."],
    ["full","img/prz-wide.jpg","1920/1005"],
-   ["full","Animation playing in the space","4/3"],
-   ["pair",["Postcards: the full set","3/4"],["Postcard: front and back","3/4"]],
+   ["full","pg/przep-motion.mp4","1/1","Animation"],
+   ["pair",["img/prz-postcards-1.jpg","3/4"],["img/prz-postcards-2.jpg","3/4"]],
+   ["full","img/prz-opening.jpg","1179/869","Exhibition opening"],
+   ["pair",["img/prz-poster.jpg","4/5"],["Banner on the building","3/4"]],
    ["full","Posters on the street","4/3"],
-   ["pair",["Banner on the building","3/4"],["Exhibition opening","3/4"]],
-   ["full","Exhibition view with the paintings","4/3"]]},
+   ["full","Exhibition view with the paintings","4/3"],
+   ["full","img/prz-poster-drops.jpg","1/1","Poster"],
+   ["full","img/prz-poster-eye.jpg","1/1","Poster"],
+   ["full","img/prz-poster-spiral.jpg","1/1","Poster"],
+   ["full","img/prz-cards.mp4","700/1288","Postcards"],
+   ["full","img/prz-circles.mp4","600/1066","Social media"],
+   ["full","img/prz-motion-2.mp4","1/1","Animation"]]},
  {id:"book",name:"Przecież nie będę płakać",tint:"#5F5F5C",
   short:"Book about grief.",
   line:"My own small book about great grief, written and designed by me.",
@@ -399,13 +477,20 @@ const P=[
   meta:[["Year","2023"],["Client","Tint"],["Role","Identity, typography, art direction"]],
   flow:[["hero","img/tint-color.jpg","1/1"],
    ["text","Ideas that could look opposite become complementary: technical language combined with femininity. Old Vogue postcards were the starting point."],
-   ["pair",["img/tint-bw.jpg","1/1"],["img/tint-grid.jpg","1/1"]],
+   ["full","img/tint-bw.jpg","1/1"],
+   ["full","img/tint-intro.mp4","16/9","Intro"],
+   ["full","img/tint-pattern.mp4","16/9","Pattern"],
    ["text","The wordmark is drawn on a pixel grid, one square at a time, and generates into endless variants in black, red, blue and yellow."],
+   ["full","img/tint-variants.jpg","16/9","Wordmark variants"],
+   ["full","img/tint-colours.jpg","16/9","Colours"],
+   ["full","img/tint-type.jpg","16/9","Typeface: Inter"],
+   ["full","img/tint-still.mp4","16/9","Key visual"],
+   ["full","img/tint-web.mp4","16/9","Website"],
+   ["full","img/tint-stories.mp4","16/9","Instagram stories"],
+   ["full","img/tint-ending.mp4","16/9"],
+   ["full","img/tint-brand.jpg","16/9","Sztuka Projektowania"],
    ["full","Construction: the wordmark on its pixel grid","4/3"],
-   ["pair",["Business cards","3/4"],["Letterhead and invoice","3/4"]],
-   ["full","Wordmark variants in four colours","4/3"],
-   ["pair",["Poster: vintage image with pixels","3/4"],["Stickers","3/4"]],
-   ["full","Instagram grid","4/3"]]},
+   ["pair",["Poster: vintage image with pixels","3/4"],["Stickers","3/4"]]]},
  {id:"pauso",name:"Pauso Ceramics",tint:"#5A4230",
   short:"Identity for a ceramics studio.",
   line:"Identity for a ceramics studio in Warsaw, built around a mug.",
@@ -415,15 +500,19 @@ const P=[
   flow:[["hero","img/pauso-cards.jpg","1/1"],
    ["text","The wordmark is the mug itself: the letters sit in its body, and the O is its round handle."],
    ["pair",["img/pauso-cards2.jpg","1/1"],["img/pauso-mug.jpg","334/445"]],
+   ["full","img/pauso-card-flip.mp4","1/1","Business card"],
+   ["pair",["img/pauso-logo-dark.jpg","1/1"],["img/pauso-logo-light.jpg","1/1"]],
    ["full","img/pauso-bag.jpg","1448/1086","Paper bag"],
+   ["pair",["img/pauso-mugs-stack.jpg","1/1"],["img/pauso-photo-shapes.jpg","1/1"]],
    ["text","Each letter of the wordmark is 10% smaller than the one before it, for a studio that keeps growing."],
-   ["full","img/pauso-pattern.jpg","595/842","Mug pattern"],
+   ["full","img/pauso-insta.mp4","1/1","Instagram"],
+   ["pair",["img/pauso-outline.jpg","1/1"],["img/pauso-pattern.jpg","1/1"]],
    ["full","Stamp pressed into raw clay","4/3"],
    ["pair",["Underside of a mug with the stamp","3/4"],["The brass stamp itself","3/4"]],
    ["full","Mug box: closed and open","4/3"],
    ["pair",["Tissue paper and sticker seal","3/4"],["Care card and price tag","3/4"]],
    ["full","Studio sign or shop window","4/3"],
-   ["pair",["Instagram: a product post","3/4"],["Apron or tote with the wordmark","3/4"]]]}
+   ["pair",["Apron or tote with the wordmark","3/4"],["Instagram: a product post","3/4"]]]}
 ];
 const W=[
  {id:"skpb",name:"SKPB Warszawa",tint:"#E8692C",
@@ -456,13 +545,13 @@ const W=[
 ];
 // MODE: "external" = identity, print, exhibitions (no websites). "widelab" = brand, web, exhibitions.
 const MODE="widelab";
-const EMAIL=""; // e.g. "hello@example.com"; until set, Contact opens the About page
+const EMAIL="gorka.patrycjaa@gmail.com"; // Contact in the header opens a new e-mail to this address
 const CFG={
  external:{order:["granice-koloru","przepoczwarzanie","book","sparkz","tint","pauso"],web:false,
   intro:"Identity, print and exhibitions",
   lead:"I'm Patrycja Górka, a designer\u00a0and\u00a0art\u00a0director working across identity, print and exhibitions. I build visual worlds from type, image and motion, made to work on a wall, on paper and on screen.",
   services:["Art direction","Visual identity","Exhibition graphics","Books and print","Motion"]},
- widelab:{order:["sparkz","pauso","granice-koloru","tint","przepoczwarzanie","book"],web:true,
+ widelab:{order:["sparkz","pauso","granice-koloru","przepoczwarzanie","tint","book"],web:true,
   intro:"Brand, web and exhibitions",
   lead:"I'm Patrycja Górka, a designer\u00a0and\u00a0art\u00a0director working across brand, web and exhibitions. I build visual worlds from type, image and motion and carry them from an identity to a website, a poster or a gallery wall.",
   services:["Art direction","Brand identity","Websites","Motion","Exhibition graphics"]}
@@ -476,7 +565,6 @@ const G_BASE=[
  ["Blur Festival","Web","#CFCFCF","998/1000","pg/blur-mobile.mp4"],
  ["Pierrot","Motion","#C9B98A","1/1","pg/pierrot.mp4"],
  ["Oktopost","Motion","#7A5CF0","4/3","pg/oktopost-blocks.mp4"],
- ["Przepoczwarzanie","Motion","#C23A63","1/1","pg/przep-motion.mp4"],
  ["35mm","35mm","#777","1200/796","pg/35mm-03.jpg"],
  ["Blur Festival","Web","#111","1/1","pg/blur-fourtet.jpg"],
  ["Bizu e-commerce","Web","#2B4BB8","994/1000","pg/bizu.mp4"],
@@ -510,6 +598,8 @@ const G_BASE=[
  ["Analogue Photography Festival","Motion","#3E5A3A","1000/626","pg/analog-festival.mp4"],
  ["35mm","35mm","#777","1200/810","pg/35mm-11.jpg"],
  ["35mm","35mm","#777","1200/804","pg/35mm-05.jpg"],
+ ["Chopin","Motion","#EFEDED","1000/562","pg/chopin.mp4"],
+ ["3D modelling","3D","#CFCFCF","752/696","pg/3d-modelling.mp4"],
  ["Sztuka latania","Poster","#3D7090","1/1","pg/sztuka-latania.jpg"],
  ["Chairman","Web","#B2ABA2","1200/1196","pg/chairman.jpg"],
  ["Pierrot","Poster","#EDE6CF","1/1","pg/pierrot-poster.jpg"],
@@ -563,15 +653,17 @@ const LIST=P.concat(CFG.web?W:[]);
 const num=p=>pad(LIST.indexOf(p)+1);
 
 function home(){
-  const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="t">${p.name}</span><span class="d soft">${p.short||p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
-  return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.flow[0][1],"4/3",null,p.flow[0][4],p.name)}</a>`).join("")}</div>
+  const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="t">${p.name}</span><span class="d soft">${p.short||p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="k1">${p.tags[0]}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
+  return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.cover||p.flow[0][1],"4/3",null,p.cover?null:p.flow[0][4],p.name)}</a>`).join("")}</div>
     <div class="stack-cap up" id="stackcap"></div></div></section>
-  <section class="index"><h2 class="g12 up row-h"><span class="t">Projects (${pad(P.length+(CFG.web?W.length:0))})</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></h2>${rows(P)}${CFG.web?rows(W):""}</section>`;
+  <section class="index list"><h2 class="g12 up row-h"><span class="t">Projects (${pad(P.length+(CFG.web?W.length:0))})</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></h2>${rows(P)}${CFG.web?rows(W):""}</section>`;
 }
 let timer;
 function runStack(){
   const st=document.getElementById("stack");if(!st)return;
   const cards=[...st.children],N=cards.length,cap=document.getElementById("stackcap");
+  // Deck pictures load straight away (not lazily), so a card never shows up blank on phones
+  st.querySelectorAll("img").forEach(i=>{i.loading="eager";i.decoding="sync"});
   // One clock drives the whole deck, so every step is identical and the loop never drifts.
   // Each step: hold, then 0.9s of motion. The others move one slot forward; the front card goes straight to the
   // back slot, hidden under the back card, and the deck uncovers it. A copy of it drops out behind a mask.
@@ -580,7 +672,7 @@ function runStack(){
   const slot=x=>`translateY(${(-x*7).toFixed(3)}%) scale(${(1-x*.06).toFixed(4)})`;
   let t=0,last=null,shown=-1,ghostN=-1;
   const ghost=document.createElement("a");ghost.className="top";ghost.setAttribute("aria-hidden","true");ghost.tabIndex=-1;
-  ghost.style.cssText="z-index:200;display:none;pointer-events:none";st.appendChild(ghost);
+  ghost.style.cssText="z-index:200;visibility:hidden;pointer-events:none";st.appendChild(ghost);
   const render=()=>{
     const n=Math.floor(t/T),f=ease(Math.min(Math.max((t-n*T-HOLD)/MOVE,0),1));
     cards.forEach((c,i)=>{
@@ -592,10 +684,12 @@ function runStack(){
       c.classList.toggle("top",s===0?f===0:s===1&&f>0);
     });
     // The drop is played by a copy, so the real card can already sit at the back.
-    if(n!==ghostN){ghostN=n;const src=cards[((n%N)+N)%N];ghost.innerHTML=src.innerHTML;ghost.querySelectorAll("video").forEach(v=>{v.muted=true;v.play&&v.play().catch(()=>{})})}
-    if(f>0&&f<DROP*1.6){const y=Math.min(f/(DROP*1.6),1)**2*100;ghost.style.display="";ghost.style.transform=`translateY(${y.toFixed(2)}%)`;
+    if(n!==ghostN){ghostN=n;const src=cards[((n%N)+N)%N];ghost.innerHTML=src.innerHTML;
+      // The copy stays rendered (only hidden), and its picture is decoded before the drop starts, so it never flashes empty
+      ghost.querySelectorAll("img").forEach(i=>{i.loading="eager";i.decoding="sync";i.decode&&i.decode().catch(()=>{})});ghost.querySelectorAll("video").forEach(v=>{v.muted=true;v.play&&v.play().catch(()=>{})})}
+    if(f>0&&f<DROP*1.6){const y=Math.min(f/(DROP*1.6),1)**2*100;ghost.style.visibility="visible";ghost.style.transform=`translateY(${y.toFixed(2)}%)`;
       ghost.style.clipPath=`inset(-24px -24px calc(${y.toFixed(2)}% - ${(24*(1-y/100)).toFixed(1)}px) -24px)`}
-    else ghost.style.display="none";
+    else ghost.style.visibility="hidden";
     const front=cards.findIndex((c,i)=>((i-n)%N+N)%N===(f<.5?0:1));
     if(front!==shown){shown=front;const p=P.find(x=>x.id===cards[front].dataset.id);cap.textContent=`${num(p)} — ${p.name}`}
   };
@@ -611,7 +705,7 @@ function runStack(){
 
 // Project pages: sticky info column on the left, a tight image grid on the right. Sparkz.EQ has a hand-picked order:
 // (one wide 4:3, then two portrait 3:4 side by side, 8px gaps, no captions).
-const AA={sparkz:[["F",0],["P",1,2],["F",4],["P",5,6],["F",7],["P",8,13],["F",9],["P",14,21],["F",11],["F",12,"2800/800"],["P",17,18],["F",19],["P",[20,0],[20,1]],["F",16],["F",24]]};
+const AA={tint:[["F",0],["F",3,"16/9"],["P",2,4],["F",6,"16/9"],["F",7,"16/9"],["F",8,"16/9"],["F",9,"16/9"],["F",10,"16/9"],["F",11,"16/9"],["F",12,"16/9"],["F",13,"16/9"],["F",14],["P",[15,0],[15,1]]],sparkz:[["F",0],["P",1,2],["F",4],["P",5,6],["F",7],["P",8,13],["F",9],["P",14,21],["F",11],["F",12,"2800/800"],["P",17,18],["F",19],["P",[20,0],[20,1]],["F",16],["F",24]]};
 
 
 // Every other project: same rhythm built automatically from its flow. Wide pictures go full width (4:3, or their own
@@ -632,20 +726,135 @@ function autoGrid(p){
       else{const it=items.shift();out.push(t(it,it[1],"full"))}
       want="P";
     }else{
-      if(items.length>1)out.push(t(items.shift(),"3/4","half")+t(items.shift(),"3/4","half"));
+      if(items.length>1){const sq=ratio(items[0][1])===1&&ratio(items[1][1])===1?"1/1":"3/4";out.push(t(items.shift(),sq,"half")+t(items.shift(),sq,"half"))}
       else{const it=items.shift();out.push(t(it,ratio(it[1])>1.8?it[1]:"4/3","full"))}
       want="F";
     }
   }
   return out.join("");
 }
+
+// ---- Project grid as a list: each tile is {r: its place in the flow, w: "F" full width or "H" half, ratio} ----
+const refInfo=(p,ref)=>{const aa=!!AA[p.id];
+  if(Array.isArray(ref)){const b=p.flow[ref[0]][ref[1]+1];return {src:b[0],ratio:b[1],poster:null,alt:aa?b[0]:p.name}}
+  const b=p.flow[ref];return {src:b[1],ratio:b[2],poster:b[0]==="side"?b[5]:b[4],alt:aa?(b[3]||b[1]):(b[3]||p.name)}};
+const rnum=r=>{const [a,c]=String(r).split("/").map(Number);return a/(c||1)};
+function modelFor(p){
+  if(AA[p.id])return AA[p.id].flatMap(([k,a,b])=>k==="F"?[{r:a,w:"F",ratio:typeof b==="string"?b:"4/3"}]:[{r:a,w:"H",ratio:"3/4"},{r:b,w:"H",ratio:"3/4"}]);
+  const items=[];p.flow.forEach((b,i)=>{if(b[0]==="text")return;if(b[0]==="pair"){items.push([i,0],[i,1]);return}items.push(i)});
+  const rt=ref=>rnum(refInfo(p,ref).ratio),raw=ref=>refInfo(p,ref).ratio;
+  const out=[];let want="F";
+  while(items.length){
+    if(want==="F"){
+      const i=items.slice(0,3).findIndex(it=>rt(it)>=1);
+      if(i>=0){const [it]=items.splice(i,1);out.push({r:it,w:"F",ratio:rt(it)>1.8?raw(it):"4/3"})}
+      else if(items.length>1)out.push({r:items.shift(),w:"H",ratio:"3/4"},{r:items.shift(),w:"H",ratio:"3/4"});
+      else{const it=items.shift();out.push({r:it,w:"F",ratio:raw(it)})}
+      want="P";
+    }else{
+      if(items.length>1){const sq=rt(items[0])===1&&rt(items[1])===1?"1/1":"3/4";out.push({r:items.shift(),w:"H",ratio:sq},{r:items.shift(),w:"H",ratio:sq})}
+      else{const it=items.shift();out.push({r:it,w:"F",ratio:rt(it)>1.8?raw(it):"4/3"})}
+      want="F";
+    }
+  }
+  return out;
+}
+function renderModel(p,model){
+  return model.map((m,k)=>{const x=refInfo(p,m.r);let h=fig(x.src,m.ratio,null,isImg(x.poster||"")?x.poster:null,x.alt,m.w==="F"?"full":"half").replace('<figure ',`<figure data-k="${k}" `);
+    // zoom: >1 crops in, <1 shrinks the picture and fills the frame with its own edge colour
+    if(m.z&&m.z!==1)h=h.replace('style="--rn:',`style="--z:${m.z};--zbg:${m.bg||"transparent"};--rn:`);
+    return h}).join("");
+}
+
+// ---- Layout editor: open any project with ?edit in the address (e.g. …/index.html?edit#pauso) ----
+// Drag tiles to reorder, click "Wide/Half" to change the width. The layout is kept in this browser only;
+// "Copy layout" puts it on the clipboard to paste into the chat, so it can be written into the site for good.
+const EDIT=new URLSearchParams(location.search).has("edit");
+const LKEY=id=>"pg-layout:"+id;
+function savedLayout(p){try{const s=JSON.parse(localStorage.getItem(LKEY(p.id))||"null");if(!Array.isArray(s))return null;
+  const ok=s.every(m=>{try{return !!refInfo(p,m.r).src}catch(e){return false}});return ok?s:null}catch(e){return null}}
+// Layouts chosen in the editor and written in for good: [flow place, "F" wide or "H" half, zoom?, fill colour?]
+const LAYOUTS={
+  przepoczwarzanie:[[7,"F",0.85,"rgb(43,0,1)"],[9,"F"],[13,"H"],[14,"H"],[[8,1],"H"],[[10,0],"H"],[0,"F"],[16,"H"],[17,"H"],[15,"H"],[18,"H"],[[10,1],"H"],[11,"F"],[12,"F"]]
+};
+function baseLayout(p){const L=LAYOUTS[p.id];if(!L)return modelFor(p);
+  return L.map(([r,w,z,bg])=>{const m={r,w};m.ratio=ratioFor(p,m);if(z&&z!==1){m.z=z;m.bg=bg||""}return m})}
+function layoutFor(p){return (EDIT&&savedLayout(p))||baseLayout(p)}
+function ratioFor(p,m){const r=refInfo(p,m.r).ratio,n=rnum(r);
+  if(m.w==="H")return n===1?"1/1":"3/4";
+  return n>1.8?r:n<1?r:"4/3"}
+// Colour of a picture's top-left corner, used to fill the frame when it is zoomed out
+function edgeColour(el){try{if(!el)return "";const W=el.naturalWidth||el.videoWidth,H=el.naturalHeight||el.videoHeight;if(!W)return "";
+  const c=document.createElement("canvas");c.width=c.height=1;const x=c.getContext("2d");
+  // sample the four corners and keep the one most like the others (the background, not a shape that touches one corner)
+  const cs=[[0,0],[W-4,0],[0,H-4],[W-4,H-4]].map(([sx,sy])=>{x.drawImage(el,sx,sy,4,4,0,0,1,1);return [...x.getImageData(0,0,1,1).data].slice(0,3)});
+  const dist=(a,b)=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]);
+  const best=cs.reduce((m,c)=>{const s=cs.reduce((t,o)=>t+dist(c,o),0);return s<m.s?{c,s}:m},{c:cs[0],s:1e9}).c;
+  return `rgb(${best[0]},${best[1]},${best[2]})`}catch(e){return ""}}
+function bindEditor(p){
+  if(!EDIT)return;
+  let model=layoutFor(p).map(m=>({...m}));
+  const grid=document.querySelector(".aa-grid");
+  const save=()=>{try{localStorage.setItem(LKEY(p.id),JSON.stringify(model))}catch(e){}};
+  const redraw=()=>{grid.innerHTML=renderModel(p,model);decorate()};
+  let bar=document.getElementById("ed-bar");
+  if(!bar){bar=document.createElement("div");bar.id="ed-bar";document.body.appendChild(bar)}
+  bar.innerHTML=`<span>Edit layout · ${p.name}</span><button type="button" data-a="copy">Copy layout</button><button type="button" data-a="reset">Reset</button>`;
+  bar.onclick=e=>{const a=e.target.dataset.a;if(!a)return;
+    if(a==="reset"){try{localStorage.removeItem(LKEY(p.id))}catch(_){};model=baseLayout(p).map(m=>({...m}));redraw()}
+    if(a==="copy"){const txt="layout "+p.id+": "+JSON.stringify(model.map(m=>m.z&&m.z!==1?[m.r,m.w,m.z,m.bg||""]:[m.r,m.w]));
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{e.target.textContent="Copied"},()=>{prompt("Copy this:",txt)}).finally(()=>setTimeout(()=>{e.target.textContent="Copy layout"},1500))}};
+  // Drag to reorder: press on a tile and move. A small copy follows the pointer, a thick line shows where it will land,
+  // and the page scrolls by itself near the top or bottom edge. Esc cancels.
+  let drag=null;
+  const clearMark=()=>grid.querySelectorAll(".ed-before,.ed-after").forEach(x=>x.classList.remove("ed-before","ed-after"));
+  const target=(x,y)=>{let best=null,bd=1e9;
+    grid.querySelectorAll(".fig.ed").forEach(f=>{if(+f.dataset.k===drag.k)return;const r=f.getBoundingClientRect();
+      const dx=Math.max(r.left-x,0,x-r.right),dy=Math.max(r.top-y,0,y-r.bottom),d=dx*dx+dy*dy;if(d<bd){bd=d;best={f,r}}});
+    if(!best)return null;const {f,r}=best,full=f.classList.contains("full");
+    const after=full?y>r.top+r.height/2:x>r.left+r.width/2;return {f,k:+f.dataset.k,after}};
+  const tickScroll=()=>{if(!drag||!drag.on)return;const y=drag.y,e=90;let v=0;
+    if(y<e)v=-Math.ceil((e-y)/6);else if(y>innerHeight-e)v=Math.ceil((y-(innerHeight-e))/6);
+    if(v){scrollBy(0,v);move(drag.x,drag.y)}drag.raf=requestAnimationFrame(tickScroll)};
+  function move(x,y){drag.x=x;drag.y=y;drag.ghost.style.transform=`translate(${x+14}px,${y+14}px)`;
+    const t=target(x,y);clearMark();drag.t=t;if(t)t.f.classList.add(t.after?"ed-after":"ed-before")}
+  function end(commit){if(!drag)return;cancelAnimationFrame(drag.raf);
+    if(drag.on){drag.ghost.remove();drag.f.classList.remove("ed-drag");clearMark();document.body.classList.remove("ed-dragging");
+      if(commit&&drag.t){let to=drag.t.k+(drag.t.after?1:0);const [m]=model.splice(drag.k,1);if(to>drag.k)to--;model.splice(to,0,m);save();redraw()}}
+    drag=null}
+  grid.addEventListener("pointerdown",e=>{const f=e.target.closest(".fig.ed");if(!f||e.button!==0||e.target.closest(".ed-tools"))return;
+    e.preventDefault();drag={f,k:+f.dataset.k,sx:e.clientX,sy:e.clientY,on:false}});
+  const onMove=e=>{if(!drag)return;
+    if(!drag.on){if(Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)<6)return;
+      drag.on=true;drag.f.classList.add("ed-drag");document.body.classList.add("ed-dragging");
+      const g=document.createElement("div");g.className="ed-ghost";const m=drag.f.querySelector(".media img,.media video");
+      g.innerHTML=m?(m.tagName==="IMG"?`<img src="${m.currentSrc||m.src}" alt="">`:`<video src="${m.currentSrc||m.src}" muted autoplay loop playsinline></video>`):"";
+      document.body.appendChild(g);drag.ghost=g;drag.raf=requestAnimationFrame(tickScroll)}
+    move(e.clientX,e.clientY)};
+  const onUp=()=>end(true),onKey=e=>{if(e.key==="Escape")end(false)};
+  if(window.ED_OFF)window.ED_OFF();
+  addEventListener("pointermove",onMove);addEventListener("pointerup",onUp);addEventListener("keydown",onKey);
+  window.ED_OFF=()=>{removeEventListener("pointermove",onMove);removeEventListener("pointerup",onUp);removeEventListener("keydown",onKey)};
+  function decorate(){
+    grid.querySelectorAll(".fig").forEach(f=>{const k=+f.dataset.k;f.classList.add("ed");f.querySelectorAll("img,video").forEach(m=>m.draggable=false);
+      f.insertAdjacentHTML("beforeend",`<div class="ed-tools"><button type="button" data-m="-1" aria-label="Move back">←</button><button type="button" data-w>${model[k].w==="F"?"Half":"Wide"}</button><button type="button" data-m="1" aria-label="Move forward">→</button><button type="button" data-z="-1" aria-label="Zoom out">−</button><span class="ed-zv">${Math.round((model[k].z||1)*100)}%</span><button type="button" data-z="1" aria-label="Zoom in">+</button><button type="button" data-del aria-label="Remove">Remove</button></div>`);
+      f.querySelector(".ed-tools").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;e.preventDefault();e.stopPropagation();
+        if(b.hasAttribute("data-del")){model.splice(k,1);save();redraw();return}
+        if(b.hasAttribute("data-z")){const m=model[k];m.z=Math.round(Math.min(2,Math.max(.5,(m.z||1)+(+b.dataset.z)*.05))*100)/100;
+          if(m.z<1&&!m.bg)m.bg=edgeColour(f.querySelector(".media img,.media video"));save();redraw();return}
+        if(b.hasAttribute("data-w")){model[k].w=model[k].w==="F"?"H":"F";model[k].ratio=ratioFor(p,model[k])}
+        else{const j=k+(+b.dataset.m);if(j<0||j>=model.length)return;[model[k],model[j]]=[model[j],model[k]]}
+        save();redraw()});
+    });
+  }
+  decorate();
+}
+
 // Names in the project lists that link out. Only addresses already used elsewhere on the site.
 const LINKS={"Asia and Pacific Museum":"https://muzeumazji.pl/","Magdalena Zych":"https://www.magdalenazych.com/","Widelab":"https://www.widelab.co/"};
 function atelier(p){
   const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
-  const item=ref=>{if(Array.isArray(ref)){const b=p.flow[ref[0]][ref[1]+1];return [b[0],b[0]]}const b=p.flow[ref];return [b[1],b[3]||b[1],b[0]==="side"?b[5]:b[4]]};
-  const tile=(ref,r,cls)=>{const [src,alt,poster]=item(ref);return fig(src,r,null,isImg(poster||"")?poster:null,alt,cls)};
-  const grid=AA[p.id]?AA[p.id].map(([k,a,b])=>k==="F"?tile(a,typeof b==="string"?b:"4/3","full"):tile(a,"3/4","half")+tile(b,"3/4","half")).join(""):autoGrid(p);
+  const grid=renderModel(p,layoutFor(p));
   return `<section class="aa"><aside class="aa-info"><span class="nm">${p.name}</span><p>${[p.line,p.about].filter(Boolean).join(" ")}</p>
     <dl>${p.meta.map(m=>`<dt>${m[0]}</dt><dd>${LINKS[m[1]]?`<a href="${LINKS[m[1]]}" target="_blank" rel="noopener">${m[1]}</a>`:m[1]}</dd>`).join("")}</dl>
     <a class="nx" href="#${nx.id}">Next: ${nx.name} →</a></aside><div class="aa-grid">${grid}</div><a class="nx nx-end" href="#${nx.id}">Next: ${nx.name} →</a></section>`;
@@ -691,9 +900,58 @@ function playground(){
   // Justified rows: every item keeps its own proportions, rows share one height. Black and white until hovered.
   const present=new Set(G.map(g=>g[1]));const cats=["All",...["Poster","Motion","Experiment","Web","3D","35mm","Print"].filter(c=>present.has(c)),...[...present].filter(c=>!["Poster","Motion","Experiment","Web","3D","35mm","Print"].includes(c))];
   const tile=(g,i)=>{const [a,b]=g[3].split("/").map(Number),r=(a/b).toFixed(4);
-    return `<figure class="tile" data-cat="${g[1]}"${g[5]?' data-only hidden':''}><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
+    return `<figure class="tile" data-i="${i}" data-cat="${g[1]}"${g[5]?' data-only hidden':''}><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
   return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="filters">${cats.map((c,i)=>`<button type="button" data-f="${c}"${i?"":' aria-pressed="true"'}>${c}</button>`).join("")}</span></div>
   <section class="pgj" id="pgj">${withGaps(G.map((g,i)=>g[5]?null:tile(g,i)).filter(Boolean))}${G.map((g,i)=>g[5]?tile(g,i):"").join("")}</section>`;
+}
+
+// Playground: click a tile to see it on its own, full window. A curtain rises to reveal it; the thin cross (or Esc) closes it.
+// Left/right arrows and a swipe move to the next visible work.
+let LB=null,lbI=-1;
+// Videos that keep their sound; they open muted and get a thin speaker toggle under the work
+const SOUND=new Set(["pg/chopin.mp4"]);
+const SND_ICON='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="on" d="M15 9.5a3.5 3.5 0 0 1 0 5M17.5 7a7 7 0 0 1 0 10"/><path class="off" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>';
+function lbShow(i){
+  const g=G[i];lbI=i;
+  const m=isVid(g[4])?`<video src="${g[4]}" autoplay muted loop playsinline aria-label="${g[0]}"></video>`:`<img src="${g[4]}" alt="${g[0]}">`;
+  // Same caption as under the tile in the list: number and title, then the category
+  const snd=SOUND.has(g[4])?`<button class="lb-snd" type="button" aria-pressed="false" aria-label="Sound on">${SND_ICON}</button>`:"";
+  LB.querySelector(".lb-m").innerHTML=`<figure class="lb-f">${m}<div class="lb-cap"><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption>${snd}</div></figure>`;
+  const b=LB.querySelector(".lb-snd");
+  if(b)b.addEventListener("click",()=>{const v=LB.querySelector("video");v.muted=!v.muted;if(!v.muted)v.play();b.setAttribute("aria-pressed",String(!v.muted));b.setAttribute("aria-label",v.muted?"Sound on":"Sound off")});
+}
+function lbOpen(i){
+  if(!LB){
+    LB=document.createElement("div");LB.className="lb";LB.setAttribute("role","dialog");LB.setAttribute("aria-modal","true");
+    LB.innerHTML='<button class="lb-x" type="button" aria-label="Close"></button><div class="lb-m"></div>';
+    document.body.appendChild(LB);
+    LB.querySelector(".lb-x").addEventListener("click",lbClose);
+    LB.addEventListener("click",e=>{if(e.target===LB)lbClose()});
+    let x0=null;LB.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+    LB.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>50)lbStep(dx<0?1:-1)});
+    document.addEventListener("keydown",e=>{if(!LB.classList.contains("open"))return;if(e.key==="Escape")lbClose();if(e.key==="ArrowRight")lbStep(1);if(e.key==="ArrowLeft")lbStep(-1)});
+  }
+  lbShow(i);
+  LB.classList.remove("closing");void LB.offsetWidth;LB.classList.add("open");
+  document.documentElement.style.overflow="hidden";
+  LB.querySelector(".lb-x").focus({preventScroll:true});
+}
+function lbClose(){
+  if(!LB||!LB.classList.contains("open"))return;
+  LB.classList.add("closing");LB.classList.remove("open");document.documentElement.style.overflow="";
+  const done=()=>{LB.classList.remove("closing");LB.querySelector(".lb-m").innerHTML=""};
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)done();else setTimeout(done,750);
+}
+function lbStep(d){
+  const vis=[...document.querySelectorAll("#pgj .tile")].filter(t=>!t.hidden).map(t=>+t.dataset.i);
+  const k=vis.indexOf(lbI);if(k<0)return;lbShow(vis[(k+d+vis.length)%vis.length]);
+}
+function bindLightbox(){
+  const box=document.getElementById("pgj");if(!box)return;
+  box.querySelectorAll(".tile").forEach(t=>{t.tabIndex=0;t.setAttribute("role","button");
+    t.addEventListener("click",()=>lbOpen(+t.dataset.i));
+    t.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();lbOpen(+t.dataset.i)}});
+  });
 }
 function bindFilters(){
   const box=document.getElementById("pgj");if(!box)return;
@@ -709,7 +967,7 @@ function info(){
   <div class="cols g12 up">
    <div><h3>(01) Services</h3><ul>${CFG.services.map(s=>`<li>${s}</li>`).join("")}</ul></div>
    <div><h3>(02) Collaborations</h3><ul><li><a href="https://www.widelab.co/" target="_blank" rel="noopener">Widelab</a> &amp; <a href="https://www.widehue.co/" target="_blank" rel="noopener">Widehue</a></li><li><a href="https://www.ontostudio.pl/" target="_blank" rel="noopener">Onto Studio</a></li><li><a href="https://muzeumazji.pl/" target="_blank" rel="noopener">Asia and Pacific Museum</a></li><li><a href="https://www.magdalenazych.com/" target="_blank" rel="noopener">Magdalena Zych</a></li><li>Sparkz.EQ</li><li>Pauso Ceramics</li></ul></div>
-   <div><h3>(03) Contact</h3><ul><li class="todo">[e-mail]</li><li><a href="https://www.instagram.com/patrycja.gor/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.behance.net/gorkapatrycja" target="_blank" rel="noopener">Behance</a></li></ul></div>
+   <div><h3>(03) Contact</h3><ul><li><a href="mailto:${EMAIL}">${EMAIL}</a></li><li><a href="https://www.instagram.com/patrycja.gor/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.behance.net/gorkapatrycja" target="_blank" rel="noopener">Behance</a></li></ul></div>
    <div><h3>(04) Based in</h3><ul><li>Warsaw, Poland</li></ul></div>
   </div></section>
   <div class="sec up"><span>(02) Figures</span><span class="soft">02</span></div>
@@ -744,7 +1002,8 @@ function route(){
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelectorAll("video").forEach(v=>{v.removeAttribute("autoplay");v.pause()});
   keepShort(app);document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
   if(view==="home")runStack();
-  if(view==="playground")bindFilters();
+  if(view==="playground"){bindFilters();bindLightbox()}
+  if(view==="project")bindEditor(p);else{const b=document.getElementById("ed-bar");if(b)b.remove()}
   // "#works" is the home page scrolled to the Works table (the "09 projects" link in the header)
   if(h==="works"){const t=document.querySelector(".index");window.scrollTo(0,t.getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight)}
   else window.scrollTo(0,0);
