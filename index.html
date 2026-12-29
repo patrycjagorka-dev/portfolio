@@ -499,20 +499,30 @@ const P=[
   meta:[["Year","2024"],["Client","Pauso Ceramics"],["Role","Identity, print"]],
   flow:[["hero","img/pauso-cards.jpg","1/1"],
    ["text","The wordmark is the mug itself: the letters sit in its body, and the O is its round handle."],
-   ["pair",["img/pauso-cards2.jpg","1/1"],["img/pauso-mug.jpg","334/445"]],
-   ["full","img/pauso-card-flip.mp4","1/1","Business card"],
+   ["full","img/pauso-mugs.jpg","1450/1085"],
+   ["full","img/pauso-card-flip-hd.mp4","1/1","Business card"],
    ["pair",["img/pauso-logo-dark.jpg","1/1"],["img/pauso-logo-light.jpg","1/1"]],
    ["full","img/pauso-bag.jpg","1448/1086","Paper bag"],
    ["pair",["img/pauso-mugs-stack.jpg","1/1"],["img/pauso-photo-shapes.jpg","1/1"]],
    ["text","Each letter of the wordmark is 10% smaller than the one before it, for a studio that keeps growing."],
    ["full","img/pauso-insta.mp4","1/1","Instagram"],
    ["pair",["img/pauso-outline.jpg","1/1"],["img/pauso-pattern.jpg","1/1"]],
+   ["full","img/pauso-cards2.jpg","1/1","Business cards"],
    ["full","Stamp pressed into raw clay","4/3"],
-   ["pair",["Underside of a mug with the stamp","3/4"],["The brass stamp itself","3/4"]],
-   ["full","Mug box: closed and open","4/3"],
+   ["pair",["img/pauso-stamp.jpg","1137/1383"],["The brass stamp itself","3/4"]],
+   ["full","img/pauso-boxes.jpg","4/3","Mug boxes"],
    ["pair",["Tissue paper and sticker seal","3/4"],["Care card and price tag","3/4"]],
-   ["full","Studio sign or shop window","4/3"],
-   ["pair",["Apron or tote with the wordmark","3/4"],["Instagram: a product post","3/4"]]]}
+   ["full","img/pauso-shopfront.jpg","4/3","Shop window"],
+   ["pair",["img/pauso-apron.jpg","3/4"],["Instagram: a product post","3/4"]],
+   ["full","img/pauso-stickers.jpg","4/3","Sticker seals"],
+   ["full","img/pauso-takeaway.jpg","4/3","Takeaway bag"],
+   ["full","img/pauso-mugs-loop.mp4","2000/1080","Pattern in motion"],
+   ["full","img/pauso-concept.jpg","1571/1178","Logo concept: the mug and its handle"],
+   ["full","Brand basics: brown and cream, the wordmark, JetBrains Mono, the ring","4/3"],
+   ["pair",["The ring as a standalone mark: Instagram icon, favicon, emboss","1/1"],["Instagram: profile grid","1/1"]],
+   ["full","Brand in use: unboxing on the studio table","4/3"],
+   ["pair",["img/pauso-wrap-detail.jpg","1/1"],["Care card and price tag","1/1"]],
+   ["full","Logo construction: the letters set inside the mug, the O becomes the handle","4/3"]]}
 ];
 const W=[
  {id:"skpb",name:"SKPB Warszawa",tint:"#E8692C",
@@ -771,10 +781,19 @@ function renderModel(p,model){
 // "Copy layout" puts it on the clipboard to paste into the chat, so it can be written into the site for good.
 const EDIT=new URLSearchParams(location.search).has("edit");
 const LKEY=id=>"pg-layout:"+id;
+// A saved layout keeps working when the project changes: tiles that no longer exist drop out, new pictures join at the end
 function savedLayout(p){try{const s=JSON.parse(localStorage.getItem(LKEY(p.id))||"null");if(!Array.isArray(s))return null;
-  const ok=s.every(m=>{try{return !!refInfo(p,m.r).src}catch(e){return false}});return ok?s:null}catch(e){return null}}
+  const isFile=src=>typeof src==="string"&&/\.(jpe?g|png|webp|gif|mp4|webm|mov)$/i.test(src);
+  const info=m=>{try{return refInfo(p,m.r)}catch(e){return null}};
+  const key=m=>JSON.stringify(m.r);
+  const fits=m=>{const it=Array.isArray(m.r)?p.flow[m.r[0]]:p.flow[m.r];if(!it)return false;return Array.isArray(m.r)?it[0]==="pair":!["pair","text"].includes(it[0])};
+  const kept=s.filter(m=>{if(!fits(m))return false;const i=info(m);return i&&i.src});
+  const have=new Set(kept.map(key));
+  const added=baseLayout(p).filter(m=>!have.has(key(m))&&isFile((info(m)||{}).src));
+  return kept.length?kept.concat(added):null}catch(e){return null}}
 // Layouts chosen in the editor and written in for good: [flow place, "F" wide or "H" half, zoom?, fill colour?]
 const LAYOUTS={
+  pauso:[[0,"F"],[2,"F"],[20,"F"],[25,"F"],[21,"F"],[[4,0],"H"],[[4,1],"H"],[[22,0],"H"],[[22,1],"H"],[17,"F"],[3,"H"],[10,"H",0.8,"rgb(223,219,210)"],[19,"F"],[18,"F"],[13,"F"],[[16,0],"H"],[[12,0],"H"],[15,"F"],[23,"F"]],
   przepoczwarzanie:[[7,"F",0.85,"rgb(43,0,1)"],[9,"F"],[13,"H"],[14,"H"],[[8,1],"H"],[[10,0],"H"],[0,"F"],[16,"H"],[17,"H"],[15,"H"],[18,"H"],[[10,1],"H"],[11,"F"],[12,"F"]]
 };
 function baseLayout(p){const L=LAYOUTS[p.id];if(!L)return modelFor(p);
