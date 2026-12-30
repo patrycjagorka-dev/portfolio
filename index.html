@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Patrycja Górka, designer and art director working across brand, web and exhibitions.">
+<meta name="description" content="Patrycja Górka, designer and art director working on brands and exhibitions.">
 <style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}img{max-width:100%}[hidden]{display:none!important}</style>
 <style id="tracking">/* looser tracking for the small uppercase labels (table, header, captions, nav) */
 .up,.index h2.row-h .soft,.fig.ph .media span{letter-spacing:.05em!important}
@@ -12,7 +12,7 @@
 .aa{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,14fr);column-gap:var(--g);align-items:start;padding-block:8px 120px}
 .aa-info{position:sticky;top:calc(var(--hh,48px) + 8px);display:flex;flex-direction:column;gap:16px;padding-right:8px}
 /* Title at the About H2 size (--mid), sentence case; description sits 14px under it, the list 32px under the description */
-.aa-info .nm{margin:0 0 6px;font-size:11.5px;line-height:1.21;letter-spacing:0;font-weight:450}
+.aa-info .nm{margin:0;font-size:11.5px;line-height:1.21;letter-spacing:0;font-weight:450}
 /* the column fills the screen height so "Next" sits on the bottom margin */
 @media (min-width:761px){.aa-info{height:calc(100svh - var(--hh,48px) - 8px - var(--g))}.aa-info a.nx{margin-top:auto}}
 .aa-info p{margin:0;font-size:11.5px;line-height:1.21;font-weight:450;max-width:29em;text-wrap:pretty}
@@ -107,6 +107,9 @@ header .back{grid-column:10/13;justify-self:end}
 .stack .fig .media{position:absolute;inset:0;height:auto;aspect-ratio:auto}
 .stack .dim,.stack .cap{display:none}
 .stack .crop{opacity:0;transition:opacity .3s}
+/* Hover link: only the hovered project's card */
+.stack.solo a:not(.top){opacity:0;transition:none}.stack.solo a.top{opacity:1;transition:none}   .stack.solo .crop{transition:none}.stack.solo .fig .media{transition:none;filter:none}/* instant swap, nothing see-through */
+.stack a.xtra{visibility:hidden}.stack a.xtra.top{visibility:visible}.stack.hov .fig .media,.stack.hov .crop{transition:none}
 .stack a.top .crop{opacity:1}
 .stack-cap{margin-top:var(--deck-gap);text-align:center}
 .index{border-top:1px solid var(--ink);margin-top:40px}
@@ -160,7 +163,7 @@ header .back{grid-column:10/13;justify-self:end}
 
 /* about */
 .about{min-height:calc((100svh - 160px) * .77);display:flex;flex-direction:column;justify-content:space-between;gap:60px;padding-top:24px}
-.about .lead{grid-column:1/9;margin:0;font-size:clamp(26px,2.9vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:450;text-wrap:pretty}
+.about .lead{grid-column:1/9;margin:0;font-size:clamp(26px,2.9vw,52px);line-height:1.02;letter-spacing:-.03em;font-weight:450;text-wrap:balance;max-width:22.4em}   /* balance + 22.4em (the column width on a laptop): four full lines of nearly equal length, a neat block */
 .about .cols>div{grid-column:span 3}
 .about h3{font:inherit;margin:0 0 8px;color:var(--soft)}
 .about ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
@@ -185,6 +188,7 @@ header .back{grid-column:10/13;justify-self:end}
 .about-text h3{font:inherit;margin:0 0 8px;color:var(--soft)}
 .about-text ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .about-text a:hover{color:var(--soft)}
+.about-text .st a{color:inherit;text-decoration:none}.about-text .st a:hover{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.12em}   /* project names in the bio: underline on hover */
 @media (max-width:760px){.about-pair .fig,.about-text{grid-column:1/-1}.about-text{padding-bottom:0}}
 /* Playground contact sheet */
 .pg8{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:20px 8px;padding-block:24px 100px}
@@ -371,8 +375,8 @@ body.ed-dragging,body.ed-dragging *{cursor:grabbing!important;user-select:none}
 <main id="app"></main>
 <nav class="pill up" aria-label="Main">
   <a href="#" data-nav="home"><sup>01</sup>Works</a>
-  <a href="#playground" data-nav="playground"><sup>02</sup>Playground</a>
-  <a href="#info" data-nav="info"><sup>03</sup>About</a>
+  <a href="#info" data-nav="info"><sup>02</sup>About</a>
+  <a href="#playground" data-nav="playground"><sup>03</sup>Play</a>
   <span class="clock" id="clock">PL --:--</span>
 </nav>
 
@@ -380,6 +384,8 @@ body.ed-dragging,body.ed-dragging *{cursor:grabbing!important;user-select:none}
 const T=s=>`<span class="todo">${s}</span>`;
 const P=[
  {id:"granice-koloru",name:"Granice koloru",tint:"#D9467E",
+  story:[`Granice koloru (Boundaries of Colour) is an exhibition of Asian ikat textiles at the Asia and Pacific Museum in Warsaw, on until 30 April 2027. Ikat threads are dyed before they are woven, so the colour always comes out slightly blurred.`,
+   `I built the identity around that blur. The poster keeps it and lays thin threads over it, and the same softness carries on to the wall texts and the printed invitations.`],
   short:"Exhibition of Asian ikat textiles.",
   line:"Identity for Granice koloru. Tkaniny ikatowe Azji, an exhibition of Asian ikat textiles at the Asia and Pacific Museum in Warsaw.",
   tags:["Exhibition identity","Art direction","Print"],
@@ -401,6 +407,8 @@ const P=[
    ["pair",["Social media: a post","3/4"],["Social media: a story","3/4"]],
    ["full","Exhibition view: detail of a label next to a textile","4/3"]]},
  {id:"przepoczwarzanie",name:"Przepoczwarzanie",tint:"#D2477A",
+  story:[`Przepoczwarzanie (Metamorphosis) was an exhibition of paintings by Magdalena Zych at Rotacyjny Dom Kultury na Jazdowie in Warsaw, in autumn 2023. Her work is full of organic forms, and she wanted the paintings to really come through.`,
+   `I designed the identity to set the mood of the show without competing with them, from the posters to the animations shown in the space.`],
   cover:"img/prz-cover.jpg",   // deck card on Works: a still from the animation
   short:"Exhibition by Magdalena Zych, Warsaw.",
   line:"Identity and animation for Magdalena Zych's exhibition at Rotacyjny Dom Kultury na Jazdowie.",
@@ -427,6 +435,8 @@ const P=[
    ["full","img/prz-circles.mp4","600/1066","Social media"],
    ["full","img/prz-motion-2.mp4","1/1","Animation"]]},
  {id:"book",name:"Przecież nie będę płakać",tint:"#5F5F5C",cover:"img/book-mockup-plinth.jpg",
+  story:[`Przecież nie będę płakać (Surely I Won't Cry) is a small book about great grief. I wrote the texts and made the illustrations as paper cut-outs, like the white form on the black cover.`,
+   `I also designed the book, which was printed in a run of about 20 copies.`],
   short:"Book about grief.",
   line:"My own small book about great grief, written and designed by me.",
   tags:["Book design","Art direction"],
@@ -437,8 +447,11 @@ const P=[
    ["text","A black cover with a single white form and quiet serif type."],
    ["pair",["The book in hand","3/4"],["Spine and edge","3/4"]],
    ["full","An open spread","4/3"],
-   ["pair",["Detail: a page","3/4"],["The whole edition stacked","3/4"]]]},
+   ["pair",["Detail: a page","3/4"],["The whole edition stacked","3/4"]],
+   ["full","img/book-reading.jpg","4/3","Reading the book"]]},
  {id:"sparkz",name:"Sparkz.EQ",tint:"#8B4DF0",
+  story:[`Sparkz.EQ is a tablet app kids use at school a few times a week to notice and name how they feel. It had to be something a 10-year-old would actually want to open.`,
+   `At Widelab I designed its brand world, where every feeling gets its own character. I followed it from the first discovery workshop to a coded prototype tested with educators.`],
   short:"Brand world for a kids' wellbeing app.",
   // dark theme tried and dropped (2026-12-21): theme:{paper:"#1F1F26",ink:"#F2F3E6",soft:"#9A9B90",line:"#36373F",ph:"#2A2B33"},
   line:"A brand world for a kids' emotional wellbeing app, where every feeling gets a shape, a colour and a face.",
@@ -471,11 +484,13 @@ const P=[
    ["text","On Friday the app falls asleep. See you on Monday, Sophie."],
    ["bleed","vid/sleeping-black.mp4","2800/1956","The app asleep","img/sparkz-sleep.jpg"]]},
  {id:"tint",name:"Tint",tint:"#1A1A1A",
-  short:"Identity for a design studio.",
-  line:"Identity for Tint, a design studio, blending vintage imagery with pixels.",
+  story:[`Tint is a concept identity for a design studio.`,
+   `I built it from one pixel construction laid over old fashion magazine illustration, and tried it out across social media and print.`],
+  short:"Concept identity for a design studio.",
+  line:"Concept identity for Tint, a design studio, blending vintage imagery with pixels.",
   tags:["Brand identity","Art direction","Print"],
-  about:"Tint is a design studio. The identity is built from one pixel construction and used across social media and print.",
-  meta:[["Year","2023"],["Client","Tint"],["Role","Identity, typography, art direction"]],
+  about:"Tint is a concept identity for a design studio. The identity is built from one pixel construction and used across social media and print.",
+  meta:[["Year","2023"],["Type","Concept"],["Role","Identity, typography, art direction"]],
   flow:[["hero","img/tint-color.jpg","1/1"],
    ["text","Ideas that could look opposite become complementary: technical language combined with femininity. Old Vogue postcards were the starting point."],
    ["full","img/tint-bw.jpg","1/1"],
@@ -493,6 +508,8 @@ const P=[
    ["full","Construction: the wordmark on its pixel grid","4/3"],
    ["pair",["Poster: vintage image with pixels","3/4"],["Stickers","3/4"]]]},
  {id:"pauso",name:"Pauso Ceramics",tint:"#5A4230",
+  story:[`Pauso is a small ceramics studio in Warsaw. It grew out of one mug with a round handle, and needed a simple logo that could carry it.`,
+   `I turned that mug into the logo and built the rest of the brand around it, from the shop window to the packaging.`],
   short:"Identity for a ceramics studio.",
   line:"Identity for a ceramics studio in Warsaw, built around a mug.",
   tags:["Brand identity","Art direction","Print"],
@@ -527,30 +544,36 @@ const P=[
 ];
 const W=[
  {id:"skpb",name:"SKPB Warszawa",tint:"#E8692C",
+  story:[`SKPB Warszawa is a student mountain hiking club with more than 60 years of trips and courses behind it. It had a very old website and almost no brand to speak of.`,
+   `We simplified the site and built a clear brand that works for younger and older hikers alike, and invites them to join the club. Photographs from the club's own trips lead every page.`],
   short:"Website for a mountain hiking club.",
   line:"Website for SKPB Warszawa, a mountain hiking club with a community, courses and trips for more than 60 years.",
   tags:["Website","Art direction"],
   about:`A new website for one of Warsaw's oldest student hiking clubs. ${T("[Twoja rola, rok, czy strona jest online.]")}`,
-  meta:[["Year","2026"],["Client","SKPB Warszawa"],["Role",T("[rola]")]],
+  meta:[["Year","2026"],["Client","SKPB Warszawa"],["Role","Branding, web design"]],
   flow:[["hero","img/skpb-hero.jpg","1440/853"],
    ["text","Photographs from the club's own trips lead every page. The layout steps back and lets the mountains do the talking."],
    ["full","img/skpb-trips.jpg","1445/971"],
    ["full","img/skpb-places.jpg","1440/1142"]]},
  {id:"yestem",name:"Yestem studio",tint:"#B89C8C",
+  story:[`Yestem is a modern yoga studio in Warsaw that cares a lot about a gentle, feminine aesthetic.`,
+   `Warm, quiet tones and large studio photography make the site feel as calm as a class.`],
   short:"Website for a yoga studio.",
   line:"Website for Yestem, a yoga studio.",
   tags:["Website","Art direction"],
   about:`${T("[Gdzie jest studio, Twoja rola, czy identyfikacja była Twoja.]")}`,
-  meta:[["Year","2024"],["Client","Yestem studio"],["Role",T("[rola]")]],
+  meta:[["Year","2024"],["Client","Yestem studio"],["Role","Art direction, web design"]],
   flow:[["hero","img/yestem-hero.jpg","1/1"],
    ["text","Warm, quiet tones and large studio photography, so the site feels as calm as a class."],
    ["pair",["img/yestem-1.jpg","1/1"],["img/yestem-2.jpg","1/1"]]]},
  {id:"taurus",name:"Taurus",tint:"#E04FD0",
+  story:[`Taurus is a digital asset infrastructure company. Its brand was already in place when it came to Widelab for a website.`,
+   `I carried that brand onto the web: a strict grid and black and white photography, with a single pink accent.`],
   short:"Website for a digital asset company.",
   line:"Website for Taurus, a digital asset infrastructure company, designed within its existing brand.",
   tags:["Website","Existing brand"],
   about:"Made at Widelab. The brand was already in place; the work was carrying it into a website.",
-  meta:[["Year","2025"],["Client","Taurus"],["Agency","Widelab"],["Role",T("[rola]")]],
+  meta:[["Year","2025"],["Client","Taurus"],["Agency","Widelab"],["Role","Web design"]],
   flow:[["hero","img/taurus-mobile.jpg","1097/825"],
    ["text","A strict grid, black and white photography and a single pink accent, carried from the brand into every page."]]}
 ];
@@ -560,11 +583,11 @@ const EMAIL="gorka.patrycjaa@gmail.com"; // Contact in the header opens a new e-
 const CFG={
  external:{order:["granice-koloru","przepoczwarzanie","book","sparkz","tint","pauso"],web:false,
   intro:"Identity, print and exhibitions",
-  lead:"I'm Patrycja Górka, a designer\u00a0and\u00a0art\u00a0director working across identity, print and exhibitions. I build visual worlds from type, image and motion, made to work on a wall, on paper and on screen.",
+  lead:"I'm Patrycja Górka, a designer\u00a0and\u00a0art\u00a0director working on identities and exhibitions. I build each project as one visual world, whether it ends up on paper or on a gallery wall.",
   services:["Art direction","Visual identity","Exhibition graphics","Books and print","Motion"]},
  widelab:{order:["sparkz","pauso","granice-koloru","przepoczwarzanie","tint","book"],web:true,
   intro:"Brand, web and exhibitions",
-  lead:"I'm Patrycja Górka, a designer\u00a0and\u00a0art\u00a0director working across brand, web and exhibitions. I build visual worlds from type, image and motion and carry them from an identity to a website, a poster or a gallery wall.",
+  lead:"I'm Patrycja Górka, a designer\u00a0and\u00a0art\u00a0director working on brands and exhibitions. I build each project as one visual world and make sure it holds together, whether it ends up on a phone screen or on a museum wall.",
   services:["Art direction","Brand identity","Websites","Motion","Exhibition graphics"]}
 }[MODE];
 P.sort((a,b)=>CFG.order.indexOf(a.id)-CFG.order.indexOf(b.id));
@@ -572,7 +595,6 @@ const ALL=CFG.web?P.concat(W):P;
 const G_BASE=[
  ["Form/Function","Experiment","#111","1/1","pg/form-function.mp4"],
  ["35mm","35mm","#777","1200/804","pg/35mm-04.jpg"],
- ["Sofa detail","3D","#2A2E3A","1000/596","pg/sofa-detail.mp4"],
  ["Blur Festival","Web","#CFCFCF","998/1000","pg/blur-mobile.mp4"],
  ["Pierrot","Motion","#C9B98A","1/1","pg/pierrot.mp4"],
  ["Oktopost","Motion","#7A5CF0","4/3","pg/oktopost-blocks.mp4"],
@@ -665,14 +687,16 @@ const num=p=>pad(LIST.indexOf(p)+1);
 
 function home(){
   const rows=(arr)=>arr.map(p=>`<a class="row g12 up" href="#${p.id}" data-id="${p.id}"><span class="t">${p.name}</span><span class="d soft">${p.short||p.line}</span><span class="k soft">${p.tags.slice(0,3).join(", ")}</span><span class="k1">${p.tags[0]}</span><span class="y soft">${(p.meta.find(m=>m[0]==="Year")||["","—"])[1]}</span></a>`).join("");
-  return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.cover||p.flow[0][1],"4/3",null,p.cover?null:p.flow[0][4],p.name)}</a>`).join("")}</div>
+  return `<section class="stage"><div><div class="stack" id="stack">${P.map((p,i)=>`<a href="#${p.id}" data-id="${p.id}" style="z-index:${P.length-i}">${fig(p.cover||p.flow[0][1],"4/3",null,p.cover?null:p.flow[0][4],p.name)}</a>`).join("")}${CFG.web?W.map(p=>`<a class="xtra" href="#${p.id}" data-id="${p.id}" tabindex="-1" aria-hidden="true">${fig(p.cover||p.flow[0][1],"4/3",null,null,p.name)}</a>`).join(""):""}</div>
     <div class="stack-cap up" id="stackcap"></div></div></section>
   <section class="index list"><h2 class="g12 up row-h"><span class="t">Projects (${pad(P.length+(CFG.web?W.length:0))})</span><span class="d">Description</span><span class="k">Discipline</span><span class="y">Year</span></h2>${rows(P)}${CFG.web?rows(W):""}</section>`;
 }
 let timer;
 function runStack(){
   const st=document.getElementById("stack");if(!st)return;
-  const cards=[...st.children],N=cards.length,cap=document.getElementById("stackcap");
+  const xtra=[...st.querySelectorAll(":scope>a.xtra")];   // Hover link: website cards, shown only on hover, never in the rotation
+  const cards=[...st.children].filter(c=>!c.classList.contains("xtra")),N=cards.length,cap=document.getElementById("stackcap");
+  let soloX=null;
   // Deck pictures load straight away (not lazily), so a card never shows up blank on phones
   st.querySelectorAll("img").forEach(i=>{i.loading="eager";i.decoding="sync"});
   // One clock drives the whole deck, so every step is identical and the loop never drifts.
@@ -682,6 +706,7 @@ function runStack(){
   const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
   const slot=x=>`translateY(${(-x*7).toFixed(3)}%) scale(${(1-x*.06).toFixed(4)})`;
   let t=0,last=null,shown=-1,ghostN=-1;
+  let soloK=null,prevK=null,prevTimer=0;   // Hover link: card shown on its own, and the one fading out under it
   const ghost=document.createElement("a");ghost.className="top";ghost.setAttribute("aria-hidden","true");ghost.tabIndex=-1;
   ghost.style.cssText="z-index:200;visibility:hidden;pointer-events:none";st.appendChild(ghost);
   const render=()=>{
@@ -694,21 +719,53 @@ function runStack(){
       c.style.transform=tr;c.style.clipPath=clip;c.style.zIndex=z;
       c.classList.toggle("top",s===0?f===0:s===1&&f>0);
     });
+    if(soloK!==null&&st.classList.contains("solo"))cards.forEach((c,i)=>{       // solo: the hovered card (and the one it covers) sit in front; the rest fade out in place
+      if(i===soloK||i===prevK){c.style.transform=slot(0);c.style.zIndex=i===soloK?102:101}
+      c.classList.toggle("top",i===soloK);c.classList.toggle("prev",i===prevK)});
+    xtra.forEach(c=>{c.style.transform=slot(0);c.style.zIndex=103;c.classList.toggle("top",soloK!==null&&c===soloX)});
     // The drop is played by a copy, so the real card can already sit at the back.
     if(n!==ghostN){ghostN=n;const src=cards[((n%N)+N)%N];ghost.innerHTML=src.innerHTML;
       // The copy stays rendered (only hidden), and its picture is decoded before the drop starts, so it never flashes empty
       ghost.querySelectorAll("img").forEach(i=>{i.loading="eager";i.decoding="sync";i.decode&&i.decode().catch(()=>{})});ghost.querySelectorAll("video").forEach(v=>{v.muted=true;v.play&&v.play().catch(()=>{})})}
-    if(f>0&&f<DROP*1.6){const y=Math.min(f/(DROP*1.6),1)**2*100;ghost.style.visibility="visible";ghost.style.transform=`translateY(${y.toFixed(2)}%)`;
+    if(soloK===null&&f>0&&f<DROP*1.6){const y=Math.min(f/(DROP*1.6),1)**2*100;ghost.style.visibility="visible";ghost.style.transform=`translateY(${y.toFixed(2)}%)`;
       ghost.style.clipPath=`inset(-24px -24px calc(${y.toFixed(2)}% - ${(24*(1-y/100)).toFixed(1)}px) -24px)`}
     else ghost.style.visibility="hidden";
-    const front=cards.findIndex((c,i)=>((i-n)%N+N)%N===(f<.5?0:1));
-    if(front!==shown){shown=front;const p=P.find(x=>x.id===cards[front].dataset.id);cap.textContent=`${num(p)} — ${p.name}`}
+    const front=soloK!==null?soloK:cards.findIndex((c,i)=>((i-n)%N+N)%N===(f<.5?0:1));
+    const fid=soloX?soloX.dataset.id:cards[front].dataset.id;
+    if(fid!==shown){shown=fid;const p=LIST.find(x=>x.id===fid);cap.textContent=`${num(p)} — ${p.name}`}
   };
   render();
   if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  // Hover link: hovering a project in the list puts its card in front at once (websites included). At the top of
+  // the page the whole deck stays; once it has scrolled away, the card slides down and sticks to the top of the screen while you scroll the list; leaving the
+  // list sends it back and the deck carries on from that card.
+  let hoverK=null,dy=0;
+  const stage=st.closest(".stage");
+  const restT=k=>{const n=Math.floor(t/T);let m=n;while((((m%N)+N)%N)!==k)m++;return m*T};
+  const place=(animate=true)=>{
+    const r=st.getBoundingClientRect(),baseTop=r.top-dy,top0=12;     // 12 px from the top edge of the screen
+    dy=Math.max(0,top0-baseTop);
+    stage.style.overflow="visible";stage.style.position="relative";stage.style.zIndex="60";
+    st.classList.toggle("solo",dy>0);st.classList.add("hov");st.style.pointerEvents="none";   // at the top of the page: the whole deck, hovered card in front
+    st.style.transition=animate?"translate .4s cubic-bezier(.2,.7,.2,1)":"none";st.style.translate=`0 ${dy}px`;
+  };
+  const reset=()=>{dy=0;st.style.transition="translate .4s cubic-bezier(.2,.7,.2,1)";st.style.translate="0 0";st.classList.remove("solo","hov");st.style.pointerEvents="";
+    setTimeout(()=>{if(dy===0){stage.style.overflow="";stage.style.zIndex=""}},420)};
+  addEventListener("scroll",()=>{if(hoverK!==null&&st.isConnected){place(false);render()}},{passive:true});
+  if(matchMedia("(hover: hover)").matches){
+    document.querySelectorAll('a.row[data-id]').forEach(a=>{
+      a.addEventListener("mouseenter",()=>{let k=cards.findIndex(c=>c.dataset.id===a.dataset.id);
+        soloX=k<0?xtra.find(c=>c.dataset.id===a.dataset.id)||null:null;if(k<0&&!soloX)return;
+        const cur=soloK!==null?soloK:cards.findIndex(c=>c.classList.contains("top"));
+        if(k!==cur){prevK=cur;clearTimeout(prevTimer);prevTimer=setTimeout(()=>{prevK=null},380)}
+        hoverK=k;soloK=k;if(k>=0)t=restT(k);place();render()});
+      a.addEventListener("mouseleave",e=>{if(!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('a.row[data-id]'))){
+        if(hoverK>=0)t=restT(hoverK);hoverK=null;soloK=null;soloX=null;prevK=null;reset()}})});
+  }
   const tick=now=>{
     if(!st.isConnected)return;               // page changed: stop
-    if(last!==null)t+=Math.min(now-last,50); // a background tab resumes where it paused, not mid-jump
+    const dt=last!==null?Math.min(now-last,50):0;
+    if(hoverK===null)t+=dt;                  // normal pace; held still while a row is hovered
     last=now;render();requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
@@ -794,6 +851,7 @@ function savedLayout(p){try{const s=JSON.parse(localStorage.getItem(LKEY(p.id))|
   return kept.length?kept.concat(added):null}catch(e){return null}}
 // Layouts chosen in the editor and written in for good: [flow place, "F" wide or "H" half, zoom?, fill colour?]
 const LAYOUTS={
+  book:[[0,"F"],[1,"F"],[[3,0],"H"],[[3,1],"H"],[4,"F"],[[5,0],"H"],[[5,1],"H"],[6,"F"]],
   pauso:[[0,"F"],[2,"F"],[20,"F"],[25,"F"],[21,"F"],[[4,0],"H"],[[4,1],"H"],[[22,0],"H"],[[22,1],"H"],[17,"F"],[3,"H"],[10,"H",0.8,"rgb(223,219,210)"],[19,"F"],[18,"F"],[13,"F"],[[16,0],"H"],[[12,0],"H"],[15,"F"],[23,"F"]],
   przepoczwarzanie:[[7,"F",0.85,"rgb(43,0,1)"],[9,"F"],[13,"H"],[14,"H"],[[8,1],"H"],[[10,0],"H"],[0,"F"],[16,"H"],[17,"H"],[15,"H"],[18,"H"],[[10,1],"H"],[11,"F"],[12,"F"]]
 };
@@ -873,15 +931,15 @@ function bindEditor(p){
 // Names in the project lists that link out. Only addresses already used elsewhere on the site.
 const LINKS={"Asia and Pacific Museum":"https://muzeumazji.pl/","Magdalena Zych":"https://www.magdalenazych.com/","Widelab":"https://www.widelab.co/"};
 function atelier(p){
-  const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
+  const nx=LIST[(LIST.indexOf(p)+1)%LIST.length];   // one loop through the whole Works list, websites included
   const grid=renderModel(p,layoutFor(p));
-  return `<section class="aa"><aside class="aa-info"><span class="nm">${p.name}</span><p>${[p.line,p.about].filter(Boolean).join(" ")}</p>
+  return `<section class="aa"><aside class="aa-info"><span class="nm">${p.name}</span>${p.story?`<p>${p.story.join(" ")}</p>`:`<p>${[p.line,p.about].filter(Boolean).join(" ")}</p>`}
     <dl>${p.meta.map(m=>`<dt>${m[0]}</dt><dd>${LINKS[m[1]]?`<a href="${LINKS[m[1]]}" target="_blank" rel="noopener">${m[1]}</a>`:m[1]}</dd>`).join("")}</dl>
     <a class="nx" href="#${nx.id}">Next: ${nx.name} →</a></aside><div class="aa-grid">${grid}</div><a class="nx nx-end" href="#${nx.id}">Next: ${nx.name} →</a></section>`;
 }
 function project(p){
   return atelier(p);
-  const list=P.includes(p)?P:W,nx=list[(list.indexOf(p)+1)%list.length];
+  const nx=LIST[(LIST.indexOf(p)+1)%LIST.length];   // one loop through the whole Works list, websites included
   let f=0,s=0;const figs=p.flow.filter(b=>b[0]!=="text"&&b[0]!=="bleed"&&b[5]!=="bare").reduce((n,b)=>n+(b[0]==="pair"?2:1),0);
   const body=p.flow.slice(1).map(b=>{
     // Text is set like the About page: a small label above a mid-size statement, in the right half
@@ -920,8 +978,8 @@ function playground(){
   // Justified rows: every item keeps its own proportions, rows share one height. Black and white until hovered.
   const present=new Set(G.map(g=>g[1]));const cats=["All",...["Poster","Motion","Experiment","Web","3D","35mm","Print"].filter(c=>present.has(c)),...[...present].filter(c=>!["Poster","Motion","Experiment","Web","3D","35mm","Print"].includes(c))];
   const tile=(g,i)=>{const [a,b]=g[3].split("/").map(Number),r=(a/b).toFixed(4);
-    return `<figure class="tile" data-i="${i}" data-cat="${g[1]}"${g[5]?' data-only hidden':''}><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span><span class="soft">${g[1]}</span></figcaption></figure>`};
-  return `<div class="sec up"><span>Playground (${pad(G.length)})</span><span class="filters">${cats.map((c,i)=>`<button type="button" data-f="${c}"${i?"":' aria-pressed="true"'}>${c}</button>`).join("")}</span></div>
+    return `<figure class="tile" data-i="${i}" data-cat="${g[1]}"${g[5]?' data-only hidden':''}><div class="tm" style="aspect-ratio:${g[3]};--t:${g[2]}">${g[4]?media(g[4],g[3],null,g[0]):""}</div><figcaption class="up"><span>${pad(i+1)} ${g[0]}</span></figcaption></figure>`};   // category only in the enlarged view
+  return `<div class="sec up"><span>Play (${pad(G.length)})</span><span class="filters">${cats.map((c,i)=>`<button type="button" data-f="${c}"${i?"":' aria-pressed="true"'}>${c}</button>`).join("")}</span></div>
   <section class="pgj" id="pgj">${withGaps(G.map((g,i)=>g[5]?null:tile(g,i)).filter(Boolean))}${G.map((g,i)=>g[5]?tile(g,i):"").join("")}</section>`;
 }
 
@@ -987,7 +1045,7 @@ function info(){
   <div class="cols g12 up">
    <div><h3>(01) Services</h3><ul>${CFG.services.map(s=>`<li>${s}</li>`).join("")}</ul></div>
    <div><h3>(02) Collaborations</h3><ul><li><a href="https://www.widelab.co/" target="_blank" rel="noopener">Widelab</a> &amp; <a href="https://www.widehue.co/" target="_blank" rel="noopener">Widehue</a></li><li><a href="https://www.ontostudio.pl/" target="_blank" rel="noopener">Onto Studio</a></li><li><a href="https://muzeumazji.pl/" target="_blank" rel="noopener">Asia and Pacific Museum</a></li><li><a href="https://www.magdalenazych.com/" target="_blank" rel="noopener">Magdalena Zych</a></li><li>Sparkz.EQ</li><li>Pauso Ceramics</li></ul></div>
-   <div><h3>(03) Contact</h3><ul><li><a href="mailto:${EMAIL}">${EMAIL}</a></li><li><a href="https://www.instagram.com/patrycja.gor/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.behance.net/gorkapatrycja" target="_blank" rel="noopener">Behance</a></li></ul></div>
+   <div><h3>(03) Contact</h3><ul><li><a href="mailto:${EMAIL}">${EMAIL}</a></li><li><a href="https://www.instagram.com/patrycja.gor/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.behance.net/gorkapatrycja" target="_blank" rel="noopener">Behance</a></li><li><a href="https://www.linkedin.com/in/patrycja-g%C3%B3rka-8470bb149/" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
    <div><h3>(04) Based in</h3><ul><li>Warsaw, Poland</li></ul></div>
   </div></section>
   <div class="sec up"><span>(02) Figures</span><span class="soft">02</span></div>
@@ -996,7 +1054,7 @@ function info(){
    <div class="about-text right"><p class="st">${ABOUT_BIO}</p></div>
   </section>`;
 }
-const ABOUT_BIO="I started in digital products and moved into branding: visual identities, art direction and exhibitions, where one idea has to work on screen, on paper and on a wall. Outside client work I make my own books, zines and analogue photographs.";
+const ABOUT_BIO="I've been designing for eight years, first digital products, now branding. Every brand I design starts with one true thing about it: <a href='#pauso'>Pauso</a>'s logo is a mug because the studio grew out of one, and the poster for <a href='#granice-koloru'>Boundaries of Colour</a>, an exhibition of Asian textiles, is blurred because the dye on their threads bleeds at the edges. Once I find it, I carry it through everything the brand touches, from a wall text in the museum to an animated character in <a href='#sparkz'>Sparkz.EQ</a>. I use AI every day, so more of my time goes into decisions and design.";
 const SHORT=/(?<=^|[\s (])(a|an|the|of|to|in|on|at|by|for|and|or|&|i|w|z|o|u|we|na|do) +/gi;
 function keepShort(root){root.querySelectorAll(".st,.a,.lead,.row .d,.wrow .d").forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode()))n.nodeValue=n.nodeValue.replace(SHORT,"$1 ")})}
 function tick(){try{const t=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Europe/Warsaw"}).format(new Date());document.getElementById("clock").textContent="PL "+t}catch(e){}}
