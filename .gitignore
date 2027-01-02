@@ -1,0 +1,7 @@
+favorit-preview.html
+font-compare.html
+*.otf
+*.ttf
+*.woff
+*.woff2
+.DS_Store
